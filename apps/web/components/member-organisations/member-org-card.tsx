@@ -24,7 +24,6 @@ export function MemberOrgCard({ organisation }: Props) {
               height={400}
               className={styles.image}
               sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
-              unoptimized
             />
           ) : (
             <div className={styles.placeholder} aria-hidden="true" />

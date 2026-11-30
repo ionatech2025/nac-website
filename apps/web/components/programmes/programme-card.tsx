@@ -19,7 +19,6 @@ export function ProgrammeCard({ programme }: Props) {
             height={400}
             className={styles.image}
             sizes="(max-width: 800px) 100vw, 320px"
-            unoptimized
           />
         </div>
       ) : null}

@@ -37,7 +37,6 @@ export function ProgrammeDetailView({
             height={540}
             className={styles.heroImage}
             sizes="(max-width: 900px) 100vw, 900px"
-            unoptimized
             priority
           />
         </div>
