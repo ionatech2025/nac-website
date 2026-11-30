@@ -27,7 +27,6 @@ export function StaffMemberCard({ member }: Props) {
             height={member.photo?.height ?? 320}
             className={styles.photo}
             sizes="160px"
-            unoptimized
           />
         ) : (
           <span className={styles.initials}>{staffInitials(member.name)}</span>

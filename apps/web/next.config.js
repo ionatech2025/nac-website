@@ -8,6 +8,28 @@ const COMPLAINT_HEADERS = [
   { key: "Cache-Control", value: "no-store" },
 ];
 
+/**
+ * Exact Vercel Blob store host for next/image.
+ * Prefer BLOB_STORE_ID (injected when Blob is connected on Vercel).
+ * Else parse BLOB_READ_WRITE_TOKEN (`vercel_blob_rw_<STORE>_…`).
+ * Do not use `*.public.blob…` — pin the store hostname.
+ */
+function blobStoreHostname() {
+  const fromEnv = process.env.BLOB_STORE_ID?.trim();
+  const fromToken = process.env.BLOB_READ_WRITE_TOKEN?.match(
+    /^vercel_blob_rw_([A-Za-z0-9]+)_/,
+  )?.[1];
+  const storeId = (fromEnv || fromToken || "").toLowerCase();
+  return storeId ? `${storeId}.public.blob.vercel-storage.com` : null;
+}
+
+/** Production store hostname (public; not a secret). Kept so builds without env still optimize. */
+const KNOWN_BLOB_HOST = "zigpe2yytjh8hrnm.public.blob.vercel-storage.com";
+
+const blobHosts = new Set(
+  [KNOWN_BLOB_HOST, blobStoreHostname()].filter(Boolean),
+);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: ["@repo/database", "@repo/ui"],
@@ -19,17 +41,11 @@ const nextConfig = {
         hostname: "nacuganda.org",
         pathname: "/sites/default/files/**",
       },
-      // Exact store host — wildcard `*.public.blob…` is unreliable with next/image.
-      {
+      ...[...blobHosts].map((hostname) => ({
         protocol: "https",
-        hostname: "zigpe2yytjh8hrnm.public.blob.vercel-storage.com",
+        hostname,
         pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "*.public.blob.vercel-storage.com",
-        pathname: "/**",
-      },
+      })),
     ],
   },
   // bodySizeLimit stays under experimental even though Server Actions are stable (Next 16).

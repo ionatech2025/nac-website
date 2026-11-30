@@ -21,7 +21,6 @@ export function SpaceCard({ space }: Props) {
             height={400}
             className={styles.image}
             sizes="(max-width: 800px) 100vw, 280px"
-            unoptimized
           />
         </div>
       ) : null}

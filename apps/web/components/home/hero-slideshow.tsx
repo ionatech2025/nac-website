@@ -44,7 +44,6 @@ export function HeroSlideshow({ slides, identity }: Props) {
             priority
             sizes="100vw"
             className={styles.image}
-            unoptimized
           />
         ) : (
           <div className={styles.plain} aria-hidden="true" />

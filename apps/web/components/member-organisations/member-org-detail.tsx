@@ -43,7 +43,6 @@ export function MemberOrgDetailView({ organisation }: Props) {
                   height={640}
                   className={styles.image}
                   sizes="(max-width: 900px) 100vw, 640px"
-                  unoptimized
                 />
                 {image.caption ? (
                   <p className={styles.caption}>{image.caption}</p>

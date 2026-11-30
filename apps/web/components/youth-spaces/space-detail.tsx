@@ -63,7 +63,6 @@ export function SpaceDetailView({ space }: Props) {
                   height={640}
                   className={styles.photoImage}
                   sizes="(max-width: 900px) 100vw, 640px"
-                  unoptimized
                 />
                 {photo.caption ? (
                   <p className={styles.caption}>{photo.caption}</p>

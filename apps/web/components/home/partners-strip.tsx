@@ -27,7 +27,6 @@ export function PartnersStrip({ partners }: Props) {
               width={220}
               height={88}
               className={styles.logo}
-              unoptimized
             />
           ) : (
             <span className={styles.name}>{partner.name}</span>

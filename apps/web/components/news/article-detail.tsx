@@ -39,7 +39,6 @@ export function ArticleDetailView({ article }: Props) {
             className={styles.heroImage}
             sizes="(max-width: 900px) 100vw, 900px"
             priority
-            unoptimized
           />
         </div>
       ) : null}

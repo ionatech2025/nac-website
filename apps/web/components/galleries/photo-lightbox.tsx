@@ -56,7 +56,6 @@ export function PhotoLightbox({ images, albumTitle }: Props) {
                 height={480}
                 className={styles.thumbImage}
                 sizes="(max-width: 800px) 50vw, 280px"
-                unoptimized
               />
               {image.caption ? (
                 <span className={styles.caption}>{image.caption}</span>
@@ -92,7 +91,6 @@ export function PhotoLightbox({ images, albumTitle }: Props) {
                 className={styles.full}
                 sizes="100vw"
                 priority
-                unoptimized
               />
             </div>
             {current.caption ? (

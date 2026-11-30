@@ -24,7 +24,6 @@ export function AboutImages({ images }: Props) {
                 height={image.media.height ?? 640}
                 className={styles.image}
                 sizes="(max-width: 800px) 100vw, 480px"
-                unoptimized
               />
             </div>
             {image.caption ? (
