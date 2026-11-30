@@ -27,6 +27,8 @@ function imageField(formData: FormData): File | null {
 function revalidate(id?: string) {
   revalidatePath("/admin/slideshow");
   if (id) revalidatePath(`/admin/slideshow/${id}`);
+  // Homepage hero reads published slides — must bust the public route cache.
+  revalidatePath("/");
 }
 
 async function setStatus(id: string, status: ContentStatusValue) {
