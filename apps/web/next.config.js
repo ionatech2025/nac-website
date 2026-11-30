@@ -35,6 +35,9 @@ const nextConfig = {
   transpilePackages: ["@repo/database", "@repo/ui"],
   poweredByHeader: false,
   images: {
+    // /_next/image currently 404s on this Vercel Services deploy (even for
+    // /brand/nac-logo.png). Serve src URLs directly until the optimizer route works.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
