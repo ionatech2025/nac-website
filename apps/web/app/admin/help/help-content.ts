@@ -56,8 +56,8 @@ export const HELP_TOPICS: HelpTopic[] = [
     href: "/admin/youth-spaces",
     points: [
       "Use Sort order to control the order on the public site — lower numbers appear first.",
-      "Youth spaces belong to a region. Manage regions from the Regions button on the Youth spaces page.",
-      "Each youth space can have up to 5 photos; the first photo is used on its card.",
+      "Youth spaces belong to a hub and still have a region and location. Managing organisations need a name and website or social link.",
+      "An empty Hubs page can load the four starter hubs as drafts. Publish a space only after hub, photo and organisations are set; hubs need 3 to 5 photos.",
     ],
   },
   {

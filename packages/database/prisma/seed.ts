@@ -1,6 +1,7 @@
 import { hash } from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
 import { ensureSiteSettings } from "../src/public-site-settings";
+import { loadStarterYouthHubs } from "../src/youth-hub-starter";
 import { loadStarterYouthSpaces } from "../src/youth-space-starter";
 
 const prisma = new PrismaClient();
@@ -28,6 +29,9 @@ async function main() {
   });
 
   console.log(`Seeded AdminUser ${admin.email} (role=${admin.role})`);
+
+  const hubs = await loadStarterYouthHubs(prisma);
+  console.log(`Youth hubs: ${hubs.hubs} new draft hubs`);
 
   const youth = await loadStarterYouthSpaces(prisma);
   console.log(

@@ -177,3 +177,28 @@
 - [x] Featured Concept: title, summary, image, destination, order, publish. *(`/admin/featured`)*
 
 **Status:** Done for admin + public helpers (`listPublishedPartners` / `listPublishedSlideshowImages` / `listPublishedFeaturedConcepts`). Homepage UI remains Dev A.
+
+---
+
+## AD-B3-08 Optional hub on a video
+
+| | |
+| --- | --- |
+| **Priority** | P1 |
+| **Depends on** | AD-B11-06 |
+| **Requirements** | B3-11, E10-03 |
+| **Frontend** | FE-E6-08 (hub page). The main video gallery (FE-E10-03) stays as it is. |
+
+**As the** Site Admin,  
+**I want** to optionally attach a video to a hub when I create or edit it,  
+**so that** the hub page can show the videos that belong there.
+
+### Acceptance criteria
+
+- [x] `VideoLink` gains an optional hub. Empty means the video is not on any hub page.
+- [x] Create and edit (`/admin/videos/new`, `/admin/videos/[id]`) include a hub dropdown: **None**, plus every hub (draft hubs included, so a video can be tagged before the hub is published). Labelled optional.
+- [x] The video list shows the hub name, or nothing when unset. Changing or clearing the hub is saved with the rest of the video.
+- [x] A video still cannot be saved with an arbitrary embed snippet — provider URL only, same as AD-B3-05.
+- [x] Public hub helper returns only **published** videos for that hub (AD-B11-10). `listPublishedVideos` still returns every published video, with or without a hub, for the main gallery.
+- [x] Saving a video revalidates `/videos` and, when a hub is set or was set, `/youth-spaces/<hub-slug>` for both the old and new hub.
+- [x] Deleting a hub that still has videos is blocked (AD-B11-06). Archiving a hub hides its videos from the hub page; it does not unpublish the videos.

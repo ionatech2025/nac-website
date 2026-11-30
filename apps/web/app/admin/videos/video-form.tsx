@@ -1,4 +1,4 @@
-import type { VideoLink } from "@repo/database";
+import type { VideoLink, YouthHub } from "@repo/database";
 import { MAX_UPLOAD_BYTES } from "../../../lib/media-limits";
 import {
   imageUploadErrorMessage,
@@ -25,10 +25,12 @@ import {
 
 type VideoWithThumb = VideoLink & {
   thumbnailMedia: { url: string; altText: string | null } | null;
+  hub: { name: string } | null;
 };
 
 type Props = {
   video?: VideoWithThumb;
+  hubs: Pick<YouthHub, "id" | "name" | "status">[];
   error?: string;
   saved?: boolean;
 };
@@ -36,6 +38,7 @@ type Props = {
 function errorCopy(error?: string): string | null {
   if (!error) return null;
   if (error === "validation") return "Check the required fields and try again.";
+  if (error === "hub") return "That hub could not be found. Choose another or None.";
   if (error.startsWith("url-")) {
     return videoProviderErrorMessage(error.replace("url-", ""));
   }
@@ -47,7 +50,7 @@ function errorCopy(error?: string): string | null {
   return "Something went wrong. Try again.";
 }
 
-export function VideoForm({ video, error, saved }: Props) {
+export function VideoForm({ video, hubs, error, saved }: Props) {
   const isEdit = Boolean(video);
   const action = isEdit ? updateVideo.bind(null, video!.id) : createVideo;
   const maxMb = MAX_UPLOAD_BYTES / (1024 * 1024);
@@ -57,7 +60,7 @@ export function VideoForm({ video, error, saved }: Props) {
       backHref="/admin/videos"
       backLabel="Videos"
       title={isEdit ? "Edit video" : "New video"}
-      description="YouTube or Vimeo links shown on the public Videos page — no embed HTML."
+      description="YouTube or Vimeo links for the Videos page. Optionally tag a hub so the video also appears on that hub page."
       status={video?.status}
       error={errorCopy(error)}
       saved={saved}
@@ -78,8 +81,12 @@ export function VideoForm({ video, error, saved }: Props) {
               title={video.title}
               lines={[
                 { label: "Provider", value: String(video.provider) },
+                { label: "Hub", value: video.hub?.name ?? "None" },
                 { label: "URL", value: video.url },
-                { label: "Thumbnail", value: video.thumbnailMedia ? "Uploaded" : "None" },
+                {
+                  label: "Thumbnail",
+                  value: video.thumbnailMedia ? "Uploaded" : "None",
+                },
               ]}
             />
           ) : null}
@@ -103,9 +110,24 @@ export function VideoForm({ video, error, saved }: Props) {
               defaultValue={video?.description ?? ""}
             />
           </Field>
+          <Field
+            label="Hub"
+            optional
+            hint="Shown on that hub’s public page as well as the main Videos gallery."
+          >
+            <select name="hubId" defaultValue={video?.hubId ?? ""}>
+              <option value="">None</option>
+              {hubs.map((hub) => (
+                <option key={hub.id} value={hub.id}>
+                  {hub.name}
+                  {hub.status !== "PUBLISHED" ? ` (${hub.status.toLowerCase()})` : ""}
+                </option>
+              ))}
+            </select>
+          </Field>
         </FormSection>
 
-        <FormSection title="Video link" description="Paste a YouTube or Vimeo page URL.">
+        <FormSection title="Video link" description="Paste a YouTube or Vimeo page URL — not embed HTML.">
           <Field label="Video URL" full>
             <input
               name="url"

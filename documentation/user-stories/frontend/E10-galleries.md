@@ -53,3 +53,5 @@
 - [x] Videos render from stored provider URL/reference (not arbitrary embed code).
 - [x] Title and description shown.
 - [x] Unsupported providers fail gracefully.
+
+Hub-tagged videos (AD-B3-08) stay in this gallery. The hub page is FE-E6-08; do not filter them out of `/videos` here.

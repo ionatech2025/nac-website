@@ -12,6 +12,7 @@ export type AdminNavIcon =
   | "memberOrgs"
   | "team"
   | "programmes"
+  | "youthHubs"
   | "youthSpaces"
   | "about"
   | "figures"
@@ -67,6 +68,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         icon: "memberOrgs",
       },
       { href: "/admin/programmes", label: "Programmes", icon: "programmes" },
+      { href: "/admin/youth-hubs", label: "Hubs", icon: "youthHubs" },
       { href: "/admin/youth-spaces", label: "Youth spaces", icon: "youthSpaces" },
       { href: "/admin/about", label: "About", icon: "about" },
       { href: "/admin/key-figures", label: "Key figures", icon: "figures" },

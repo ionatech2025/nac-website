@@ -72,7 +72,10 @@ SiteSetting (key/value)
 PageContent (About, privacy, …)
 KeyFigure
 
-YouthRegion 1──* YouthSpace (*──* MediaAsset via YouthSpaceImage)
+YouthHub 1──* YouthSpace (*──* MediaAsset via YouthSpaceImage; hubId optional during remodel)
+YouthHub 1──* YouthHubImage → MediaAsset (3–5 on publish)
+YouthHub 1──* VideoLink (optional hub on a video)
+YouthRegion 1──* YouthSpace (legacy; removed from admin UI)
 Programme 1──* ProgrammeStrategy
 Programme *──* Document / Article (optional later via join; v1 can be soft links)
 
@@ -81,7 +84,7 @@ Article
 Opportunity 1──* OpportunityAttachment → MediaAsset
 Event
 PhotoAlbum 1──* PhotoImage → MediaAsset
-VideoLink
+VideoLink (optional hubId → YouthHub)
 Document → MediaAsset
 Partner
 FeaturedConcept
@@ -226,7 +229,30 @@ Reusable for covers, logos, gallery images, PDFs. Public pages use `mediaVariant
 | body | text? | |
 | sortOrder | int | |
 
-`YouthRegion`
+`YouthHub` (AD-B11-06 — replaces regions in admin/public UI)
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | uuid PK | |
+| name | text | |
+| slug | text UNIQUE | |
+| context | text | long description (rich-text conventions) |
+| sortOrder | int | |
+| status | ContentStatus | drafts may have &lt; 3 images; publish requires 3–5 |
+| publishedAt | timestamptz? | |
+| createdAt, updatedAt | timestamptz | |
+
+`YouthHubImage`
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | uuid PK | |
+| hubId | uuid FK → YouthHub | cascade delete |
+| mediaId | uuid FK → MediaAsset | |
+| caption | text? | |
+| sortOrder | int | first image = landing card |
+
+`YouthRegion` (legacy — kept in DB; admin UI removed)
 
 | Column | Type | Notes |
 | --- | --- | --- |
@@ -239,19 +265,31 @@ Reusable for covers, logos, gallery images, PDFs. Public pages use `mediaVariant
 | Column | Type | Notes |
 | --- | --- | --- |
 | id | uuid PK | |
-| regionId | uuid FK → YouthRegion | |
+| regionId | uuid FK → YouthRegion | kept (AD-B11-08) |
+| hubId | uuid? FK → YouthHub | required to publish |
 | name | text | |
 | slug | text UNIQUE | |
-| location | text? | area / place |
+| location | text? | area / place (kept) |
 | description | text | |
-| managingPartner | text? | |
-| services | text[] | list of services/activities |
-| mapUrl | text? | optional external map link (P3) |
-| sortOrder | int | |
+| managingPartner | text? | legacy free text — replaced by `YouthSpaceOrganisation` |
+| services | text[] | legacy — retired from admin |
+| mapUrl | text? | legacy — retired from admin |
+| imageId | uuid? FK → MediaAsset | single cover photo |
+| sortOrder | int | order within hub |
 | status | ContentStatus | |
 | createdAt, updatedAt | timestamptz | |
 
-`YouthSpaceImage`
+`YouthSpaceOrganisation` — managing orgs for a space (name + website/social link)
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | uuid PK | |
+| spaceId | uuid FK → YouthSpace | cascade delete |
+| name | text | unique within a hub (admin-enforced) |
+| websiteUrl | text | http(s) only |
+| sortOrder | int | |
+
+`YouthSpaceImage` (legacy gallery — admin uses `YouthSpace.imageId`)
 
 | Column | Type | Notes |
 | --- | --- | --- |
@@ -391,7 +429,7 @@ Past vs upcoming = query on `endAt` / `startAt`, not a separate table.
 
 `PhotoImage` — albumId, mediaId, caption, altText, sortOrder  
 
-`VideoLink` — title, description, provider (`VideoProvider`), url, thumbnailMediaId?, sortOrder, status  
+`VideoLink` — title, description, provider (`VideoProvider`), url, thumbnailMediaId?, hubId? (→ YouthHub; AD-B3-08), sortOrder, status  
 
 `DocumentCategory` — name, slug, sortOrder  
 

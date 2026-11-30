@@ -26,6 +26,8 @@ const UNUSED: Prisma.MediaAssetWhereInput = {
   featuredConceptImages: { none: {} },
   slideshowImages: { none: {} },
   youthSpaceImages: { none: {} },
+  youthSpaceCovers: { none: {} },
+  youthHubImages: { none: {} },
 };
 
 type MediaFiles = {

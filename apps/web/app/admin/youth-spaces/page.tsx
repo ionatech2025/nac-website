@@ -8,13 +8,13 @@ import styles from "../cms.module.css";
 import { loadStarterSpaces } from "./actions";
 import own from "./youth-spaces.module.css";
 
-type SearchParams = Promise<{ q?: string; region?: string; status?: string; done?: string }>;
+type SearchParams = Promise<{ q?: string; hub?: string; status?: string; done?: string }>;
 
 function flashCopy(done?: string): string | null {
   if (!done?.startsWith("starter-")) return null;
   const n = Number(done.slice("starter-".length));
   return n > 0
-    ? `Loaded ${n} starter spaces as drafts. Review each one, then publish.`
+    ? `Loaded ${n} starter spaces as drafts. Assign each to a hub, then publish.`
     : "Starter spaces were already loaded — nothing new to add.";
 }
 
@@ -24,21 +24,25 @@ export default async function YouthSpacesPage({ searchParams }: { searchParams: 
   const q = params.q?.trim() ?? "";
   const status = params.status && isContentStatus(params.status) ? params.status : undefined;
 
-  const regions = await prisma.youthRegion.findMany({
+  const hubs = await prisma.youthHub.findMany({
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     select: { id: true, name: true },
   });
-  const regionId = regions.some((r) => r.id === params.region) ? params.region : undefined;
+  const hubId = hubs.some((h) => h.id === params.hub) ? params.hub : undefined;
 
   const where: Prisma.YouthSpaceWhereInput = {
     ...(status ? { status } : {}),
-    ...(regionId ? { regionId } : {}),
+    ...(hubId ? { hubId } : {}),
     ...(q
       ? {
           OR: [
             { name: { contains: q, mode: "insensitive" } },
             { location: { contains: q, mode: "insensitive" } },
-            { managingPartner: { contains: q, mode: "insensitive" } },
+            {
+              organisations: {
+                some: { name: { contains: q, mode: "insensitive" } },
+              },
+            },
           ],
         }
       : {}),
@@ -46,8 +50,17 @@ export default async function YouthSpacesPage({ searchParams }: { searchParams: 
   const [spaces, total] = await Promise.all([
     prisma.youthSpace.findMany({
       where,
-      orderBy: [{ region: { sortOrder: "asc" } }, { sortOrder: "asc" }, { name: "asc" }],
-      include: { region: { select: { name: true } }, _count: { select: { images: true } } },
+      orderBy: [
+        { hub: { sortOrder: "asc" } },
+        { sortOrder: "asc" },
+        { name: "asc" },
+      ],
+      include: {
+        hub: { select: { name: true } },
+        region: { select: { name: true } },
+        organisations: { orderBy: { sortOrder: "asc" }, select: { name: true }, take: 3 },
+        _count: { select: { organisations: true } },
+      },
     }),
     prisma.youthSpace.count(),
   ]);
@@ -63,8 +76,8 @@ export default async function YouthSpacesPage({ searchParams }: { searchParams: 
           <h1>Youth spaces</h1>
         </div>
         <div className={own.actions}>
-          <Link href="/admin/youth-spaces/regions" className={styles.ghostButton}>
-            Regions ({regions.length})
+          <Link href="/admin/youth-hubs" className={styles.ghostButton}>
+            Hubs
           </Link>
           <Link href="/admin/youth-spaces/new" className={styles.primaryLink}>
             New space
@@ -78,9 +91,8 @@ export default async function YouthSpacesPage({ searchParams }: { searchParams: 
         <div className={own.starter}>
           <h2>No youth spaces yet</h2>
           <p>
-            Load the regions and spaces from the improvements document (Appendix A) to start from
-            NAC&apos;s list. They arrive as drafts so names and details can be checked before anything
-            goes public. Kunya is loaded once.
+            Load the Appendix A starter list as drafts, or create a space after you have a hub and
+            regions.
           </p>
           <form action={loadStarterSpaces}>
             <button type="submit" className={styles.button}>
@@ -93,15 +105,15 @@ export default async function YouthSpacesPage({ searchParams }: { searchParams: 
           <form className={styles.filters} method="get">
             <label>
               Search
-              <input name="q" defaultValue={q} placeholder="Name, location or partner" />
+              <input name="q" defaultValue={q} placeholder="Name, location or organisation" />
             </label>
             <label>
-              Region
-              <select name="region" defaultValue={regionId ?? ""}>
-                <option value="">All regions</option>
-                {regions.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.name}
+              Hub
+              <select name="hub" defaultValue={hubId ?? ""}>
+                <option value="">All hubs</option>
+                {hubs.map((h) => (
+                  <option key={h.id} value={h.id}>
+                    {h.name}
                   </option>
                 ))}
               </select>
@@ -128,9 +140,9 @@ export default async function YouthSpacesPage({ searchParams }: { searchParams: 
                 <thead>
                   <tr>
                     <th>Space</th>
+                    <th>Hub</th>
                     <th>Region</th>
-                    <th>Managing partner</th>
-                    <th>Photos</th>
+                    <th>Organisations</th>
                     <th>Status</th>
                     <th>Order</th>
                   </tr>
@@ -142,9 +154,15 @@ export default async function YouthSpacesPage({ searchParams }: { searchParams: 
                         <Link href={`/admin/youth-spaces/${s.id}`}>{s.name}</Link>
                         {s.location ? <span className={own.sub}>{s.location}</span> : null}
                       </td>
+                      <td>{s.hub?.name ?? <span className={own.muted}>—</span>}</td>
                       <td>{s.region.name}</td>
-                      <td>{s.managingPartner ?? <span className={own.muted}>—</span>}</td>
-                      <td>{s._count.images}</td>
+                      <td>
+                        {s._count.organisations === 0 ? (
+                          <span className={own.muted}>—</span>
+                        ) : (
+                          s.organisations.map((o) => o.name).join(", ")
+                        )}
+                      </td>
                       <td>
                         <StatusBadge status={s.status} />
                       </td>
