@@ -16,25 +16,31 @@ export default async function EditYouthSpacePage({ params, searchParams }: Props
   const query = await searchParams;
   if (!UUID.test(id)) notFound();
 
-  const [space, regions] = await Promise.all([
+  const [space, hubs, regions] = await Promise.all([
     prisma.youthSpace.findUnique({
       where: { id },
       include: {
-        images: {
-          orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-          select: {
-            id: true,
-            caption: true,
-            media: { select: { id: true, url: true, thumbUrl: true, altText: true } },
-          },
-        },
+        image: { select: { url: true, altText: true } },
+        organisations: { orderBy: [{ sortOrder: "asc" }, { id: "asc" }] },
+        hub: { select: { name: true, slug: true } },
+        region: { select: { name: true } },
       },
+    }),
+    prisma.youthHub.findMany({
+      orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+      select: { id: true, name: true, status: true },
     }),
     prisma.youthRegion.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] }),
   ]);
   if (!space) notFound();
 
   return (
-    <SpaceForm space={space} regions={regions} error={query.error} saved={query.saved === "1"} />
+    <SpaceForm
+      space={space}
+      hubs={hubs}
+      regions={regions}
+      error={query.error}
+      saved={query.saved === "1"}
+    />
   );
 }

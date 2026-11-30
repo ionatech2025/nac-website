@@ -31,7 +31,10 @@ export default async function VideosListPage({
           }
         : {}),
     },
-    include: { thumbnailMedia: { select: { url: true } } },
+    include: {
+      thumbnailMedia: { select: { url: true } },
+      hub: { select: { name: true } },
+    },
     orderBy: [{ sortOrder: "asc" }, { updatedAt: "desc" }],
   });
 
@@ -77,6 +80,7 @@ export default async function VideosListPage({
               <tr>
                 <th>Thumb</th>
                 <th>Title</th>
+                <th>Hub</th>
                 <th>Provider</th>
                 <th>Status</th>
                 <th>Order</th>
@@ -101,6 +105,7 @@ export default async function VideosListPage({
                   <td>
                     <Link href={`/admin/videos/${v.id}`}>{v.title}</Link>
                   </td>
+                  <td>{v.hub?.name ?? "—"}</td>
                   <td>{v.provider}</td>
                   <td>
                     <StatusBadge status={v.status} />

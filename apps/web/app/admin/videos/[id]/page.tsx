@@ -12,17 +12,28 @@ export default async function EditVideoPage({ params, searchParams }: Props) {
   await requireAdmin();
   const { id } = await params;
   const query = await searchParams;
-  const video = await prisma.videoLink.findUnique({
-    where: { id },
-    include: {
-      thumbnailMedia: { select: { url: true, altText: true } },
-    },
-  });
-  if (!video) {
-    notFound();
-  }
+
+  const [video, hubs] = await Promise.all([
+    prisma.videoLink.findUnique({
+      where: { id },
+      include: {
+        thumbnailMedia: { select: { url: true, altText: true } },
+        hub: { select: { name: true } },
+      },
+    }),
+    prisma.youthHub.findMany({
+      orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+      select: { id: true, name: true, status: true },
+    }),
+  ]);
+  if (!video) notFound();
 
   return (
-    <VideoForm video={video} error={query.error} saved={query.saved === "1"} />
+    <VideoForm
+      video={video}
+      hubs={hubs}
+      error={query.error}
+      saved={query.saved === "1"}
+    />
   );
 }

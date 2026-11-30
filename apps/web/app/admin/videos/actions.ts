@@ -3,17 +3,18 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { optionalRichText } from "../../../lib/rich-text";
 import { prisma } from "@repo/database";
-import { assertAdminSession } from "../../../lib/require-admin";
 import type { ContentStatusValue } from "../../../lib/content-status";
-import { parseVideoUrl } from "../../../lib/video-provider";
+import { optionalRichText } from "../../../lib/rich-text";
+import { assertAdminSession } from "../../../lib/require-admin";
 import { saveImageUpload } from "../../../lib/save-image-upload";
+import { parseVideoUrl } from "../../../lib/video-provider";
 
 const fields = z.object({
   title: z.string().trim().min(1).max(200),
   description: optionalRichText(5000),
   sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
+  hubId: z.uuid().optional(),
 });
 
 function s(formData: FormData, key: string): string {
@@ -25,100 +26,140 @@ function fileField(formData: FormData): File | null {
   return value instanceof File ? value : null;
 }
 
-function revalidateVideo(id?: string) {
+async function hubSlug(hubId: string | null | undefined): Promise<string | null> {
+  if (!hubId) return null;
+  const hub = await prisma.youthHub.findUnique({
+    where: { id: hubId },
+    select: { slug: true },
+  });
+  return hub?.slug ?? null;
+}
+
+async function revalidateVideo(
+  id?: string,
+  hubSlugNow?: string | null,
+  previousHubSlug?: string | null,
+) {
   revalidatePath("/admin/videos");
   if (id) revalidatePath(`/admin/videos/${id}`);
+  revalidatePath("/videos");
+  if (hubSlugNow) revalidatePath(`/youth-spaces/${hubSlugNow}`);
+  if (previousHubSlug && previousHubSlug !== hubSlugNow) {
+    revalidatePath(`/youth-spaces/${previousHubSlug}`);
+  }
 }
 
-async function setStatus(id: string, status: ContentStatusValue) {
-  await assertAdminSession();
-  await prisma.videoLink.update({ where: { id }, data: { status } });
-  revalidateVideo(id);
-}
-
-export async function createVideo(formData: FormData) {
-  await assertAdminSession();
+function parseFields(formData: FormData, errorPath: string) {
+  const hubRaw = s(formData, "hubId");
   const parsed = fields.safeParse({
     title: s(formData, "title"),
     description: s(formData, "description") || undefined,
     sortOrder: s(formData, "sortOrder") || "0",
+    hubId: hubRaw || undefined,
   });
   const video = parseVideoUrl(s(formData, "url"));
-  if (!parsed.success) {
-    redirect("/admin/videos/new?error=validation");
-  }
-  if (!video.ok) {
-    redirect(`/admin/videos/new?error=url-${video.error}`);
+  if (!parsed.success) redirect(`${errorPath}?error=validation`);
+  if (!video.ok) redirect(`${errorPath}?error=url-${video.error}`);
+  return {
+    ...parsed.data,
+    hubId: parsed.data.hubId ?? null,
+    provider: video.provider,
+    url: video.url,
+  };
+}
+
+export async function createVideo(formData: FormData) {
+  await assertAdminSession();
+  const data = parseFields(formData, "/admin/videos/new");
+
+  if (data.hubId) {
+    const hub = await prisma.youthHub.findUnique({
+      where: { id: data.hubId },
+      select: { id: true },
+    });
+    if (!hub) redirect("/admin/videos/new?error=hub");
   }
 
   let thumbnailMediaId: string | null = null;
   const file = fileField(formData);
   if (file && file.size > 0) {
     const upload = await saveImageUpload(file, "videos");
-    if (!upload.ok) {
-      redirect(`/admin/videos/new?error=image-${upload.error}`);
-    }
+    if (!upload.ok) redirect(`/admin/videos/new?error=image-${upload.error}`);
     thumbnailMediaId = upload.mediaId;
   }
 
   const row = await prisma.videoLink.create({
     data: {
-      title: parsed.data.title,
-      description: parsed.data.description || null,
-      provider: video.provider,
-      url: video.url,
-      sortOrder: parsed.data.sortOrder,
+      title: data.title,
+      description: data.description || null,
+      provider: data.provider,
+      url: data.url,
+      sortOrder: data.sortOrder,
+      hubId: data.hubId,
       thumbnailMediaId,
       status: "DRAFT",
     },
   });
 
-  revalidateVideo();
+  await revalidateVideo(undefined, await hubSlug(data.hubId));
   redirect(`/admin/videos/${row.id}`);
 }
 
 export async function updateVideo(id: string, formData: FormData) {
   await assertAdminSession();
-  const parsed = fields.safeParse({
-    title: s(formData, "title"),
-    description: s(formData, "description") || undefined,
-    sortOrder: s(formData, "sortOrder") || "0",
+  const data = parseFields(formData, `/admin/videos/${id}`);
+
+  const before = await prisma.videoLink.findUnique({
+    where: { id },
+    select: { hubId: true, hub: { select: { slug: true } } },
   });
-  const video = parseVideoUrl(s(formData, "url"));
-  if (!parsed.success) {
-    redirect(`/admin/videos/${id}?error=validation`);
-  }
-  if (!video.ok) {
-    redirect(`/admin/videos/${id}?error=url-${video.error}`);
+  if (!before) redirect("/admin/videos");
+
+  if (data.hubId) {
+    const hub = await prisma.youthHub.findUnique({
+      where: { id: data.hubId },
+      select: { id: true },
+    });
+    if (!hub) redirect(`/admin/videos/${id}?error=hub`);
   }
 
-  const data: {
+  const update: {
     title: string;
     description: string | null;
     provider: "YOUTUBE" | "VIMEO";
     url: string;
     sortOrder: number;
+    hubId: string | null;
     thumbnailMediaId?: string;
   } = {
-    title: parsed.data.title,
-    description: parsed.data.description || null,
-    provider: video.provider,
-    url: video.url,
-    sortOrder: parsed.data.sortOrder,
+    title: data.title,
+    description: data.description || null,
+    provider: data.provider,
+    url: data.url,
+    sortOrder: data.sortOrder,
+    hubId: data.hubId,
   };
 
   const file = fileField(formData);
   if (file && file.size > 0) {
     const upload = await saveImageUpload(file, "videos");
-    if (!upload.ok) {
-      redirect(`/admin/videos/${id}?error=image-${upload.error}`);
-    }
-    data.thumbnailMediaId = upload.mediaId;
+    if (!upload.ok) redirect(`/admin/videos/${id}?error=image-${upload.error}`);
+    update.thumbnailMediaId = upload.mediaId;
   }
 
-  await prisma.videoLink.update({ where: { id }, data });
-  revalidateVideo(id);
+  await prisma.videoLink.update({ where: { id }, data: update });
+  await revalidateVideo(id, await hubSlug(data.hubId), before.hub?.slug);
   redirect(`/admin/videos/${id}?saved=1`);
+}
+
+async function setStatus(id: string, status: ContentStatusValue) {
+  await assertAdminSession();
+  const row = await prisma.videoLink.update({
+    where: { id },
+    data: { status },
+    select: { hub: { select: { slug: true } } },
+  });
+  await revalidateVideo(id, row.hub?.slug);
 }
 
 export async function publishVideo(id: string) {
