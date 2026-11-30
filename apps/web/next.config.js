@@ -19,9 +19,16 @@ const nextConfig = {
         hostname: "nacuganda.org",
         pathname: "/sites/default/files/**",
       },
+      // Exact store host — wildcard `*.public.blob…` is unreliable with next/image.
+      {
+        protocol: "https",
+        hostname: "zigpe2yytjh8hrnm.public.blob.vercel-storage.com",
+        pathname: "/**",
+      },
       {
         protocol: "https",
         hostname: "*.public.blob.vercel-storage.com",
+        pathname: "/**",
       },
     ],
   },

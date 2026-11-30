@@ -38,6 +38,7 @@ export function LatestStories({ stories }: Props) {
                     fill
                     sizes="(max-width: 900px) 100vw, 60vw"
                     className={styles.image}
+                    unoptimized
                   />
                 </div>
               ) : null}
@@ -65,6 +66,7 @@ export function LatestStories({ stories }: Props) {
                         fill
                         sizes="(max-width: 700px) 100vw, 280px"
                         className={styles.image}
+                        unoptimized
                       />
                     </div>
                   ) : null}
