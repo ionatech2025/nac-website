@@ -43,6 +43,7 @@
 
 .inner {
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 1.35rem;
@@ -50,6 +51,7 @@
   min-height: var(--header-h);
   margin: 0 auto;
   padding: 0.55rem 1.25rem;
+  overflow: visible;
 }
 
 .brand {

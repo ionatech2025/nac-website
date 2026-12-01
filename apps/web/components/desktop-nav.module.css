@@ -23,7 +23,7 @@
 .list {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   gap: 0.1rem;
   margin: 0;
@@ -110,6 +110,11 @@
 
 .group {
   position: relative;
+}
+
+/* Mega menu anchors to `.nav` so the panel never blows out the flex row */
+.megaGroup {
+  position: static;
 }
 
 
