@@ -1,10 +1,10 @@
 /* Site footer */
 .footer {
-  --f-green: var(--nac-green, #17734f);
-  --f-green-deep: var(--nac-green-deep, #0b4e36);
-  --f-ink: var(--nac-ink, #14231c);
-  --f-muted: var(--nac-muted, #526159);
-  --f-gold: #e8a838;
+  --f-green: var(--nac-orange, #e86f12);
+  --f-green-deep: var(--nac-orange-deep, #c45408);
+  --f-ink: var(--nac-ink, #1a1a1a);
+  --f-muted: var(--nac-muted, #5c5c5c);
+  --f-gold: var(--nac-blue, #0b8fc9);
 
   position: relative;
   isolation: isolate;
@@ -14,15 +14,15 @@
   background:
     radial-gradient(
       520px 320px at 8% 0%,
-      rgb(232 168 56 / 0.2),
+      rgb(232 111 18 / 0.16),
       transparent 70%
     ),
     radial-gradient(
       640px 360px at 100% 100%,
-      rgb(23 115 79 / 0.16),
+      rgb(11 143 201 / 0.12),
       transparent 70%
     ),
-    linear-gradient(180deg, #eef5f0 0%, #e0eee5 100%);
+    linear-gradient(180deg, #faf7f2 0%, #f0e9e0 100%);
   color: var(--f-ink);
 }
 

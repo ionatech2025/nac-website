@@ -1,22 +1,22 @@
-/* Site header */
+/* Site header — Dreamtown-like large brand mark */
 .header {
-  --nac-primary: var(--color-primary, #0f6b3a);
-  --nac-primary-dark: var(--color-primary-dark, #0a4a28);
-  --nac-accent: var(--color-accent, #f2a900);
-  --nac-ink: var(--color-text, #14231b);
-  --nac-muted: var(--color-muted, #5b6b62);
-  --header-h: 84px;
+  --nac-primary: var(--color-primary, #e86f12);
+  --nac-primary-dark: var(--color-primary-dark, #c45408);
+  --nac-accent: var(--color-accent, #0b8fc9);
+  --nac-ink: var(--color-text, #1a1a1a);
+  --nac-muted: var(--color-muted, #5c5c5c);
+  --header-h: 108px;
 
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgb(255 255 255 / 0.82);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid rgb(15 107 58 / 0.1);
+  background: rgb(250 247 242 / 0.94);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid rgb(232 111 18 / 0.14);
   box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.6) inset,
-    0 8px 30px -18px rgb(10 74 40 / 0.35);
+    0 1px 0 rgb(255 255 255 / 0.7) inset,
+    0 12px 32px -22px rgb(196 84 8 / 0.4);
   transition: box-shadow 0.3s ease, background 0.3s ease;
 }
 
@@ -28,7 +28,7 @@
   background: linear-gradient(
     90deg,
     var(--nac-primary),
-    var(--nac-accent) 55%,
+    var(--nac-accent) 50%,
     var(--nac-primary)
   );
   background-size: 200% 100%;
@@ -45,41 +45,44 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.35rem;
   max-width: 1280px;
   min-height: var(--header-h);
   margin: 0 auto;
-  padding: 0.5rem 1.25rem;
+  padding: 0.55rem 1.25rem;
 }
 
 .brand {
+  position: relative;
+  z-index: 90;
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.85rem;
   flex-shrink: 0;
   text-decoration: none;
   color: var(--nac-ink);
 }
 
 .logo {
-  width: 56px;
-  height: 56px;
+  width: auto;
+  height: 84px;
+  max-width: min(280px, 48vw);
   object-fit: contain;
-  border-radius: 14px;
+  object-position: left center;
   transition:
-    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
     filter 0.3s ease;
-  filter: drop-shadow(0 4px 8px rgb(15 107 58 / 0.18));
+  filter: drop-shadow(0 4px 12px rgb(232 111 18 / 0.22));
 }
 
 .brand:hover .logo,
 .brand:focus-visible .logo {
-  transform: rotate(-6deg) scale(1.08);
-  filter: drop-shadow(0 6px 12px rgb(15 107 58 / 0.3));
+  transform: scale(1.04);
+  filter: drop-shadow(0 6px 14px rgb(232 111 18 / 0.32));
 }
 
 .brandText {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 0.05rem;
   line-height: 1.15;
@@ -117,51 +120,47 @@
     animation-timeline: scroll(root block);
     animation-range: 0 120px;
   }
-
-  .header .brandText {
-    animation: tagline-fade linear both;
-    animation-timeline: scroll(root block);
-    animation-range: 0 80px;
-  }
 }
 
 @keyframes header-condense {
   to {
-    background: rgb(255 255 255 / 0.94);
-    box-shadow: 0 12px 34px -18px rgb(10 74 40 / 0.5);
+    background: rgb(250 247 242 / 0.96);
+    box-shadow: 0 12px 34px -18px rgb(196 84 8 / 0.45);
   }
 }
 
 @keyframes inner-condense {
   to {
-    min-height: 64px;
+    min-height: 84px;
   }
 }
 
 @keyframes logo-condense {
   to {
-    width: 44px;
-    height: 44px;
+    height: 68px;
+    max-width: min(220px, 42vw);
   }
 }
 
-@keyframes tagline-fade {
-  to {
-    opacity: 0;
-    max-height: 0;
-    margin-top: 0;
-  }
-}
-
-@media (max-width: 1100px) {
-  .brandText {
-    display: none;
+@media (min-width: 1100px) {
+  .logo {
+    height: 92px;
+    max-width: 300px;
   }
 }
 
 @media (max-width: 1023px) {
   .inner {
     justify-content: space-between;
+  }
+
+  .header {
+    --header-h: 88px;
+  }
+
+  .logo {
+    height: 68px;
+    max-width: min(220px, 58vw);
   }
 }
 
@@ -172,8 +171,7 @@
 
   .header,
   .header .inner,
-  .header .logo,
-  .header .brandText {
+  .header .logo {
     animation: none !important;
   }
 

@@ -41,8 +41,6 @@ export function SiteFooter({ settings }: Props) {
             height={160}
             className={styles.logo}
           />
-          <p className={styles.org}>{settings.orgName}</p>
-          <p className={styles.tagline}>{settings.tagline}</p>
           <p className={styles.copy}>{settings.copyright}</p>
           <p className={styles.legal}>
             <Link href="/privacy">Privacy notice</Link>
