@@ -2,13 +2,13 @@
 .grid {
   display: grid;
   margin-top: 2.5rem;
-  border: 1px solid rgb(15 107 58 / 0.28);
+  border: 1px solid rgb(232 111 18 / 0.28);
   background: #fafafa;
 }
 
 .block {
-  --panel: var(--nac-green, #0f6b3a);
-  --panel-deep: var(--nac-green-deep, #0a4a28);
+  --panel: var(--nac-green, #e86f12);
+  --panel-deep: var(--nac-green-deep, #c45408);
   --mark-idle: #ececec;
   --mark-active: #c4a35a;
 
@@ -16,7 +16,7 @@
   isolation: isolate;
   min-height: 16rem;
   cursor: pointer;
-  border-bottom: 1px solid rgb(15 107 58 / 0.28);
+  border-bottom: 1px solid rgb(232 111 18 / 0.28);
   background: #fafafa;
   outline: none;
 }
@@ -212,8 +212,8 @@
   }
 
   .block {
-    border-right: 1px solid rgb(15 107 58 / 0.28);
-    border-bottom: 1px solid rgb(15 107 58 / 0.28);
+    border-right: 1px solid rgb(232 111 18 / 0.28);
+    border-bottom: 1px solid rgb(232 111 18 / 0.28);
   }
 
   .block:nth-child(2n) {

@@ -18,13 +18,9 @@ export function SiteHeader({ items }: Props) {
             src="/brand/nac-logo.png"
             alt=""
             className={styles.logo}
-            width={112}
-            height={112}
+            width={300}
+            height={92}
           />
-          <span className={styles.brandText}>
-            <span className={styles.taglineLine}>Locally Engaged</span>
-            <span className={styles.taglineLine}>Globally Connected</span>
-          </span>
         </Link>
 
         <DesktopNav items={items} />
