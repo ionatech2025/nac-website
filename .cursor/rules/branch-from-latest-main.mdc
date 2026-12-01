@@ -1,0 +1,16 @@
+---
+description: Always cut new work branches from an up-to-date local main
+alwaysApply: true
+---
+
+# Branch from latest main
+
+Whenever starting a **new / fresh** git branch for work in this repo:
+
+1. `git switch main` (or `git checkout main`)
+2. `git pull origin main` so local main matches remote
+3. `git switch -c <new-branch-name>` off that updated main
+
+Do **not** branch from an old feature branch, a stale local main, or a previous PR branch. This avoids the merge conflicts and duplicate Youth Hubs / schema drift that happen when work is based on outdated history.
+
+If recovering from a bad branch, create a fresh branch with the steps above and port only the intended changes — do not merge conflicting parallel implementations.

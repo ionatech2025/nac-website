@@ -30,7 +30,7 @@
   height: 100%;
   background:
     radial-gradient(circle at 30% 20%, rgb(224 160 26 / 0.3), transparent 45%),
-    linear-gradient(145deg, rgb(15 107 58 / 0.18), rgb(15 107 58 / 0.05));
+    linear-gradient(145deg, rgb(232 111 18 / 0.18), rgb(232 111 18 / 0.05));
 }
 
 .copy {

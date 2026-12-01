@@ -3,7 +3,7 @@
   padding: 1.6rem 1.35rem;
   border-radius: 1.15rem;
   background:
-    radial-gradient(circle at 8% 0%, rgb(15 107 58 / 0.1), transparent 45%),
+    radial-gradient(circle at 8% 0%, rgb(232 111 18 / 0.1), transparent 45%),
     linear-gradient(180deg, #fff, var(--nac-cream));
   border: 1px solid rgb(207 224 213 / 0.9);
 }

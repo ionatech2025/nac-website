@@ -34,7 +34,7 @@
 
 .tab:hover,
 .tab:focus-visible {
-  background: rgb(15 107 58 / 0.08);
+  background: rgb(232 111 18 / 0.08);
   color: var(--nac-green-deep);
 }
 

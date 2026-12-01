@@ -9,7 +9,7 @@
 
 .band {
   background:
-    radial-gradient(circle at 6% 0%, rgb(15 107 58 / 0.09), transparent 44%),
+    radial-gradient(circle at 6% 0%, rgb(232 111 18 / 0.09), transparent 44%),
     linear-gradient(180deg, var(--nac-cream), rgb(243 248 244 / 0.95));
   border-block: 1px solid rgb(207 224 213 / 0.75);
 }

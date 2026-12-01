@@ -1,26 +1,33 @@
 :root {
-  /* NAC brand — forest green + warm gold, photography-first NGO feel */
-  --nac-green: #0f6b3a;
-  --nac-green-deep: #084528;
-  --nac-green-soft: #1a7f4a;
-  --nac-accent: #e0a01a;
-  --nac-accent-deep: #b87a0c;
-  --nac-ink: #12201a;
-  --nac-muted: #4a5c53;
-  --nac-line: #cfe0d5;
-  --nac-surface: #eef6f1;
-  --nac-paper: #f5f9f6;
-  --nac-cream: #f7f4ee;
+  /* NAC brand — logo orange primary, azure secondary, warm paper (Dreamtown-like) */
+  --nac-orange: #e86f12;
+  --nac-orange-deep: #c45408;
+  --nac-orange-soft: #f08c35;
+  --nac-blue: #0b8fc9;
+  --nac-blue-deep: #0874a3;
+  --nac-forest: #2f9e4a;
+  --nac-ink: #1a1a1a;
+  --nac-muted: #5c5c5c;
+  --nac-line: #e6d9cc;
+  --nac-surface: #fff4eb;
+  --nac-paper: #faf7f2;
+  --nac-cream: #f7f1ea;
+  /* Legacy primary aliases → orange (existing components use --nac-green*) */
+  --nac-green: var(--nac-orange);
+  --nac-green-deep: var(--nac-orange-deep);
+  --nac-green-soft: var(--nac-orange-soft);
+  --nac-accent: var(--nac-blue);
+  --nac-accent-deep: var(--nac-blue-deep);
   --nac-max: 72rem;
   --nac-gutter: clamp(1rem, 3.5vw, 1.75rem);
   --nac-section-y: clamp(3rem, 8vw, 5.5rem);
   /* Header / nav bridge tokens */
-  --color-primary: var(--nac-green);
-  --color-primary-dark: var(--nac-green-deep);
-  --color-accent: var(--nac-accent);
+  --color-primary: var(--nac-orange);
+  --color-primary-dark: var(--nac-orange-deep);
+  --color-accent: var(--nac-blue);
   --color-text: var(--nac-ink);
   --color-muted: var(--nac-muted);
-  --color-tint: #e7f3eb;
+  --color-tint: #fff1e6;
   --background: var(--nac-paper);
   --foreground: var(--nac-ink);
 }
@@ -40,9 +47,9 @@ body {
   min-height: 100vh;
   color: var(--foreground);
   background:
-    radial-gradient(ellipse 65% 40% at 100% -5%, rgb(224 160 26 / 0.12), transparent 55%),
-    radial-gradient(ellipse 50% 38% at -8% 12%, rgb(15 107 58 / 0.12), transparent 52%),
-    linear-gradient(180deg, #f7faf7 0%, #eef5f0 48%, #e8f1eb 100%);
+    radial-gradient(ellipse 60% 42% at 100% -8%, rgb(232 111 18 / 0.14), transparent 55%),
+    radial-gradient(ellipse 48% 36% at -6% 10%, rgb(11 143 201 / 0.1), transparent 52%),
+    linear-gradient(180deg, #faf7f2 0%, #f5efe8 48%, #f0e9e0 100%);
   font-family: var(--font-body), "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -66,7 +73,7 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--nac-green);
+  outline: 2px solid var(--nac-orange);
   outline-offset: 2px;
 }
 

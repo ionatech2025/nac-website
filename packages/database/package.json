@@ -12,7 +12,7 @@
     "db:validate": "dotenv -e ../../.env -- prisma validate",
     "db:format": "prisma format",
     "db:migrate:dev": "dotenv -e ../../.env -- prisma migrate dev",
-    "db:migrate:deploy": "dotenv -e ../../.env -- prisma migrate deploy",
+    "db:migrate:deploy": "node ./scripts/migrate-deploy.mjs",
     "db:seed": "dotenv -e ../../.env -- tsx prisma/seed.ts",
     "db:studio": "dotenv -e ../../.env -- prisma studio"
   },

@@ -65,7 +65,7 @@ function MegaGroup({
   useOutsideClose(open, rootRef, onClose);
 
   return (
-    <li ref={rootRef} className={styles.group}>
+    <li ref={rootRef} className={`${styles.group} ${styles.megaGroup}`}>
       <button
         type="button"
         className={groupActive ? styles.activeTrigger : styles.trigger}
@@ -82,6 +82,11 @@ function MegaGroup({
       <NavMegaPanel
         id={panelId}
         overviewHref={item.href}
+        overviewLabel={
+          item.label.toLowerCase().includes("youth")
+            ? "All youth spaces"
+            : `All ${item.label.toLowerCase()}`
+        }
         columns={columns}
         pathname={pathname}
         open={open}
