@@ -5,7 +5,7 @@
       "root": "apps/web",
       "framework": "nextjs",
       "installCommand": "cd ../.. && npm install",
-      "buildCommand": "cd ../.. && npm run db:generate --workspace=@repo/database && npm run build --workspace=web"
+      "buildCommand": "cd ../.. && npm run db:generate --workspace=@repo/database && npm run db:migrate:deploy --workspace=@repo/database && npm run build --workspace=web"
     }
   },
   "crons": [

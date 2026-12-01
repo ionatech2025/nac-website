@@ -113,7 +113,7 @@ Root [`vercel.json`](vercel.json) defines a single service `web` with a catch-al
 | `AUTH_SECRET` | Long random string (`openssl rand -base64 32`) |
 | `AUTH_URL` | Production site URL (e.g. `https://your-app.vercel.app`) |
 
-Apply migrations against that database before relying on login (`npm run db:migrate:deploy --workspace=@repo/database` with a local `.env` pointing at Neon, or Prisma from CI). Seed the admin user once for production.
+Vercel’s build runs `db:migrate:deploy` against `DATABASE_URL` before `next build`, so schema migrations (for example Youth Hubs `YouthRegion.slug`) apply on each deploy. Locally, run the same with a root `.env`. Seed the admin user once for production.
 
 Connect the Git branch that contains `/admin` (e.g. merge `b01-authentication` into `main`, or deploy that branch’s preview).
 
