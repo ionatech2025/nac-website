@@ -1,10 +1,10 @@
-/* Home page: contact & location summary */
+﻿/* Home page: contact & location summary */
 .section {
-  --nac-primary: var(--color-primary, #0f6b3a);
-  --nac-primary-dark: var(--color-primary-dark, #0a4a28);
-  --nac-accent: var(--color-accent, #f2a900);
-  --nac-ink: var(--color-text, #14231b);
-  --nac-tint: var(--color-tint, #eaf5ee);
+  --nac-primary: var(--color-primary, #e86f12);
+  --nac-primary-dark: var(--color-primary-dark, #c45408);
+  --nac-accent: var(--color-accent, #0b8fc9);
+  --nac-ink: var(--color-text, #1a1a1a);
+  --nac-tint: var(--color-tint, #fff1e6);
 
   position: relative;
   overflow: hidden;
@@ -17,7 +17,7 @@
     ),
     radial-gradient(
       620px 300px at 0% 100%,
-      rgb(15 107 58 / 0.12),
+      rgb(232 111 18 / 0.12),
       transparent 70%
     ),
     linear-gradient(180deg, #fff, var(--nac-tint));
@@ -31,7 +31,7 @@
   width: 340px;
   height: 340px;
   border-radius: 50%;
-  border: 40px solid rgb(15 107 58 / 0.06);
+  border: 40px solid rgb(232 111 18 / 0.06);
   pointer-events: none;
 }
 
@@ -83,9 +83,9 @@
   background: rgb(255 255 255 / 0.85);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  border: 1px solid rgb(15 107 58 / 0.12);
+  border: 1px solid rgb(232 111 18 / 0.12);
   border-radius: 22px;
-  box-shadow: 0 20px 40px -26px rgb(10 74 40 / 0.45);
+  box-shadow: 0 20px 40px -26px rgb(196 84 8 / 0.45);
   transition:
     transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.3s ease,
@@ -103,8 +103,8 @@
 
 .grid > div:hover {
   transform: translateY(-5px);
-  border-color: rgb(15 107 58 / 0.28);
-  box-shadow: 0 30px 50px -28px rgb(10 74 40 / 0.55);
+  border-color: rgb(232 111 18 / 0.28);
+  box-shadow: 0 30px 50px -28px rgb(196 84 8 / 0.55);
 }
 
 .label {
@@ -167,7 +167,7 @@
     var(--nac-primary),
     var(--nac-primary-dark)
   );
-  box-shadow: 0 12px 24px -10px rgb(15 107 58 / 0.7);
+  box-shadow: 0 12px 24px -10px rgb(232 111 18 / 0.7);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -195,7 +195,7 @@
 
 .cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 30px -12px rgb(15 107 58 / 0.75);
+  box-shadow: 0 18px 30px -12px rgb(232 111 18 / 0.75);
 }
 
 .cta:hover::before {

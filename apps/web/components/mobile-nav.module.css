@@ -117,11 +117,11 @@
 
 .link:hover,
 .link:focus-visible {
-  background: rgb(11 78 54 / 0.08);
+  background: rgb(196 84 8 / 0.08);
 }
 
 .activeLink {
-  background: rgb(11 78 54 / 0.12);
+  background: rgb(196 84 8 / 0.12);
   color: var(--nac-green-deep);
 }
 

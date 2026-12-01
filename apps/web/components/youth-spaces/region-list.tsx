@@ -1,21 +1,22 @@
+import Link from "next/link";
 import { EmptyState } from "@/components/content-states";
 import {
   regionSectionId,
-  type YouthRegionGroup,
+  type YouthHubGroup,
 } from "@/lib/youth-spaces-data";
 import { SpaceCard } from "./space-card";
 import styles from "./region-list.module.css";
 
 type Props = {
-  regions: YouthRegionGroup[];
+  regions: YouthHubGroup[];
 };
 
 export function RegionList({ regions }: Props) {
   if (regions.length === 0) {
     return (
       <EmptyState
-        title="No youth spaces published yet"
-        message="Spaces will appear here by region when they are published."
+        title="No youth hubs published yet"
+        message="Hubs and their spaces will appear here when they are published."
       />
     );
   }
@@ -23,33 +24,41 @@ export function RegionList({ regions }: Props) {
   return (
     <div className={styles.wrap}>
       {regions.length > 1 ? (
-        <nav className={styles.jumps} aria-label="Jump to region">
-          <p className={styles.jumpsLabel}>Regions</p>
+        <nav className={styles.jumps} aria-label="Jump to hub">
+          <p className={styles.jumpsLabel}>Hubs</p>
           <ul className={styles.jumpsList}>
-            {regions.map((region) => (
-              <li key={region.id}>
-                <a href={`#${regionSectionId(region.name)}`}>{region.name}</a>
+            {regions.map((hub) => (
+              <li key={hub.id}>
+                <a href={`#${regionSectionId(hub.name)}`}>{hub.name}</a>
               </li>
             ))}
           </ul>
         </nav>
       ) : null}
 
-      {regions.map((region) => (
+      {regions.map((hub) => (
         <section
-          key={region.id}
-          id={regionSectionId(region.name)}
+          key={hub.id}
+          id={regionSectionId(hub.name)}
           className={styles.region}
-          aria-labelledby={`${regionSectionId(region.name)}-heading`}
+          aria-labelledby={`${regionSectionId(hub.name)}-heading`}
         >
-          <h2
-            id={`${regionSectionId(region.name)}-heading`}
-            className={styles.regionTitle}
-          >
-            {region.name}
-          </h2>
+          <div className={styles.regionHead}>
+            <h2
+              id={`${regionSectionId(hub.name)}-heading`}
+              className={styles.regionTitle}
+            >
+              {hub.name}
+            </h2>
+            <Link href={`/youth-hubs/${hub.slug}`} className={styles.hubLink}>
+              View hub
+            </Link>
+          </div>
+          {hub.summary?.trim() ? (
+            <p className={styles.hubSummary}>{hub.summary.trim()}</p>
+          ) : null}
           <ul className={styles.spaces}>
-            {region.spaces.map((space) => (
+            {hub.spaces.map((space) => (
               <SpaceCard key={space.id} space={space} />
             ))}
           </ul>

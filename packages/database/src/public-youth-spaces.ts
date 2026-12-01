@@ -15,31 +15,57 @@ const SPACE_FIELDS = {
   mapUrl: true,
 } as const;
 
+const REGION_FIELDS = {
+  id: true,
+  name: true,
+  slug: true,
+  summary: true,
+  videoUrl: true,
+} as const;
+
+const SPACE_CARD_SELECT = {
+  ...SPACE_FIELDS,
+  images: {
+    orderBy: IMAGE_ORDER,
+    take: 1,
+    select: { caption: true, media: { select: PUBLIC_IMAGE_SELECT } },
+  },
+} as const;
+
 /**
- * Youth Spaces landing (FE-E6-01/02): regions in admin order with their
- * PUBLISHED spaces and each space's first photo. Empty regions are dropped.
+ * Youth Hubs landing (FE-E6): hubs (regions) in admin order with PUBLISHED
+ * spaces and each space's first photo. Empty hubs are dropped.
  */
 export async function listPublishedYouthRegions() {
   const regions = await prisma.youthRegion.findMany({
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     select: {
-      id: true,
-      name: true,
+      ...REGION_FIELDS,
       spaces: {
         where: { status: "PUBLISHED" },
         orderBy: SPACE_ORDER,
-        select: {
-          ...SPACE_FIELDS,
-          images: {
-            orderBy: IMAGE_ORDER,
-            take: 1,
-            select: { caption: true, media: { select: PUBLIC_IMAGE_SELECT } },
-          },
-        },
+        select: SPACE_CARD_SELECT,
       },
     },
   });
   return regions.filter((region) => region.spaces.length > 0);
+}
+
+/** Hub detail by slug; null when missing or no published spaces. */
+export async function getPublishedYouthHubBySlug(slug: string) {
+  const hub = await prisma.youthRegion.findFirst({
+    where: { slug },
+    select: {
+      ...REGION_FIELDS,
+      spaces: {
+        where: { status: "PUBLISHED" },
+        orderBy: SPACE_ORDER,
+        select: SPACE_CARD_SELECT,
+      },
+    },
+  });
+  if (!hub || hub.spaces.length === 0) return null;
+  return hub;
 }
 
 /** Space detail (FE-E6-03): null unless PUBLISHED. */
@@ -49,10 +75,14 @@ export async function getPublishedYouthSpaceBySlug(slug: string) {
     select: {
       ...SPACE_FIELDS,
       updatedAt: true,
-      region: { select: { id: true, name: true } },
+      region: { select: { id: true, name: true, slug: true } },
       images: {
         orderBy: IMAGE_ORDER,
-        select: { id: true, caption: true, media: { select: PUBLIC_IMAGE_SELECT } },
+        select: {
+          id: true,
+          caption: true,
+          media: { select: PUBLIC_IMAGE_SELECT },
+        },
       },
     },
   });

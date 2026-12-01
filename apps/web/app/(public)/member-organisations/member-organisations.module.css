@@ -4,7 +4,7 @@
   padding: clamp(1.5rem, 4vw, 2.5rem) var(--nac-gutter) clamp(3rem, 8vw, 4.5rem);
   background:
     radial-gradient(circle at 88% 8%, rgb(232 168 56 / 0.12), transparent 28%),
-    radial-gradient(circle at 8% 18%, rgb(11 78 54 / 0.08), transparent 32%);
+    radial-gradient(circle at 8% 18%, rgb(196 84 8 / 0.08), transparent 32%);
 }
 
 .eyebrow {

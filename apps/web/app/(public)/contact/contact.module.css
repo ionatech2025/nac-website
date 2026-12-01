@@ -1,11 +1,11 @@
-/* Contact page */
+﻿/* Contact page */
 .page {
-  --nac-primary: var(--color-primary, #0f6b3a);
-  --nac-primary-dark: var(--color-primary-dark, #0a4a28);
-  --nac-accent: var(--color-accent, #f2a900);
-  --nac-ink: var(--color-text, #14231b);
-  --nac-muted: var(--color-muted, #5b6b62);
-  --nac-tint: var(--color-tint, #eaf5ee);
+  --nac-primary: var(--color-primary, #e86f12);
+  --nac-primary-dark: var(--color-primary-dark, #c45408);
+  --nac-accent: var(--color-accent, #0b8fc9);
+  --nac-ink: var(--color-text, #1a1a1a);
+  --nac-muted: var(--color-muted, #5c5c5c);
+  --nac-tint: var(--color-tint, #fff1e6);
 
   position: relative;
   max-width: 1180px;
@@ -25,7 +25,7 @@
   background:
     radial-gradient(
       420px 200px at 20% 30%,
-      rgb(15 107 58 / 0.14),
+      rgb(232 111 18 / 0.14),
       transparent 70%
     ),
     radial-gradient(
@@ -123,11 +123,11 @@
   position: relative;
   padding: clamp(1.5rem, 3vw, 2.25rem);
   background: #fff;
-  border: 1px solid rgb(15 107 58 / 0.12);
+  border: 1px solid rgb(232 111 18 / 0.12);
   border-radius: 26px;
   box-shadow:
-    0 34px 60px -34px rgb(10 74 40 / 0.5),
-    0 6px 16px -8px rgb(10 74 40 / 0.1);
+    0 34px 60px -34px rgb(196 84 8 / 0.5),
+    0 6px 16px -8px rgb(196 84 8 / 0.1);
 }
 
 .formColumn::before {

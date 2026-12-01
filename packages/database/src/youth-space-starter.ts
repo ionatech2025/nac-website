@@ -26,7 +26,11 @@ export async function loadStarterYouthSpaces(
     const row =
       existing ??
       (await db.youthRegion.create({
-        data: { name: region.name, sortOrder: regionIndex },
+        data: {
+          name: region.name,
+          slug: youthSpaceSlug(region.name),
+          sortOrder: regionIndex,
+        },
       }));
     if (!existing) regionsCreated += 1;
 

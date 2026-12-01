@@ -60,7 +60,10 @@ function MegaGroup({
   const columns = item.columns ?? [];
   const groupActive =
     isNavActive(pathname, item.href) ||
-    item.children.some((child) => isNavActive(pathname, child.href));
+    item.children.some((child) => isNavActive(pathname, child.href)) ||
+    columns.some((column) =>
+      column.children.some((child) => isNavActive(pathname, child.href)),
+    );
 
   useOutsideClose(open, rootRef, onClose);
 

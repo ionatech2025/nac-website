@@ -60,6 +60,7 @@ export {
   listPublishedVideos,
 } from "./public-videos";
 export {
+  getPublishedYouthHubBySlug,
   getPublishedYouthSpaceBySlug,
   listPublishedYouthRegions,
 } from "./public-youth-spaces";

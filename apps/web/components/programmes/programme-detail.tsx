@@ -84,8 +84,8 @@ export function ProgrammeDetailView({
           <p className={styles.ctaCopy}>
             See the physical youth spaces NAC works with across Uganda.
           </p>
-          <Link className={styles.ctaLink} href="/youth-spaces">
-            Browse Youth Spaces
+          <Link className={styles.ctaLink} href="/youth-hubs">
+            Browse Youth Hubs
           </Link>
         </section>
       ) : null}

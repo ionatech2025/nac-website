@@ -15,9 +15,9 @@ export function SpaceDetailView({ space }: Props) {
   return (
     <article className={styles.page}>
       <p className={styles.eyebrow}>
-        <Link href="/youth-spaces">Youth Spaces</Link>
+        <Link href="/youth-hubs">Youth Hubs</Link>
         <span aria-hidden="true"> · </span>
-        <span>{space.region.name}</span>
+        <Link href={`/youth-hubs/${space.region.slug}`}>{space.region.name}</Link>
       </p>
       <h1 className={styles.title}>{space.name}</h1>
       {space.location ? (

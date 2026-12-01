@@ -121,7 +121,7 @@
   padding: 1.5rem;
   border-radius: 1rem;
   background:
-    linear-gradient(135deg, rgb(11 78 54 / 0.08), rgb(232 168 56 / 0.12));
+    linear-gradient(135deg, rgb(196 84 8 / 0.08), rgb(232 168 56 / 0.12));
   border: 1px solid var(--nac-line);
 }
 

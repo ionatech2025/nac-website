@@ -1,10 +1,10 @@
-/* Contact details card (left column of the contact page) */
+﻿/* Contact details card (left column of the contact page) */
 .section {
-  --nac-primary: var(--color-primary, #0f6b3a);
-  --nac-primary-dark: var(--color-primary-dark, #0a4a28);
-  --nac-accent: var(--color-accent, #f2a900);
-  --nac-ink: var(--color-text, #14231b);
-  --nac-tint: var(--color-tint, #eaf5ee);
+  --nac-primary: var(--color-primary, #e86f12);
+  --nac-primary-dark: var(--color-primary-dark, #c45408);
+  --nac-accent: var(--color-accent, #0b8fc9);
+  --nac-ink: var(--color-text, #1a1a1a);
+  --nac-tint: var(--color-tint, #fff1e6);
 
   position: relative;
   overflow: hidden;
@@ -18,7 +18,7 @@
     ),
     linear-gradient(155deg, var(--nac-primary), var(--nac-primary-dark));
   border-radius: 26px;
-  box-shadow: 0 34px 60px -30px rgb(10 74 40 / 0.7);
+  box-shadow: 0 34px 60px -30px rgb(196 84 8 / 0.7);
 }
 
 .section::before,

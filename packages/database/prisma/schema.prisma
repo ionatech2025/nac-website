@@ -203,6 +203,11 @@ model ProgrammeStrategy {
 model YouthRegion {
   id        String       @id @default(uuid()) @db.Uuid
   name      String       @unique
+  /// Public hub slug (Youth Hubs). Derived from name when admin omits it.
+  slug      String       @unique
+  summary   String?
+  /// Optional YouTube/Vimeo watch URL for the hub page.
+  videoUrl  String?
   sortOrder Int          @default(0)
   spaces    YouthSpace[]
 

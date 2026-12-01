@@ -43,14 +43,43 @@
   scroll-margin-top: 5.5rem;
 }
 
+.regionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--nac-line);
+}
+
 .regionTitle {
+  margin: 0;
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.45rem, 2.8vw, 1.9rem);
   font-weight: 650;
   letter-spacing: -0.02em;
   color: var(--nac-ink);
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--nac-line);
+}
+
+.hubLink {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--nac-green-deep);
+  text-decoration: none;
+}
+
+.hubLink:hover,
+.hubLink:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.hubSummary {
+  margin: 0.85rem 0 0;
+  max-width: 42rem;
+  color: var(--nac-muted);
+  line-height: 1.55;
 }
 
 .spaces {

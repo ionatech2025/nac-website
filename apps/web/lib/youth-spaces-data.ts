@@ -1,15 +1,16 @@
 /**
- * Youth Spaces (E06) — published regions/spaces from `@repo/database`.
+ * Youth Hubs (E06) — published hubs (regions) and spaces from `@repo/database`.
  */
 
 import {
+  getPublishedYouthHubBySlug,
   getPublishedYouthSpaceBySlug,
   listPublishedYouthRegions,
   mediaVariantUrl,
 } from "@repo/database";
 
 export const YOUTH_SPACES_INTRO =
-  "NAC has established youth spaces that work as youth co-creation, youth enterprise incubation and refugee engagement hubs across Uganda. Grassroots organisations use them for administrative support, shared capacity and collective civic action.";
+  "NAC youth hubs host co-creation, enterprise incubation and refugee engagement spaces across Uganda. Grassroots organisations use them for administrative support, shared capacity and collective civic action.";
 
 export type YouthSpaceImage = {
   id: string;
@@ -30,14 +31,19 @@ export type YouthSpaceListItem = {
   images: YouthSpaceImage[];
 };
 
-export type YouthRegionGroup = {
+export type YouthHubGroup = {
   id: string;
   name: string;
+  slug: string;
+  summary: string | null;
+  videoUrl: string | null;
   spaces: YouthSpaceListItem[];
 };
 
+export type YouthRegionGroup = YouthHubGroup;
+
 export type YouthSpaceDetail = YouthSpaceListItem & {
-  region: { name: string };
+  region: { name: string; slug: string };
 };
 
 function slugify(name: string): string {
@@ -50,10 +56,10 @@ function slugify(name: string): string {
 }
 
 export function regionSectionId(name: string): string {
-  return `region-${slugify(name)}`;
+  return `hub-${slugify(name)}`;
 }
 
-function navRegionLabel(name: string): string {
+function navHubLabel(name: string): string {
   if (name === "Western Uganda") return "Western";
   if (name === "Eastern Uganda") return "Eastern";
   return name;
@@ -63,6 +69,12 @@ function navSpaceLabel(name: string): string {
   return name
     .replace(/\s+Youth\s+(CSO\s+)?(Space|Centre|Center)$/i, "")
     .trim();
+}
+
+function excerpt(text: string, max = 140): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  return `${clean.slice(0, max - 1).trimEnd()}…`;
 }
 
 function toListItem(space: {
@@ -106,20 +118,37 @@ function toListItem(space: {
   };
 }
 
+export type YouthSpaceNavPreview = {
+  imageUrl?: string;
+  imageAlt?: string;
+  description: string;
+  location?: string;
+};
+
 export type YouthSpacesNavColumn = {
   heading: string;
   href: string;
-  children: { label: string; href: string }[];
+  children: {
+    label: string;
+    href: string;
+    preview?: YouthSpaceNavPreview;
+  }[];
 };
 
 export async function youthSpacesNavColumns(): Promise<YouthSpacesNavColumn[]> {
-  const regions = await listYouthRegions();
-  return regions.map((region) => ({
-    heading: navRegionLabel(region.name),
-    href: `/youth-spaces#${regionSectionId(region.name)}`,
-    children: region.spaces.map((space) => ({
+  const hubs = await listYouthHubs();
+  return hubs.map((hub) => ({
+    heading: navHubLabel(hub.name),
+    href: `/youth-hubs/${hub.slug}`,
+    children: hub.spaces.map((space) => ({
       label: navSpaceLabel(space.name),
       href: `/youth-spaces/${space.slug}`,
+      preview: {
+        imageUrl: space.images[0]?.url,
+        imageAlt: space.images[0]?.altText,
+        description: excerpt(space.description),
+        location: space.location ?? undefined,
+      },
     })),
   }));
 }
@@ -127,25 +156,45 @@ export async function youthSpacesNavColumns(): Promise<YouthSpacesNavColumn[]> {
 export async function youthSpacesNavLinks(): Promise<
   { label: string; href: string }[]
 > {
-  const regions = await listYouthRegions();
+  const hubs = await listYouthHubs();
   return [
-    { label: "All spaces", href: "/youth-spaces" },
-    ...regions.flatMap((region) =>
-      region.spaces.map((space) => ({
-        label: navSpaceLabel(space.name),
-        href: `/youth-spaces/${space.slug}`,
-      })),
-    ),
+    { label: "All hubs", href: "/youth-hubs" },
+    ...hubs.map((hub) => ({
+      label: navHubLabel(hub.name),
+      href: `/youth-hubs/${hub.slug}`,
+    })),
   ];
 }
 
-export async function listYouthRegions(): Promise<YouthRegionGroup[]> {
+export async function listYouthHubs(): Promise<YouthHubGroup[]> {
   const regions = await listPublishedYouthRegions();
   return regions.map((region) => ({
     id: region.id,
     name: region.name,
+    slug: region.slug,
+    summary: region.summary,
+    videoUrl: region.videoUrl,
     spaces: region.spaces.map(toListItem),
   }));
+}
+
+export async function listYouthRegions(): Promise<YouthHubGroup[]> {
+  return listYouthHubs();
+}
+
+export async function getYouthHubBySlug(
+  slug: string,
+): Promise<YouthHubGroup | null> {
+  const hub = await getPublishedYouthHubBySlug(slug);
+  if (!hub) return null;
+  return {
+    id: hub.id,
+    name: hub.name,
+    slug: hub.slug,
+    summary: hub.summary,
+    videoUrl: hub.videoUrl,
+    spaces: hub.spaces.map(toListItem),
+  };
 }
 
 export async function getYouthSpaceBySlug(
@@ -155,6 +204,6 @@ export async function getYouthSpaceBySlug(
   if (!space) return null;
   return {
     ...toListItem(space),
-    region: { name: space.region.name },
+    region: { name: space.region.name, slug: space.region.slug },
   };
 }

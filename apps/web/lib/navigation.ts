@@ -21,7 +21,7 @@ export type NavItem =
       children: NavLink[];
       /** Desktop mega-style row instead of a tall vertical menu. */
       layout?: "vertical" | "horizontal";
-      /** Optional region columns (Youth Spaces mega menu). */
+      /** Optional hub columns (Youth Hubs mega menu). */
       columns?: NavColumn[];
     };
 
@@ -56,8 +56,8 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
     },
     {
       type: "group",
-      label: "Youth Spaces",
-      href: "/youth-spaces",
+      label: "Youth Hubs",
+      href: "/youth-hubs",
       layout: "horizontal",
       children: youthChildren,
       columns: youthColumns,
