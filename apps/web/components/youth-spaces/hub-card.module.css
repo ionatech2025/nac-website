@@ -1,10 +1,12 @@
 .item {
   list-style: none;
+  border-top: 1px solid var(--nac-line);
+  padding-top: 1.35rem;
 }
 
 .card {
   display: grid;
-  gap: 0.9rem;
+  gap: 1rem;
   align-content: start;
   height: 100%;
 }
@@ -17,10 +19,8 @@
 .media {
   position: relative;
   overflow: hidden;
-  border-radius: 0.95rem;
   background: var(--nac-surface);
-  aspect-ratio: 4 / 3;
-  box-shadow: 0 16px 30px -24px rgb(196 84 8 / 0.45);
+  aspect-ratio: 4 / 5;
 }
 
 .image {
@@ -33,7 +33,7 @@
 
 .mediaLink:hover .image,
 .mediaLink:focus-visible .image {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .placeholder {
@@ -50,11 +50,13 @@
 }
 
 .title {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 1.3rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  margin: 0;
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-transform: uppercase;
 }
 
 .title a {
@@ -78,10 +80,12 @@
 }
 
 .more {
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
   justify-self: start;
-  font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--nac-orange-deep);
   text-decoration: none;
   border-bottom: 2px solid var(--nac-blue);

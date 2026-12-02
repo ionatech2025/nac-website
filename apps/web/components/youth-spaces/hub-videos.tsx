@@ -13,7 +13,7 @@ export function HubVideos({ videos }: Props) {
   return (
     <section className={styles.section} aria-labelledby="hub-videos-heading">
       <h2 id="hub-videos-heading" className={styles.heading}>
-        Videos
+        Videos from this hub
       </h2>
       <ul className={styles.list}>
         {videos.map((video) => {

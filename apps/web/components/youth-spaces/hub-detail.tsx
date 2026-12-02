@@ -11,46 +11,65 @@ type Props = {
 };
 
 export function HubDetailView({ hub }: Props) {
+  const heroImage = hub.images[0] ?? null;
+  const contextImage = hub.images[1] ?? hub.images[0] ?? null;
+
   return (
     <article className={styles.page}>
-      <p className={styles.eyebrow}>
-        <Link href="/youth-spaces">Youth Hubs</Link>
-        <span aria-hidden="true"> · </span>
-        <span>Hub</span>
-      </p>
-      <h1 className={styles.title}>{hub.name}</h1>
-      <RichText text={hub.context} className={styles.context} />
+      <header className={styles.hero}>
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>
+            <Link href="/youth-spaces">Youth Hubs</Link>
+          </p>
+          <h1 className={styles.title}>{hub.name}</h1>
+        </div>
+        {heroImage ? (
+          <div className={styles.heroMedia}>
+            <Image
+              src={heroImage.url}
+              alt={heroImage.altText}
+              width={960}
+              height={1200}
+              className={styles.heroImage}
+              sizes="(max-width: 900px) 100vw, 42vw"
+              priority
+            />
+          </div>
+        ) : null}
+      </header>
 
-      {hub.images.length > 0 ? (
-        <section className={styles.gallery} aria-label={`${hub.name} photos`}>
-          <ul className={styles.galleryList}>
-            {hub.images.map((photo) => (
-              <li key={photo.id} className={styles.photo}>
-                <Image
-                  src={photo.url}
-                  alt={photo.altText}
-                  width={960}
-                  height={640}
-                  className={styles.photoImage}
-                  sizes="(max-width: 900px) 100vw, 480px"
-                />
-                {photo.caption ? (
-                  <p className={styles.caption}>{photo.caption}</p>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <section className={styles.spaces} aria-labelledby="hub-spaces-heading">
-        <h2 id="hub-spaces-heading" className={styles.heading}>
+      <section className={styles.section} aria-labelledby="hub-spaces-heading">
+        <h2 id="hub-spaces-heading" className={styles.sectionTitle}>
           Spaces in this hub
         </h2>
         <HubSpaces hubName={hub.name} spaces={hub.spaces} />
       </section>
 
       <HubVideos videos={hub.videos} />
+
+      <section className={styles.context} aria-labelledby="hub-context-heading">
+        {contextImage ? (
+          <div className={styles.contextMedia}>
+            <Image
+              src={contextImage.url}
+              alt={contextImage.altText}
+              width={960}
+              height={1200}
+              className={styles.contextImage}
+              sizes="(max-width: 900px) 100vw, 42vw"
+            />
+            {contextImage.caption ? (
+              <p className={styles.caption}>{contextImage.caption}</p>
+            ) : null}
+          </div>
+        ) : null}
+        <div className={styles.contextCopy}>
+          <h2 id="hub-context-heading" className={styles.sectionTitle}>
+            Context
+          </h2>
+          <RichText text={hub.context} className={styles.contextBody} />
+        </div>
+      </section>
     </article>
   );
 }

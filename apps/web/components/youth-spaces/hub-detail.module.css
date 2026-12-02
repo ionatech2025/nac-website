@@ -1,17 +1,33 @@
+/* Hub detail — Dreamtown Uganda editorial layout, NAC brand colors */
+
 .page {
-  max-width: var(--nac-max);
+  max-width: min(1180px, 100%);
   margin: 0 auto;
-  padding: clamp(1.5rem, 4vw, 2.5rem) var(--nac-gutter) clamp(3rem, 8vw, 4.5rem);
+  padding: clamp(1.5rem, 4vw, 2.75rem) var(--nac-gutter) clamp(3.5rem, 9vw, 5.5rem);
+}
+
+.hero {
+  display: grid;
+  gap: 1.75rem;
+  align-items: end;
+  padding-bottom: clamp(2rem, 5vw, 3.25rem);
+}
+
+.heroCopy {
+  min-width: 0;
 }
 
 .eyebrow {
-  font-size: 0.85rem;
-  font-weight: 650;
-  color: var(--nac-muted);
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nac-orange);
 }
 
 .eyebrow a {
-  color: var(--nac-orange-deep);
+  color: inherit;
   text-decoration: none;
 }
 
@@ -19,75 +35,110 @@
 .eyebrow a:focus-visible {
   color: var(--nac-blue-deep);
   text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-underline-offset: 0.18em;
 }
 
 .title {
-  margin-top: 0.75rem;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(2rem, 4.4vw, 3rem);
+  margin: 0;
+  max-width: 11ch;
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-size: clamp(3.4rem, 13vw, 7.5rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--nac-ink);
+}
+
+.heroMedia {
+  overflow: hidden;
+  background: var(--nac-surface);
+  aspect-ratio: 4 / 5;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section {
+  margin-top: clamp(2rem, 5vw, 3.25rem);
+  padding-top: clamp(1.75rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--nac-line);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--nac-ink);
 }
 
 .context {
-  margin-top: 1.25rem;
-  max-width: 44rem;
-  color: var(--nac-muted);
-  font-size: 1.05rem;
-  line-height: 1.65;
-}
-
-.gallery {
-  margin-top: 2rem;
-}
-
-.galleryList {
   display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 1.75rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: clamp(1.75rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--nac-line);
+  align-items: start;
 }
 
-.photo {
+.contextMedia {
   overflow: hidden;
-  border-radius: 0.95rem;
   background: var(--nac-surface);
 }
 
-.photoImage {
+.contextImage {
   width: 100%;
   height: auto;
   display: block;
   object-fit: cover;
+  aspect-ratio: 4 / 5;
 }
 
 .caption {
-  padding: 0.65rem 0.85rem 0.85rem;
+  margin: 0.55rem 0 0;
   color: var(--nac-muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.45;
 }
 
-.spaces {
-  margin-top: 2.5rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--nac-line);
+.contextCopy {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
 }
 
-.heading {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.contextBody {
   color: var(--nac-ink);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 38rem;
 }
 
-@media (min-width: 800px) {
-  .galleryList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.contextBody :global(p + p) {
+  margin-top: 1rem;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2.5rem;
+    min-height: min(72vh, 40rem);
+  }
+
+  .heroMedia {
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 28rem;
+  }
+
+  .context {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 2.75rem;
   }
 }

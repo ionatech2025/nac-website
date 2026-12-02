@@ -13,23 +13,18 @@ type Props = {
 };
 
 export function HubSpaces({ hubName, spaces }: Props) {
-  const titleId = useId();
-  const [activeSlug, setActiveSlug] = useState<string | null>(null);
-  const active = spaces.find((space) => space.slug === activeSlug) ?? null;
-  const open = Boolean(active);
+  const baseId = useId();
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
 
-  const close = useCallback(() => {
-    setActiveSlug(null);
-    if (typeof window !== "undefined" && window.location.hash) {
-      window.history.replaceState(null, "", window.location.pathname);
-    }
-  }, []);
-
-  const openSpace = useCallback((slug: string) => {
-    setActiveSlug(slug);
-    if (typeof window !== "undefined") {
-      window.history.replaceState(null, "", `#space-${slug}`);
-    }
+  const toggle = useCallback((slug: string) => {
+    setOpenSlug((current) => {
+      const next = current === slug ? null : slug;
+      if (typeof window !== "undefined") {
+        const path = window.location.pathname;
+        window.history.replaceState(null, "", next ? `#space-${next}` : path);
+      }
+      return next;
+    });
   }, []);
 
   useEffect(() => {
@@ -37,118 +32,88 @@ export function HubSpaces({ hubName, spaces }: Props) {
     const hash = window.location.hash.replace(/^#/, "");
     if (!hash.startsWith("space-")) return;
     const slug = hash.slice("space-".length);
-    if (spaces.some((space) => space.slug === slug)) setActiveSlug(slug);
+    if (spaces.some((space) => space.slug === slug)) setOpenSlug(slug);
   }, [spaces]);
-
-  useEffect(() => {
-    if (!open) return;
-    function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") close();
-    }
-    window.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [open, close]);
 
   if (spaces.length === 0) {
     return <p className={styles.empty}>No spaces published in this hub yet.</p>;
   }
 
   return (
-    <>
-      <ul className={styles.grid}>
-        {spaces.map((space) => {
-          const place = [space.regionName, space.location]
-            .filter(Boolean)
-            .join(" · ");
-          return (
-            <li key={space.id} id={`space-${space.slug}`} className={styles.item}>
+    <ul className={styles.list}>
+      {spaces.map((space) => {
+        const open = openSlug === space.slug;
+        const panelId = `${baseId}-${space.slug}`;
+        const place = [space.regionName, space.location]
+          .filter(Boolean)
+          .join(" · ");
+
+        return (
+          <li
+            key={space.id}
+            id={`space-${space.slug}`}
+            className={open ? `${styles.item} ${styles.itemOpen}` : styles.item}
+          >
+            <h3 className={styles.heading}>
               <button
                 type="button"
-                className={styles.teaser}
-                onClick={() => openSpace(space.slug)}
-                aria-haspopup="dialog"
+                className={styles.trigger}
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => toggle(space.slug)}
               >
-                <div className={styles.media}>
-                  {space.image ? (
+                <span className={styles.triggerTitle}>{space.name}</span>
+                <span className={styles.chevron} aria-hidden="true">
+                  {open ? "−" : "+"}
+                </span>
+              </button>
+            </h3>
+
+            <div
+              id={panelId}
+              role="region"
+              aria-label={space.name}
+              hidden={!open}
+              className={styles.panel}
+            >
+              <div className={styles.float}>
+                <p className={styles.hubLabel}>Part of {hubName}</p>
+                {space.image ? (
+                  <div className={styles.media}>
                     <Image
                       src={space.image.url}
                       alt={space.image.altText}
-                      width={640}
-                      height={400}
+                      width={960}
+                      height={640}
                       className={styles.image}
-                      sizes="(max-width: 700px) 100vw, 280px"
+                      sizes="(max-width: 800px) 100vw, 420px"
                     />
-                  ) : (
-                    <div className={styles.placeholder} aria-hidden="true" />
-                  )}
+                  </div>
+                ) : null}
+                <div className={styles.copy}>
+                  {place ? <p className={styles.meta}>{place}</p> : null}
+                  <RichText text={space.description} className={styles.body} />
+                  {space.organisations.length > 0 ? (
+                    <ul className={styles.orgs}>
+                      {space.organisations.map((org) => (
+                        <li key={org.id}>
+                          {org.websiteUrl ? (
+                            <ExternalLink href={org.websiteUrl}>
+                              {org.name}
+                            </ExternalLink>
+                          ) : (
+                            <span>{org.name}</span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
-                <span className={styles.teaserTitle}>{space.name}</span>
-                {place ? <span className={styles.teaserMeta}>{place}</span> : null}
-                <span className={styles.teaserCue}>View space</span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-
-      {active ? (
-        <div
-          className={styles.overlay}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={titleId}
-          onClick={close}
-        >
-          <div className={styles.card} onClick={(event) => event.stopPropagation()}>
-            <div className={styles.toolbar}>
-              <p className={styles.hubLabel}>Part of {hubName}</p>
-              <button type="button" className={styles.close} onClick={close}>
-                Close
-              </button>
-            </div>
-            {active.image ? (
-              <div className={styles.cardMedia}>
-                <Image
-                  src={active.image.url}
-                  alt={active.image.altText}
-                  width={960}
-                  height={640}
-                  className={styles.cardImage}
-                  sizes="(max-width: 700px) 100vw, 520px"
-                  priority
-                />
               </div>
-            ) : null}
-            <h3 id={titleId} className={styles.cardTitle}>
-              {active.name}
-            </h3>
-            {[active.regionName, active.location].filter(Boolean).length > 0 ? (
-              <p className={styles.cardMeta}>
-                {[active.regionName, active.location].filter(Boolean).join(" · ")}
-              </p>
-            ) : null}
-            <RichText text={active.description} className={styles.cardBody} />
-            {active.organisations.length > 0 ? (
-              <ul className={styles.orgs}>
-                {active.organisations.map((org) => (
-                  <li key={org.id}>
-                    {org.websiteUrl ? (
-                      <ExternalLink href={org.websiteUrl}>{org.name}</ExternalLink>
-                    ) : (
-                      <span>{org.name}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-        </div>
-      ) : null}
-    </>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
