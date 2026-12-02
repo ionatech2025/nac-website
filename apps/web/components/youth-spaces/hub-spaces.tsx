@@ -5,6 +5,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { ExternalLink } from "@/components/external-link";
 import { RichText } from "@/lib/rich-text-view";
 import type { YouthHubSpace } from "@/lib/youth-spaces-data";
+import dialog from "./hub-space-dialog.module.css";
 import styles from "./hub-spaces.module.css";
 
 type Props = {
@@ -13,8 +14,12 @@ type Props = {
 };
 
 export function HubSpaces({ hubName, spaces }: Props) {
-  const baseId = useId();
-  const [openSlug, setOpenSlug] = useState<string | null>(null);
+  const titleId = useId();
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const active = spaces.find((space) => space.slug === activeSlug) ?? null;
+  const open = Boolean(active);
+  const preview =
+    active ?? spaces.find((space) => space.image) ?? spaces[0] ?? null;
 
   const toggle = useCallback((slug: string) => {
     setOpenSlug((current) => {
@@ -40,80 +45,115 @@ export function HubSpaces({ hubName, spaces }: Props) {
   }
 
   return (
-    <ul className={styles.list}>
-      {spaces.map((space) => {
-        const open = openSlug === space.slug;
-        const panelId = `${baseId}-${space.slug}`;
-        const place = [space.regionName, space.location]
-          .filter(Boolean)
-          .join(" · ");
+    <>
+      <div className={styles.board}>
+        <div className={styles.listPane}>
+          <p className={styles.boardHeading}>Spaces in this hub</p>
+          <ul className={styles.list}>
+            {spaces.map((space) => {
+              const selected = space.slug === activeSlug;
+              return (
+                <li key={space.id} id={`space-${space.slug}`}>
+                  <button
+                    type="button"
+                    className={
+                      selected ? styles.rowActive : styles.row
+                    }
+                    onClick={() => openSpace(space.slug)}
+                    aria-haspopup="dialog"
+                    aria-expanded={selected}
+                  >
+                    <span className={styles.rowLabel}>{space.name}</span>
+                    <span className={styles.rowCue} aria-hidden="true">
+                      {selected ? "–" : "+"}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className={styles.previewPane} aria-hidden={open ? true : undefined}>
+          {preview?.image ? (
+            <Image
+              src={preview.image.url}
+              alt=""
+              width={640}
+              height={640}
+              className={styles.previewImage}
+              sizes="(max-width: 800px) 100vw, 280px"
+            />
+          ) : (
+            <div className={styles.previewPlaceholder} />
+          )}
+        </div>
+      </div>
 
-        return (
-          <li
-            key={space.id}
-            id={`space-${space.slug}`}
-            className={open ? `${styles.item} ${styles.itemOpen}` : styles.item}
+      {active ? (
+        <div
+          className={dialog.overlay}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
+          onClick={close}
+        >
+          <div
+            className={dialog.card}
+            onClick={(event) => event.stopPropagation()}
           >
-            <h3 className={styles.heading}>
-              <button
-                type="button"
-                className={styles.trigger}
-                aria-expanded={open}
-                aria-controls={panelId}
-                onClick={() => toggle(space.slug)}
-              >
-                <span className={styles.triggerTitle}>{space.name}</span>
-                <span className={styles.chevron} aria-hidden="true">
-                  {open ? "−" : "+"}
-                </span>
+            <div className={dialog.toolbar}>
+              <p className={dialog.hubLabel}>Part of {hubName}</p>
+              <button type="button" className={dialog.close} onClick={close}>
+                Close
               </button>
-            </h3>
-
-            <div
-              id={panelId}
-              role="region"
-              aria-label={space.name}
-              hidden={!open}
-              className={styles.panel}
-            >
-              <div className={styles.float}>
-                <p className={styles.hubLabel}>Part of {hubName}</p>
-                {space.image ? (
-                  <div className={styles.media}>
-                    <Image
-                      src={space.image.url}
-                      alt={space.image.altText}
-                      width={960}
-                      height={640}
-                      className={styles.image}
-                      sizes="(max-width: 800px) 100vw, 420px"
-                    />
-                  </div>
-                ) : null}
-                <div className={styles.copy}>
-                  {place ? <p className={styles.meta}>{place}</p> : null}
-                  <RichText text={space.description} className={styles.body} />
-                  {space.organisations.length > 0 ? (
-                    <ul className={styles.orgs}>
-                      {space.organisations.map((org) => (
-                        <li key={org.id}>
-                          {org.websiteUrl ? (
-                            <ExternalLink href={org.websiteUrl}>
-                              {org.name}
-                            </ExternalLink>
-                          ) : (
-                            <span>{org.name}</span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              </div>
             </div>
-          </li>
-        );
-      })}
-    </ul>
+            <div className={dialog.cardGrid}>
+              <div className={dialog.cardCopy}>
+                <h3 id={titleId} className={dialog.cardTitle}>
+                  {active.name}
+                </h3>
+                {[active.regionName, active.location].filter(Boolean).length >
+                0 ? (
+                  <p className={dialog.cardMeta}>
+                    {[active.regionName, active.location]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                ) : null}
+                <RichText text={active.description} className={dialog.cardBody} />
+                {active.organisations.length > 0 ? (
+                  <ul className={dialog.orgs}>
+                    {active.organisations.map((org) => (
+                      <li key={org.id}>
+                        {org.websiteUrl ? (
+                          <ExternalLink href={org.websiteUrl}>
+                            {org.name}
+                          </ExternalLink>
+                        ) : (
+                          <span>{org.name}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+              {active.image ? (
+                <div className={dialog.cardMedia}>
+                  <Image
+                    src={active.image.url}
+                    alt={active.image.altText}
+                    width={720}
+                    height={720}
+                    className={dialog.cardImage}
+                    sizes="(max-width: 800px) 100vw, 320px"
+                    priority
+                  />
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }

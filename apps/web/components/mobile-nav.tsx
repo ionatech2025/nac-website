@@ -132,7 +132,7 @@ export function MobileNav({ items }: Props) {
                                 : styles.link
                             }
                           >
-                            All spaces
+                            All youth spaces
                           </Link>
                           {item.columns.map((column) => (
                             <div key={column.heading}>

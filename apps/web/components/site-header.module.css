@@ -5,7 +5,7 @@
   --nac-accent: var(--color-accent, #0b8fc9);
   --nac-ink: var(--color-text, #1a1a1a);
   --nac-muted: var(--color-muted, #5c5c5c);
-  --header-h: 72px;
+  --header-h: 80px;
 
   position: sticky;
   top: 0;
@@ -67,8 +67,8 @@
 
 .logo {
   width: auto;
-  height: 52px;
-  max-width: min(180px, 42vw);
+  height: 64px;
+  max-width: min(210px, 52vw);
   object-fit: contain;
   object-position: left center;
   transition:
@@ -133,21 +133,21 @@
 
 @keyframes inner-condense {
   to {
-    min-height: 60px;
+    min-height: 68px;
   }
 }
 
 @keyframes logo-condense {
   to {
-    height: 42px;
-    max-width: min(150px, 36vw);
+    height: 52px;
+    max-width: min(170px, 44vw);
   }
 }
 
 @media (min-width: 1100px) {
   .logo {
-    height: 56px;
-    max-width: 200px;
+    height: 68px;
+    max-width: 230px;
   }
 }
 
@@ -157,12 +157,12 @@
   }
 
   .header {
-    --header-h: 64px;
+    --header-h: 72px;
   }
 
   .logo {
-    height: 44px;
-    max-width: min(150px, 48vw);
+    height: 56px;
+    max-width: min(170px, 55vw);
   }
 }
 
