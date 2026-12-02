@@ -60,7 +60,7 @@ export function HeroSlideshow({ slides, identity }: Props) {
             Explore programmes
           </Link>
           <Link href="/youth-spaces" className={styles.secondary}>
-            Youth spaces
+            Youth hubs
           </Link>
         </div>
       </div>

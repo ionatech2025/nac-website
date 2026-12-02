@@ -2,8 +2,8 @@
 .section {
   --nac-primary: var(--color-primary, #e86f12);
   --nac-primary-dark: var(--color-primary-dark, #c45408);
-  --nac-accent: var(--color-accent, #f2a900);
-  --nac-ink: var(--color-text, #14231b);
+  --nac-accent: var(--color-accent, #0b8fc9);
+  --nac-ink: var(--color-text, #1a1a1a);
   --nac-tint: var(--color-tint, #fff1e6);
 
   position: relative;
@@ -63,7 +63,7 @@
   width: 48px;
   height: 4px;
   border-radius: 4px;
-  background: var(--nac-accent);
+  background: #fff;
 }
 
 .block {
@@ -98,14 +98,14 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--nac-accent);
+  color: #fff;
 }
 
 .copy {
   margin: 0;
   font-size: 1rem;
   line-height: 1.6;
-  color: rgb(255 255 255 / 0.95);
+  color: rgb(255 236 210 / 0.95);
   white-space: pre-line;
 }
 
@@ -115,26 +115,26 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: rgb(255 255 255 / 0.95);
+  color: rgb(255 236 210 / 0.95);
 }
 
 .list li {
   line-height: 1.5;
 }
 
+/* Heading stays light; links use the other brand color (azure) */
 .list a {
   font-weight: 600;
-  color: #fff;
+  color: #b8e4f7;
   text-decoration: none;
-  background: linear-gradient(var(--nac-accent), var(--nac-accent)) 0 100% / 0
-    2px no-repeat;
+  background: linear-gradient(#fff, #fff) 0 100% / 0 2px no-repeat;
   transition: background-size 0.3s ease, color 0.2s ease;
   overflow-wrap: anywhere;
 }
 
 .list a:hover,
 .list a:focus-visible {
-  color: var(--nac-accent);
+  color: #fff;
   background-size: 100% 2px;
 }
 
