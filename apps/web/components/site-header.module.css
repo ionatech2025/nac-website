@@ -5,7 +5,7 @@
   --nac-accent: var(--color-accent, #0b8fc9);
   --nac-ink: var(--color-text, #1a1a1a);
   --nac-muted: var(--color-muted, #5c5c5c);
-  --header-h: 108px;
+  --header-h: 72px;
 
   position: sticky;
   top: 0;
@@ -67,14 +67,14 @@
 
 .logo {
   width: auto;
-  height: 84px;
-  max-width: min(280px, 48vw);
+  height: 52px;
+  max-width: min(180px, 42vw);
   object-fit: contain;
   object-position: left center;
   transition:
     transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
     filter 0.3s ease;
-  filter: drop-shadow(0 4px 12px rgb(232 111 18 / 0.22));
+  filter: drop-shadow(0 3px 8px rgb(232 111 18 / 0.18));
 }
 
 .brand:hover .logo,
@@ -133,21 +133,21 @@
 
 @keyframes inner-condense {
   to {
-    min-height: 84px;
+    min-height: 60px;
   }
 }
 
 @keyframes logo-condense {
   to {
-    height: 68px;
-    max-width: min(220px, 42vw);
+    height: 42px;
+    max-width: min(150px, 36vw);
   }
 }
 
 @media (min-width: 1100px) {
   .logo {
-    height: 92px;
-    max-width: 300px;
+    height: 56px;
+    max-width: 200px;
   }
 }
 
@@ -157,12 +157,12 @@
   }
 
   .header {
-    --header-h: 88px;
+    --header-h: 64px;
   }
 
   .logo {
-    height: 68px;
-    max-width: min(220px, 58vw);
+    height: 44px;
+    max-width: min(150px, 48vw);
   }
 }
 

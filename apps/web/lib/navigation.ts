@@ -3,7 +3,7 @@ import {
   youthSpacesNavColumns,
   youthSpacesNavLinks,
   type YouthSpacesNavColumn,
-} from "./youth-spaces-data";
+} from "./youth-spaces-nav";
 
 export type NavLink = {
   label: string;
@@ -21,7 +21,7 @@ export type NavItem =
       children: NavLink[];
       /** Desktop mega-style row instead of a tall vertical menu. */
       layout?: "vertical" | "horizontal";
-      /** Optional region columns (Youth Spaces mega menu). */
+      /** Optional hub columns (Youth Hubs mega menu). */
       columns?: NavColumn[];
     };
 
@@ -56,11 +56,11 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
     },
     {
       type: "group",
-      label: "Youth Spaces",
+      label: "Youth Hubs",
       href: "/youth-spaces",
-      layout: "horizontal",
+      layout: youthColumns.length > 0 ? "horizontal" : "vertical",
       children: youthChildren,
-      columns: youthColumns,
+      columns: youthColumns.length > 0 ? youthColumns : undefined,
     },
     { type: "link", label: "Opportunities", href: "/opportunities" },
     { type: "link", label: "Events", href: "/events" },

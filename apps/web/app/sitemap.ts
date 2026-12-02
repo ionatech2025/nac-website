@@ -4,7 +4,7 @@ import { listArticlesPage } from "@/lib/news-data";
 import { listOpportunities } from "@/lib/opportunities-data";
 import { listProgrammes } from "@/lib/programmes-data";
 import { absoluteUrl } from "@/lib/share-links";
-import { listYouthRegions } from "@/lib/youth-spaces-data";
+import { listYouthHubs } from "@/lib/youth-spaces-data";
 
 const STATIC_PATHS = [
   "/",
@@ -39,13 +39,13 @@ function entry(
 
 /** Public XML sitemap — excludes /admin and /complaints (E15-02). */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [articles, programmes, opportunities, events, regions] =
+  const [articles, programmes, opportunities, events, hubs] =
     await Promise.all([
       listArticlesPage({ page: 1, pageSize: 100 }),
       listProgrammes(),
       listOpportunities(),
       listAllPublicEvents(),
-      listYouthRegions(),
+      listYouthHubs(),
     ]);
 
   const dynamic: MetadataRoute.Sitemap = [
@@ -59,10 +59,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entry(`/opportunities/${item.slug}`, "weekly", 0.6),
     ),
     ...events.map((event) => entry(`/events/${event.slug}`, "weekly", 0.6)),
-    ...regions.flatMap((region) =>
-      region.spaces.map((space) =>
-        entry(`/youth-spaces/${space.slug}`, "monthly", 0.6),
-      ),
+    ...hubs.map((hub) =>
+      entry(`/youth-spaces/${hub.slug}`, "monthly", 0.6),
     ),
   ];
 

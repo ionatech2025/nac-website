@@ -84,7 +84,7 @@ function MegaGroup({
         overviewHref={item.href}
         overviewLabel={
           item.label.toLowerCase().includes("youth")
-            ? "All youth spaces"
+            ? "All youth hubs"
             : `All ${item.label.toLowerCase()}`
         }
         columns={columns}

@@ -18,8 +18,8 @@ export function SiteHeader({ items }: Props) {
             src="/brand/nac-logo.png"
             alt=""
             className={styles.logo}
-            width={300}
-            height={92}
+            width={200}
+            height={56}
           />
         </Link>
 

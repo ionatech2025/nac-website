@@ -1,29 +1,29 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SpaceDetailView } from "@/components/youth-spaces/space-detail";
+import { HubDetailView } from "@/components/youth-spaces/hub-detail";
 import { publicPageMetadata } from "@/lib/page-metadata";
-import { getYouthSpaceBySlug } from "@/lib/youth-spaces-data";
+import { getYouthHubBySlug } from "@/lib/youth-spaces-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const space = await getYouthSpaceBySlug(slug);
-  if (!space) return { title: "Youth space" };
+  const hub = await getYouthHubBySlug(slug);
+  if (!hub) return { title: "Youth hub" };
   return publicPageMetadata({
-    title: space.name,
-    description: space.description,
-    path: `/youth-spaces/${space.slug}`,
-    image: space.images[0]
-      ? { url: space.images[0].url, alt: space.images[0].altText }
+    title: hub.name,
+    description: hub.context,
+    path: `/youth-spaces/${hub.slug}`,
+    image: hub.images[0]
+      ? { url: hub.images[0].url, alt: hub.images[0].altText }
       : null,
   });
 }
 
-export default async function YouthSpaceDetailPage({ params }: Props) {
+export default async function YouthHubPage({ params }: Props) {
   const { slug } = await params;
-  const space = await getYouthSpaceBySlug(slug);
-  if (!space) notFound();
+  const hub = await getYouthHubBySlug(slug);
+  if (!hub) notFound();
 
-  return <SpaceDetailView space={space} />;
+  return <HubDetailView hub={hub} />;
 }
