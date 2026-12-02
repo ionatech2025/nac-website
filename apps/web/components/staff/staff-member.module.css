@@ -2,10 +2,10 @@
   display: grid;
   gap: 1rem;
   padding: 1.2rem;
-  border: 1px solid rgb(207 224 213 / 0.95);
+  border: 1px solid rgb(232 111 18 / 0.14);
   border-radius: 1.05rem;
-  background: linear-gradient(180deg, #fff, var(--nac-cream));
-  box-shadow: 0 16px 30px -26px rgb(8 69 40 / 0.4);
+  background: linear-gradient(180deg, #fff, var(--nac-cream, #f7f1ea));
+  box-shadow: 0 16px 30px -26px rgb(196 84 8 / 0.4);
   height: 100%;
 }
 
@@ -14,7 +14,11 @@
   height: 5.25rem;
   overflow: hidden;
   border-radius: 999px;
-  background: linear-gradient(145deg, var(--nac-green), var(--nac-green-deep));
+  background: linear-gradient(
+    145deg,
+    var(--nac-orange, #e86f12),
+    var(--nac-orange-deep, #c45408)
+  );
   display: grid;
   place-items: center;
 }
@@ -48,14 +52,46 @@
 }
 
 .role {
-  color: var(--nac-green-deep);
+  color: var(--nac-orange-deep, #c45408);
   font-weight: 700;
   font-size: 0.92rem;
 }
 
-.bio {
+.bio,
+.bioClamped {
   margin-top: 0.25rem;
   color: var(--nac-muted);
   line-height: 1.55;
   font-size: 0.98rem;
+}
+
+.bioClamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.more {
+  justify-self: start;
+  margin-top: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nac-orange-deep, #c45408);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-bottom: 2px solid var(--nac-blue, #0b8fc9);
+}
+
+.more:hover,
+.more:focus-visible {
+  color: var(--nac-blue-deep, #0874a3);
+}
+
+.more:focus-visible {
+  outline: 2px solid var(--nac-blue, #0b8fc9);
+  outline-offset: 3px;
 }
