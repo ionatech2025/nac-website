@@ -1,0 +1,93 @@
+.page {
+  max-width: var(--nac-max);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) var(--nac-gutter) clamp(3rem, 8vw, 4.5rem);
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--nac-muted);
+}
+
+.eyebrow a {
+  color: var(--nac-orange-deep);
+  text-decoration: none;
+}
+
+.eyebrow a:hover,
+.eyebrow a:focus-visible {
+  color: var(--nac-blue-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.title {
+  margin-top: 0.75rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--nac-ink);
+}
+
+.context {
+  margin-top: 1.25rem;
+  max-width: 44rem;
+  color: var(--nac-muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.gallery {
+  margin-top: 2rem;
+}
+
+.galleryList {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo {
+  overflow: hidden;
+  border-radius: 0.95rem;
+  background: var(--nac-surface);
+}
+
+.photoImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.caption {
+  padding: 0.65rem 0.85rem 0.85rem;
+  color: var(--nac-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.spaces {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--nac-line);
+}
+
+.heading {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--nac-ink);
+}
+
+@media (min-width: 800px) {
+  .galleryList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

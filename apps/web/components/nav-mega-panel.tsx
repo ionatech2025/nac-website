@@ -15,7 +15,7 @@ type Props = {
 
 export function NavMegaPanel({
   overviewHref,
-  overviewLabel = "All youth spaces",
+  overviewLabel = "All youth hubs",
   columns,
   pathname,
   open,

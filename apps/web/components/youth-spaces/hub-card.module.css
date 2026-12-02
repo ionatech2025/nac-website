@@ -1,0 +1,94 @@
+.item {
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  height: 100%;
+}
+
+.mediaLink {
+  text-decoration: none;
+  color: inherit;
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.95rem;
+  background: var(--nac-surface);
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 16px 30px -24px rgb(196 84 8 / 0.45);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mediaLink:hover .image,
+.mediaLink:focus-visible .image {
+  transform: scale(1.04);
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 28% 22%, rgb(11 143 201 / 0.28), transparent 48%),
+    linear-gradient(145deg, rgb(232 111 18 / 0.2), rgb(232 111 18 / 0.05));
+}
+
+.copy {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.title a {
+  color: var(--nac-ink);
+  text-decoration: none;
+}
+
+.title a:hover,
+.title a:focus-visible {
+  color: var(--nac-orange-deep);
+}
+
+.excerpt {
+  color: var(--nac-muted);
+  line-height: 1.55;
+  font-size: 0.98rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.more {
+  margin-top: 0.15rem;
+  justify-self: start;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--nac-orange-deep);
+  text-decoration: none;
+  border-bottom: 2px solid var(--nac-blue);
+  padding-bottom: 0.05rem;
+}
+
+.more:hover,
+.more:focus-visible {
+  color: var(--nac-blue-deep);
+}
