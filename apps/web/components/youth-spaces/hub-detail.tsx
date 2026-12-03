@@ -12,7 +12,9 @@ type Props = {
 
 export function HubDetailView({ hub }: Props) {
   const heroImage = hub.images[0] ?? null;
-  const contextImage = hub.images[1] ?? hub.images[0] ?? null;
+  const spacesImage = hub.images[1] ?? hub.images[0] ?? null;
+  const contextImage =
+    hub.images[2] ?? hub.images[1] ?? hub.images[0] ?? null;
 
   return (
     <article className={styles.page}>
@@ -38,13 +40,6 @@ export function HubDetailView({ hub }: Props) {
         ) : null}
       </header>
 
-      <section className={styles.section} aria-labelledby="hub-spaces-heading">
-        <h2 id="hub-spaces-heading" className={styles.sectionTitle}>
-          Spaces in this hub
-        </h2>
-        <HubSpaces hubName={hub.name} spaces={hub.spaces} />
-      </section>
-
       <section className={styles.context} aria-labelledby="hub-context-heading">
         {contextImage ? (
           <div className={styles.contextMedia}>
@@ -69,7 +64,17 @@ export function HubDetailView({ hub }: Props) {
         </div>
       </section>
 
-      <HubVideos videos={hub.videos} />
+      <section className={styles.section} aria-labelledby="hub-spaces-heading">
+        <HubSpaces
+          headingId="hub-spaces-heading"
+          heading="Spaces in this hub"
+          hubName={hub.name}
+          spaces={hub.spaces}
+          sideImage={spacesImage}
+        />
+      </section>
+
+      <HubVideos hubName={hub.name} videos={hub.videos} />
     </article>
   );
 }

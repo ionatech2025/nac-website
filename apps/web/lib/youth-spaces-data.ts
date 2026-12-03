@@ -57,6 +57,7 @@ export type YouthHubVideo = {
   description: string | null;
   provider: string;
   url: string;
+  thumbnail: YouthImage | null;
 };
 
 export type YouthHubDetail = {
@@ -156,6 +157,18 @@ export async function getYouthHubBySlug(
       description: video.description,
       provider: video.provider,
       url: video.url,
+      thumbnail: video.thumbnailMedia
+        ? {
+            id: `${video.id}-thumb`,
+            caption: null,
+            url: mediaVariantUrl(video.thumbnailMedia, "medium"),
+            altText: mediaAlt(
+              video.thumbnailMedia,
+              null,
+              `${video.title} thumbnail`,
+            ),
+          }
+        : null,
     })),
   };
 }
