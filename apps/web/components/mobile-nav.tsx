@@ -132,38 +132,22 @@ export function MobileNav({ items }: Props) {
                                 : styles.link
                             }
                           >
-                            All youth spaces
+                            All youth hubs
                           </Link>
                           {item.columns.map((column) => (
                             <div key={column.heading}>
-                              <p className={styles.regionLabel}>
+                              <Link
+                                href={column.href}
+                                className={
+                                  isNavActive(pathname, column.href, {
+                                    exact: true,
+                                  })
+                                    ? styles.activeLink
+                                    : styles.link
+                                }
+                              >
                                 {column.heading}
-                              </p>
-                              <ul className={styles.spaceGrid}>
-                                {column.children.map((child) => {
-                                  const active = isNavActive(
-                                    pathname,
-                                    child.href,
-                                  );
-                                  return (
-                                    <li key={child.href}>
-                                      <Link
-                                        href={child.href}
-                                        className={
-                                          active
-                                            ? styles.activeLink
-                                            : styles.link
-                                        }
-                                        aria-current={
-                                          active ? "page" : undefined
-                                        }
-                                      >
-                                        {child.label}
-                                      </Link>
-                                    </li>
-                                  );
-                                })}
-                              </ul>
+                              </Link>
                             </div>
                           ))}
                         </div>

@@ -1,9 +1,6 @@
 import { programmeNavLinks } from "./programmes-data";
-import {
-  youthSpacesNavColumns,
-  youthSpacesNavLinks,
-  type YouthSpacesNavColumn,
-} from "./youth-spaces-nav";
+import { youthSpacesNavLinks } from "./youth-spaces-nav";
+import type { YouthSpacesNavColumn } from "./youth-spaces-nav";
 
 export type NavLink = {
   label: string;
@@ -21,7 +18,7 @@ export type NavItem =
       children: NavLink[];
       /** Desktop mega-style row instead of a tall vertical menu. */
       layout?: "vertical" | "horizontal";
-      /** Optional hub columns (Youth Hubs mega menu). */
+      /** Optional hub columns (kept for mega panel typing; unused for Youth Hubs). */
       columns?: NavColumn[];
     };
 
@@ -30,10 +27,9 @@ export type NavItem =
  * Contact Us dropdown covers inquiries and complaints.
  */
 export async function getPrimaryNav(): Promise<NavItem[]> {
-  const [programmeChildren, youthChildren, youthColumns] = await Promise.all([
+  const [programmeChildren, youthChildren] = await Promise.all([
     programmeNavLinks(),
     youthSpacesNavLinks(),
-    youthSpacesNavColumns(),
   ]);
 
   return [
@@ -58,9 +54,8 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
       type: "group",
       label: "Youth Hubs",
       href: "/youth-spaces",
-      layout: youthColumns.length > 0 ? "horizontal" : "vertical",
+      layout: "vertical",
       children: youthChildren,
-      columns: youthColumns.length > 0 ? youthColumns : undefined,
     },
     { type: "link", label: "Opportunities", href: "/opportunities" },
     { type: "link", label: "Events", href: "/events" },

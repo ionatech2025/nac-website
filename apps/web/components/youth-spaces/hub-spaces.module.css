@@ -21,17 +21,6 @@
   min-width: 0;
 }
 
-.boardHeading {
-  margin: 0 0 0.75rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--nac-line);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--nac-ink);
-}
-
 .list {
   margin: 0;
   padding: 0;

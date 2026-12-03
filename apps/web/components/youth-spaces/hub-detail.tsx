@@ -45,8 +45,6 @@ export function HubDetailView({ hub }: Props) {
         <HubSpaces hubName={hub.name} spaces={hub.spaces} />
       </section>
 
-      <HubVideos videos={hub.videos} />
-
       <section className={styles.context} aria-labelledby="hub-context-heading">
         {contextImage ? (
           <div className={styles.contextMedia}>
@@ -70,6 +68,8 @@ export function HubDetailView({ hub }: Props) {
           <RichText text={hub.context} className={styles.contextBody} />
         </div>
       </section>
+
+      <HubVideos videos={hub.videos} />
     </article>
   );
 }
