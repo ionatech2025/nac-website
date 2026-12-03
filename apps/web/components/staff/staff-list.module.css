@@ -2,7 +2,10 @@
   display: grid;
   gap: 1.15rem;
   list-style: none;
-  margin-top: 1.75rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  /* Room for floating bio cards near the edges */
+  padding-bottom: 1rem;
 }
 
 @media (min-width: 700px) {
@@ -15,5 +18,6 @@
 @media (min-width: 1000px) {
   .list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.45rem;
   }
 }

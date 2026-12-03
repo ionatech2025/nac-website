@@ -375,6 +375,8 @@ async function main() {
     where: { id: "about" },
     data: {
       title: "About us",
+      intro:
+        "Founded in 2017, Network for Active Citizens (NAC) builds youth resilience across Uganda through capability development, shared spaces, and policy outreach.",
       mission:
         "To build youth resilience in Uganda through capability development and policy outreach.",
       vision: "A resilient and prosperous Uganda.",
