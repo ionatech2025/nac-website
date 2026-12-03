@@ -2,64 +2,35 @@
   padding-bottom: clamp(3rem, 8vw, 4.75rem);
 }
 
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding:
-    clamp(3.25rem, 9vw, 5.5rem)
-    var(--nac-gutter)
-    clamp(2.75rem, 7vw, 4rem);
-  background:
-    radial-gradient(circle at 88% 12%, rgb(224 160 26 / 0.22), transparent 42%),
-    linear-gradient(145deg, var(--nac-green-deep), var(--nac-green) 58%, #146b45);
-  color: #fff;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--nac-accent), #fff, var(--nac-accent));
-}
-
-.heroInner {
-  position: relative;
-  z-index: 1;
-  max-width: var(--nac-max);
-  margin: 0 auto;
-}
-
-.eyebrow {
-  font-size: 0.76rem;
-  font-weight: 750;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0.88;
-}
-
-.title {
-  margin-top: 0.7rem;
-  max-width: 12ch;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.98;
-  text-wrap: balance;
-}
-
-.lead {
-  margin-top: 1rem;
-  max-width: 36rem;
-  font-size: clamp(1.05rem, 2vw, 1.2rem);
-  line-height: 1.55;
-  opacity: 0.94;
-}
-
 .body {
   max-width: var(--nac-max);
   margin: 0 auto;
   padding: clamp(1.75rem, 4vw, 2.75rem) var(--nac-gutter) 0;
+}
+
+.intro {
+  margin: 0 0 clamp(1.75rem, 4vw, 2.5rem);
+  padding-bottom: clamp(1.5rem, 3.5vw, 2.15rem);
+  border-bottom: 1px solid var(--nac-line);
+}
+
+.introHeading {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nac-ink);
+}
+
+.introBody {
+  max-width: 42rem;
+  color: var(--nac-ink);
+  font-size: clamp(1.05rem, 2vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.introBody :global(p + p) {
+  margin-top: 1rem;
 }

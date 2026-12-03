@@ -103,11 +103,11 @@ Admin side: [`../admin/B03-content-management.md`](../admin/B03-content-manageme
 
 ### Acceptance criteria
 
-- [ ] Hero includes the About page title and at least one CMS image (`getPublishedAboutPage().images`).
-- [ ] **One** image → static hero media (accessible `alt`; caption optional / omit if empty).
-- [ ] **Two** images → hero **carousel** in admin sort order (controls + labels accessible; prefer reduced-motion friendly behaviour).
-- [ ] Hard-coded hero lead copy is removed or replaced once intro (FE-E3-06) ships; do not invent a second image source.
-- [ ] Mid-page About image gallery does not duplicate the same hero set (remove or empty once hero owns images).
+- [x] Hero includes the About page title and at least one CMS image (`getPublishedAboutPage().images`).
+- [x] **One** image → static hero media (accessible `alt`; caption optional / omit if empty).
+- [x] **Two** images → hero **carousel** in admin sort order (controls + labels accessible; prefer reduced-motion friendly behaviour).
+- [x] Hard-coded hero lead copy is removed or replaced once intro (FE-E3-06) ships; do not invent a second image source.
+- [x] Mid-page About image gallery does not duplicate the same hero set (remove or empty once hero owns images).
 
 ---
 
@@ -125,6 +125,6 @@ Admin side: [`../admin/B03-content-management.md`](../admin/B03-content-manageme
 
 ### Acceptance criteria
 
-- [ ] Public page order: Hero → **Intro** → Vision / Mission / What we do / Why → key figures → programmes.
-- [ ] Intro uses `<RichText>` from required `intro`.
-- [ ] Intro does not replace Mission / Vision / What we do / Why — those stay as separate sections.
+- [x] Public page order: Hero → **Intro** → Vision / Mission / What we do / Why → key figures → programmes.
+- [x] Intro uses `<RichText>` from required `intro`.
+- [x] Intro does not replace Mission / Vision / What we do / Why — those stay as separate sections.

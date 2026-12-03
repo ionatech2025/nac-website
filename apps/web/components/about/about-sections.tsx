@@ -42,7 +42,11 @@ export function AboutSections({ mission, vision, whatWeDo, why }: Props) {
             <h2 id={`about-${block.id}-heading`} className={styles.heading}>
               {block.title}
             </h2>
-            <RichText text={block.text} className={styles.rich} />
+            <div className={styles.reveal}>
+              <div className={styles.revealInner}>
+                <RichText text={block.text} className={styles.rich} />
+              </div>
+            </div>
           </div>
         </section>
       ))}

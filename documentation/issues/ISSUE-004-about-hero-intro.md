@@ -5,7 +5,7 @@
 | **Area** | Admin CMS + public About Us |
 | **Priority** | P1 |
 | **Related** | ISSUE-002 (done), AD-B3-06 / AD-B3-09, FE-E3-05 / FE-E3-06, rich text (AD-B9-02) |
-| **Status** | Open — AD-B3-09 done; FE-E3-05 / FE-E3-06 remaining |
+| **Status** | Done |
 
 ## Problem
 
@@ -81,9 +81,9 @@ About Us already has structured Mission / Vision / What we do / Why and up to **
 
 ### Public (FE-E3-05 / FE-E3-06)
 
-- [ ] Hero shows About image(s); two images → carousel; one → static.
-- [ ] Intro renders below hero (RichText), before Vision / Mission / What we do / Why.
-- [ ] No duplicate hero images lower on the page.
+- [x] Hero shows About image(s); two images → carousel; one → static.
+- [x] Intro renders below hero (RichText), before Vision / Mission / What we do / Why.
+- [x] No duplicate hero images lower on the page.
 
 ## Stories
 
