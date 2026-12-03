@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { isNavActive, type NavItem } from "@/lib/navigation";
+import { createPortal } from "react-dom";
+import type { NavItem } from "@/lib/navigation";
+import { MobileNavList } from "./mobile-nav-list";
 import styles from "./mobile-nav.module.css";
 
 type Props = {
@@ -13,16 +14,26 @@ type Props = {
 export function MobileNav({ items }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const panelId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      document.documentElement.removeAttribute("data-nav-open");
+      return;
+    }
 
+    document.documentElement.setAttribute("data-nav-open", "true");
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
@@ -30,6 +41,7 @@ export function MobileNav({ items }: Props) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
+        toggleRef.current?.focus();
         return;
       }
 
@@ -58,129 +70,68 @@ export function MobileNav({ items }: Props) {
 
     document.addEventListener("keydown", onKeyDown);
     return () => {
+      document.documentElement.removeAttribute("data-nav-open");
       document.body.style.overflow = previous;
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open, panelId]);
 
+  function closeMenu() {
+    setOpen(false);
+    queueMicrotask(() => toggleRef.current?.focus());
+  }
+
+  const menu =
+    open && mounted
+      ? createPortal(
+          <div
+            className={styles.overlay}
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 2147483000,
+            }}
+          >
+            <div
+              id={panelId}
+              className={styles.panel}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site menu"
+            >
+              <div className={styles.panelHead}>
+                <p className={styles.panelTitle}>Explore NAC</p>
+                <button
+                  ref={closeRef}
+                  type="button"
+                  className={styles.close}
+                  onClick={closeMenu}
+                >
+                  Close
+                </button>
+              </div>
+              <div className={styles.panelBody}>
+                <MobileNavList items={items} pathname={pathname} />
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )
+      : null;
+
   return (
     <div className={styles.root}>
       <button
+        ref={toggleRef}
         type="button"
         className={styles.toggle}
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpen(true)}
+        onClick={() => setOpen((value) => !value)}
       >
-        Menu
+        {open ? "Close" : "Menu"}
       </button>
-
-      {open ? (
-        <div className={styles.overlay}>
-          <div
-            className={styles.backdrop}
-            aria-hidden="true"
-            onClick={() => setOpen(false)}
-          />
-          <div
-            id={panelId}
-            className={styles.panel}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site menu"
-          >
-            <div className={styles.panelHead}>
-              <p className={styles.panelTitle}>Explore NAC</p>
-              <button
-                ref={closeRef}
-                type="button"
-                className={styles.close}
-                onClick={() => setOpen(false)}
-              >
-                Close
-              </button>
-            </div>
-
-            <nav aria-label="Mobile primary">
-              <ul className={styles.list}>
-                {items.map((item) => {
-                  if (item.type === "link") {
-                    const active = isNavActive(pathname, item.href);
-                    return (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          className={active ? styles.activeLink : styles.link}
-                          aria-current={active ? "page" : undefined}
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    );
-                  }
-
-                  return (
-                    <li key={item.label} className={styles.group}>
-                      <p className={styles.groupLabel}>{item.label}</p>
-                      {item.columns && item.columns.length > 0 ? (
-                        <div className={styles.mega}>
-                          <Link
-                            href={item.href}
-                            className={
-                              isNavActive(pathname, item.href, { exact: true })
-                                ? styles.activeLink
-                                : styles.link
-                            }
-                          >
-                            All youth hubs
-                          </Link>
-                          {item.columns.map((column) => (
-                            <div key={column.heading}>
-                              <Link
-                                href={column.href}
-                                className={
-                                  isNavActive(pathname, column.href, {
-                                    exact: true,
-                                  })
-                                    ? styles.activeLink
-                                    : styles.link
-                                }
-                              >
-                                {column.heading}
-                              </Link>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <ul className={styles.sublist}>
-                          {item.children.map((child) => {
-                            const active = isNavActive(pathname, child.href, {
-                              exact: child.href === item.href,
-                            });
-                            return (
-                              <li key={`${child.href}-${child.label}`}>
-                                <Link
-                                  href={child.href}
-                                  className={
-                                    active ? styles.activeLink : styles.link
-                                  }
-                                  aria-current={active ? "page" : undefined}
-                                >
-                                  {child.label}
-                                </Link>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-          </div>
-        </div>
-      ) : null}
+      {menu}
     </div>
   );
 }

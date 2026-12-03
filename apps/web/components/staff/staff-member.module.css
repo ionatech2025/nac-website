@@ -109,6 +109,7 @@
   top: 50%;
   left: 50%;
   width: min(34rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
   display: grid;
   gap: 1.15rem;
   padding: 1.2rem;
@@ -127,6 +128,7 @@
     transform 0.55s var(--ease),
     visibility 0.45s;
 }
+
 
 .popupIdentity {
   display: grid;
@@ -200,6 +202,25 @@
   transform: translate(-50%, -50%) scale(1);
 }
 
+@media (max-width: 699px) {
+  .popup {
+    position: fixed;
+    top: auto;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    width: calc(100vw - 1.5rem);
+    max-height: min(70dvh, 32rem);
+    overflow: auto;
+    transform: translate(-50%, 0.75rem) scale(0.98);
+  }
+
+  .itemInteractive:hover .popup,
+  .itemInteractive:focus .popup,
+  .itemInteractive:focus-within .popup {
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
 @media (min-width: 700px) {
   .popup {
     grid-template-columns: minmax(9.5rem, 0.85fr) minmax(0, 1.25fr);
@@ -225,5 +246,13 @@
   .itemInteractive:focus .popup,
   .itemInteractive:focus-within .popup {
     transform: translate(-50%, -50%);
+  }
+
+  @media (max-width: 699px) {
+    .itemInteractive:hover .popup,
+    .itemInteractive:focus .popup,
+    .itemInteractive:focus-within .popup {
+      transform: translate(-50%, 0);
+    }
   }
 }

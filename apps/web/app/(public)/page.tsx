@@ -8,7 +8,7 @@ import { KeyFiguresStrip } from "@/components/home/key-figures";
 import { LatestStories } from "@/components/home/latest-stories";
 import { LatestVideos } from "@/components/home/latest-videos";
 import { PartnersStrip } from "@/components/home/partners-strip";
-import { YouthGoBudgetPromo } from "@/components/home/youth-go-budget";
+import { PartnerToolsPromo } from "@/components/home/partner-tools";
 import { getHomePageData } from "@/lib/home-data";
 import { publicPageMetadata, SITE_NAME } from "@/lib/page-metadata";
 import { getSiteSettings } from "@/lib/site-settings";
@@ -36,9 +36,7 @@ export default async function HomePage() {
       <KeyFiguresStrip figures={home.keyFigures} />
       <LatestStories stories={home.stories} />
       <LatestVideos videos={home.videos} />
-      {settings.externalServices.youthGoBudget.trim() ? (
-        <YouthGoBudgetPromo href={settings.externalServices.youthGoBudget} />
-      ) : null}
+      <PartnerToolsPromo services={settings.externalServices} />
       <HomeDownloads downloads={home.downloads} />
       <PartnersStrip partners={home.partners} />
       <HomeContactSummary settings={settings} />

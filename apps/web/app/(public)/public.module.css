@@ -1,11 +1,17 @@
 .shell {
   display: flex;
   min-height: 100vh;
+  min-height: 100dvh;
   flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .main {
   flex: 1;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 0;
 }
