@@ -51,3 +51,4 @@ const members = await listPublishedTeamMembers();
 
 - [x] Biography shows only when provided.
 - [x] No invented biographies; missing bio is simply omitted.
+- [x] Directory tiles stay compact (name, role, photo); bio opens in a floating hover/focus card (identity left, bio right) so uneven bios do not stretch the grid.

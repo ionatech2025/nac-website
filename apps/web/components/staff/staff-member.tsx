@@ -11,32 +11,84 @@ type Props = {
   member: StaffMemberType;
 };
 
-export function StaffMemberCard({ member }: Props) {
+function Avatar({
+  member,
+  className,
+  photoClassName,
+  initialsClassName,
+  size = 160,
+}: {
+  member: StaffMemberType;
+  className: string;
+  photoClassName: string;
+  initialsClassName: string;
+  size?: number;
+}) {
   const photoSrc = staffPhotoSrc(member.photo);
   const alt = member.photo?.altText?.trim() || member.name;
-  const bio = member.biography?.trim() ?? "";
 
   return (
-    <li className={styles.item}>
-      <div className={styles.media} aria-hidden={photoSrc ? undefined : true}>
-        {photoSrc ? (
-          <Image
-            src={photoSrc}
-            alt={alt}
-            width={member.photo?.width ?? 320}
-            height={member.photo?.height ?? 320}
-            className={styles.photo}
-            sizes="160px"
-          />
-        ) : (
-          <span className={styles.initials}>{staffInitials(member.name)}</span>
-        )}
+    <div className={className} aria-hidden={photoSrc ? undefined : true}>
+      {photoSrc ? (
+        <Image
+          src={photoSrc}
+          alt={alt}
+          width={member.photo?.width ?? size}
+          height={member.photo?.height ?? size}
+          className={photoClassName}
+          sizes={`${size}px`}
+        />
+      ) : (
+        <span className={initialsClassName}>{staffInitials(member.name)}</span>
+      )}
+    </div>
+  );
+}
+
+export function StaffMemberCard({ member }: Props) {
+  const bio = member.biography?.trim() ?? "";
+  const interactive = Boolean(bio);
+
+  return (
+    <li
+      className={interactive ? styles.itemInteractive : styles.item}
+      tabIndex={interactive ? 0 : undefined}
+    >
+      <div className={styles.tile}>
+        <Avatar
+          member={member}
+          className={styles.media}
+          photoClassName={styles.photo}
+          initialsClassName={styles.initials}
+        />
+        <div className={styles.copy}>
+          <h2 className={styles.name}>{member.name}</h2>
+          <p className={styles.role}>{member.roleTitle}</p>
+          {interactive ? (
+            <p className={styles.hint}>Hover or focus for bio</p>
+          ) : null}
+        </div>
       </div>
-      <div className={styles.copy}>
-        <h2 className={styles.name}>{member.name}</h2>
-        <p className={styles.role}>{member.roleTitle}</p>
-        {bio ? <RichText text={bio} className={styles.bio} /> : null}
-      </div>
+
+      {interactive ? (
+        <div className={styles.popup}>
+          <div className={styles.popupIdentity}>
+            <Avatar
+              member={member}
+              className={styles.popupMedia}
+              photoClassName={styles.photo}
+              initialsClassName={styles.popupInitials}
+              size={220}
+            />
+            <h3 className={styles.popupName}>{member.name}</h3>
+            <p className={styles.popupRole}>{member.roleTitle}</p>
+          </div>
+          <div className={styles.popupBio}>
+            <p className={styles.popupLabel}>About</p>
+            <RichText text={bio} className={styles.bio} />
+          </div>
+        </div>
+      ) : null}
     </li>
   );
 }
