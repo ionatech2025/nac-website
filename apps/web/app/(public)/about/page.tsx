@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AboutHero } from "@/components/about/about-hero";
+import { AboutIntro } from "@/components/about/about-intro";
 import { AboutKeyFigures } from "@/components/about/about-key-figures";
 import { AboutProgrammes } from "@/components/about/about-programmes";
 import { AboutSections } from "@/components/about/about-sections";
@@ -10,7 +11,6 @@ import {
   getAboutProgrammes,
 } from "@/lib/about-data";
 import { publicPageMetadata } from "@/lib/page-metadata";
-import { RichText } from "@/lib/rich-text-view";
 import styles from "./about.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,6 +40,9 @@ export default async function AboutPage() {
     getAboutProgrammes(),
   ]);
 
+  const heroImage = about.images[0] ?? null;
+  const introImage = about.images[1] ?? null;
+
   const hasCopy =
     about.mission.trim() ||
     about.vision.trim() ||
@@ -48,20 +51,10 @@ export default async function AboutPage() {
 
   return (
     <article className={styles.page}>
-      <AboutHero title={about.title} images={about.images} />
+      <AboutHero title={about.title} image={heroImage} />
 
       <div className={styles.body}>
-        {about.intro.trim() ? (
-          <section
-            className={styles.intro}
-            aria-labelledby="about-intro-heading"
-          >
-            <h2 id="about-intro-heading" className={styles.introHeading}>
-              Overview
-            </h2>
-            <RichText text={about.intro} className={styles.introBody} />
-          </section>
-        ) : null}
+        <AboutIntro intro={about.intro} image={introImage} />
 
         {hasCopy ? (
           <AboutSections

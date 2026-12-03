@@ -7,30 +7,3 @@
   margin: 0 auto;
   padding: clamp(1.75rem, 4vw, 2.75rem) var(--nac-gutter) 0;
 }
-
-.intro {
-  margin: 0 0 clamp(1.75rem, 4vw, 2.5rem);
-  padding-bottom: clamp(1.5rem, 3.5vw, 2.15rem);
-  border-bottom: 1px solid var(--nac-line);
-}
-
-.introHeading {
-  margin: 0 0 0.85rem;
-  font-family: var(--font-body), "Segoe UI", sans-serif;
-  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
-  font-weight: 750;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--nac-ink);
-}
-
-.introBody {
-  max-width: 42rem;
-  color: var(--nac-ink);
-  font-size: clamp(1.05rem, 2vw, 1.15rem);
-  line-height: 1.7;
-}
-
-.introBody :global(p + p) {
-  margin-top: 1rem;
-}

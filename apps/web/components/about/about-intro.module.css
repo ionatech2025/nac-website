@@ -1,0 +1,66 @@
+.section {
+  display: grid;
+  gap: 1.75rem;
+  margin: 0 0 clamp(1.75rem, 4vw, 2.5rem);
+  padding-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--nac-line);
+  align-items: start;
+}
+
+.media {
+  overflow: hidden;
+  background: var(--nac-surface);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4 / 5;
+}
+
+.caption {
+  margin: 0.55rem 0 0;
+  color: var(--nac-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.heading {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nac-ink);
+}
+
+.body {
+  max-width: 38rem;
+  color: var(--nac-ink);
+  font-size: clamp(1.05rem, 2vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.body :global(p + p) {
+  margin-top: 1rem;
+}
+
+@media (min-width: 900px) {
+  .section {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 2.75rem;
+    align-items: center;
+  }
+
+  .image {
+    aspect-ratio: 4 / 5;
+    max-height: 34rem;
+  }
+}

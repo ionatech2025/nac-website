@@ -1,4 +1,4 @@
-/* Compact heading tiles; body slides in on hover / keyboard focus */
+/* Compact heading tiles; gentle slide-in on hover / keyboard focus */
 
 .grid {
   display: grid;
@@ -12,6 +12,7 @@
   --panel-deep: var(--nac-orange-deep, #c45408);
   --mark-idle: #ececec;
   --mark-active: #c4a35a;
+  --ease: cubic-bezier(0.33, 1, 0.68, 1);
 
   position: relative;
   isolation: isolate;
@@ -20,7 +21,7 @@
   border-bottom: 1px solid rgb(232 111 18 / 0.28);
   background: #fafafa;
   outline: none;
-  transition: min-height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: min-height 0.7s var(--ease);
 }
 
 .block:last-child {
@@ -35,7 +36,7 @@
   background: linear-gradient(135deg, var(--panel), var(--panel-deep));
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.75s var(--ease);
 }
 
 .block[data-align="end"]::before {
@@ -57,9 +58,9 @@
   user-select: none;
   transform: translateY(-50%);
   transition:
-    color 0.4s ease,
-    opacity 0.4s ease,
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    color 0.65s var(--ease),
+    opacity 0.65s var(--ease),
+    transform 0.75s var(--ease);
 }
 
 .block[data-align="start"] .mark {
@@ -82,9 +83,9 @@
   min-height: 11.5rem;
   padding: 1.75rem 1.5rem;
   transition:
-    min-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    gap 0.35s ease,
-    padding 0.35s ease;
+    min-height 0.7s var(--ease),
+    gap 0.55s var(--ease),
+    padding 0.55s var(--ease);
 }
 
 .block[data-align="start"] .inner {
@@ -109,7 +110,7 @@
   text-transform: uppercase;
   color: var(--panel);
   line-height: 1.35;
-  transition: color 0.4s ease;
+  transition: color 0.55s var(--ease);
 }
 
 .heading::before,
@@ -121,9 +122,9 @@
   height: 3px;
   background: var(--panel);
   transition:
-    background 0.4s ease,
-    width 0.4s ease,
-    bottom 0.4s ease;
+    background 0.55s var(--ease),
+    width 0.55s var(--ease),
+    bottom 0.55s var(--ease);
 }
 
 .heading::before {
@@ -145,7 +146,7 @@
   display: grid;
   grid-template-rows: 0fr;
   width: 100%;
-  transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 0.75s var(--ease);
 }
 
 .revealInner {
@@ -161,11 +162,11 @@
   font-size: 0.98rem;
   line-height: 1.65;
   opacity: 0;
-  transform: translateY(1.1rem);
+  transform: translateY(0.65rem);
   transition:
-    color 0.4s ease,
-    opacity 0.4s ease 0.06s,
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    color 0.55s var(--ease),
+    opacity 0.65s var(--ease) 0.08s,
+    transform 0.75s var(--ease);
 }
 
 .rich :global(p + p) {
@@ -181,7 +182,7 @@
   color: var(--panel-deep);
   font-weight: 650;
   text-decoration: underline;
-  transition: color 0.4s ease;
+  transition: color 0.55s var(--ease);
 }
 
 .block:hover,
@@ -201,8 +202,8 @@
 .block:focus .mark,
 .block:focus-within .mark {
   color: var(--mark-active);
-  opacity: 0.55;
-  transform: translateY(-58%) scale(0.96);
+  opacity: 0.5;
+  transform: translateY(-56%) scale(0.98);
 }
 
 .block:hover .inner,

@@ -2,9 +2,10 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  min-height: min(72vh, 36rem);
+  min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
-  align-items: end;
+  place-items: center;
   overflow: hidden;
   background: var(--nac-orange-deep);
   color: #fff;
@@ -19,7 +20,7 @@
 .image {
   object-fit: cover;
   object-position: center;
-  animation: rise 850ms ease both;
+  animation: rise 1.2s ease both;
 }
 
 .plain {
@@ -34,121 +35,75 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      180deg,
-      rgb(16 18 22 / 0.2) 0%,
-      rgb(16 18 22 / 0.4) 45%,
-      rgb(16 18 22 / 0.78) 100%
-    ),
-    linear-gradient(90deg, rgb(16 18 22 / 0.5), transparent 58%);
+    radial-gradient(circle at center, rgb(16 18 22 / 0.34), rgb(16 18 22 / 0.68)),
+    linear-gradient(180deg, rgb(16 18 22 / 0.4), rgb(16 18 22 / 0.62));
   pointer-events: none;
 }
 
 .content {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: var(--nac-max);
-  margin: 0 auto;
-  padding:
-    clamp(5rem, 12vh, 6.5rem)
-    var(--nac-gutter)
-    clamp(3rem, 7vh, 4.25rem);
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  width: min(56rem, calc(100% - 2 * var(--nac-gutter)));
+  padding: clamp(1.25rem, 4vw, 2rem);
+  text-align: center;
+  animation: lift 900ms ease both;
 }
 
 .eyebrow {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 750;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  opacity: 0.9;
+  opacity: 0.88;
 }
 
 .title {
-  margin: 0.7rem 0 0;
-  max-width: 12ch;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.98;
-  text-wrap: balance;
-}
-
-.caption {
-  margin: 0.85rem 0 0;
-  max-width: 36rem;
-  font-size: 0.98rem;
-  line-height: 1.45;
-  opacity: 0.9;
-}
-
-.controls {
-  position: absolute;
-  z-index: 2;
-  right: var(--nac-gutter);
-  bottom: clamp(1.25rem, 3vw, 2rem);
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.control {
-  min-height: 2.1rem;
-  padding: 0.3rem 0.75rem;
-  border: 1px solid rgb(255 255 255 / 0.55);
-  border-radius: 999px;
-  background: rgb(16 18 22 / 0.35);
-  color: #fff;
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-weight: 800;
   text-transform: uppercase;
-  cursor: pointer;
+  text-wrap: balance;
+  text-shadow: 0 2px 28px rgb(0 0 0 / 0.28);
 }
 
-.control:hover,
-.control:focus-visible {
-  background: rgb(16 18 22 / 0.55);
+/* Short titles — large Dreamtown-style display */
+.content[data-size="short"] .title {
+  max-width: 12ch;
+  font-size: clamp(3rem, 11vw, 6.25rem);
+  letter-spacing: -0.035em;
+  line-height: 0.94;
 }
 
-.control:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+/* Medium titles — still bold, a bit more room to breathe */
+.content[data-size="medium"] .title {
+  max-width: 16ch;
+  font-size: clamp(2.55rem, 8.5vw, 4.75rem);
+  letter-spacing: -0.028em;
+  line-height: 1.02;
 }
 
-.dots {
-  display: flex;
-  gap: 0.45rem;
+/* Long titles — wider measure, smaller type, clearer leading */
+.content[data-size="long"] .title {
+  max-width: min(22ch, 100%);
+  font-size: clamp(1.85rem, 5.8vw, 3.35rem);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
 
-.dot,
-.dotActive {
-  width: 0.65rem;
-  height: 0.65rem;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.45);
-  cursor: pointer;
-}
-
-.dotActive {
-  background: #fff;
-}
-
-.dot:focus-visible,
-.dotActive:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+.content[data-size="long"] {
+  gap: 0.95rem;
+  width: min(46rem, calc(100% - 2 * var(--nac-gutter)));
 }
 
 @keyframes rise {
   from {
-    opacity: 0.65;
-    transform: scale(1.04);
+    opacity: 0.7;
+    transform: scale(1.05);
   }
   to {
     opacity: 1;
@@ -156,8 +111,20 @@
   }
 }
 
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .image {
+  .image,
+  .content {
     animation: none;
   }
 }
