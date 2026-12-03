@@ -19,9 +19,9 @@ function Avatar({
   size = 160,
 }: {
   member: StaffMemberType;
-  className: string;
-  photoClassName: string;
-  initialsClassName: string;
+  className?: string;
+  photoClassName?: string;
+  initialsClassName?: string;
   size?: number;
 }) {
   const photoSrc = staffPhotoSrc(member.photo);
