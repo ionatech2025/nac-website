@@ -3,16 +3,17 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { optionalRichText, richText, sanitizeRichText } from "../../../lib/rich-text";
+import { richText, sanitizeRichText } from "../../../lib/rich-text";
 import { prisma } from "@repo/database";
 import { assertAdminSession } from "../../../lib/require-admin";
 import { slugify } from "../../../lib/slugify";
 import type { ContentStatusValue } from "../../../lib/content-status";
+import { MIN_PROGRAMME_PHOTOS } from "./limits";
 
 const programmeFields = z.object({
   title: z.string().trim().min(1).max(200),
   slug: z.string().trim().min(1).max(80),
-  summary: optionalRichText(1000),
+  summary: richText(1000),
   body: richText(20000),
   sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
 });
@@ -53,7 +54,7 @@ export async function createProgramme(formData: FormData) {
   const parsed = programmeFields.safeParse({
     title,
     slug: slugify(slugRaw) || slugify(title),
-    summary: formString(formData, "summary") || undefined,
+    summary: formString(formData, "summary"),
     body: formString(formData, "body"),
     sortOrder: formString(formData, "sortOrder") || "0",
   });
@@ -66,7 +67,7 @@ export async function createProgramme(formData: FormData) {
     data: {
       title: parsed.data.title,
       slug: parsed.data.slug,
-      summary: parsed.data.summary || null,
+      summary: parsed.data.summary,
       body: parsed.data.body,
       sortOrder: parsed.data.sortOrder,
       status: "DRAFT",
@@ -87,7 +88,7 @@ export async function updateProgramme(id: string, formData: FormData) {
   const parsed = programmeFields.safeParse({
     title,
     slug: slugify(slugRaw) || slugify(title),
-    summary: formString(formData, "summary") || undefined,
+    summary: formString(formData, "summary"),
     body: formString(formData, "body"),
     sortOrder: formString(formData, "sortOrder") || "0",
   });
@@ -104,7 +105,7 @@ export async function updateProgramme(id: string, formData: FormData) {
       data: {
         title: parsed.data.title,
         slug: parsed.data.slug,
-        summary: parsed.data.summary || null,
+        summary: parsed.data.summary,
         body: parsed.data.body,
         sortOrder: parsed.data.sortOrder,
         strategies: { create: strategies },
@@ -118,6 +119,27 @@ export async function updateProgramme(id: string, formData: FormData) {
 }
 
 export async function publishProgramme(id: string) {
+  await assertAdminSession();
+  const programme = await prisma.programme.findUnique({
+    where: { id },
+    select: {
+      title: true,
+      summary: true,
+      body: true,
+      _count: { select: { images: true } },
+    },
+  });
+
+  const ready =
+    Boolean(programme?.title?.trim()) &&
+    Boolean(programme?.summary?.trim()) &&
+    Boolean(programme?.body?.trim()) &&
+    (programme?._count.images ?? 0) >= MIN_PROGRAMME_PHOTOS;
+
+  if (!ready) {
+    redirect(`/admin/programmes/${id}?error=publish-incomplete`);
+  }
+
   await setStatus(id, "PUBLISHED");
   redirect(`/admin/programmes/${id}?saved=1`);
 }

@@ -6,6 +6,7 @@ import { AboutProgrammes } from "@/components/about/about-programmes";
 import { AboutSections } from "@/components/about/about-sections";
 import { EmptyState } from "@/components/content-states";
 import {
+  aboutImageSrc,
   getAboutKeyFigures,
   getAboutPageContent,
   getAboutProgrammes,
@@ -15,18 +16,19 @@ import styles from "./about.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const about = await getAboutPageContent();
+  const ogImage = about.images[0];
   return publicPageMetadata({
     title: about.title || "About Us",
     description:
       about.intro ||
       "Learn who Network for Active Citizens is — founded in 2017 to build youth resilience across Uganda.",
     path: "/about",
-    image: about.images[0]
+    image: ogImage
       ? {
-          url: about.images[0].media.url,
+          url: aboutImageSrc(ogImage.media),
           alt:
-            about.images[0].media.altText?.trim() ||
-            about.images[0].caption?.trim() ||
+            ogImage.media.altText?.trim() ||
+            ogImage.caption?.trim() ||
             about.title,
         }
       : null,

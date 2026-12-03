@@ -7,6 +7,10 @@ type Props = {
 };
 
 export function HomeIdentitySection({ identity }: Props) {
+  const mission = identity.mission.trim();
+  const vision = identity.vision.trim();
+  if (!mission && !vision) return null;
+
   return (
     <section className={styles.section} aria-labelledby="identity-heading">
       <div className={styles.inner}>
@@ -17,14 +21,18 @@ export function HomeIdentitySection({ identity }: Props) {
           </h2>
         </div>
         <div className={styles.grid}>
-          <article className={styles.panel}>
-            <h3 className={styles.label}>Our mission</h3>
-            <p className={styles.copy}>{identity.mission}</p>
-          </article>
-          <article className={styles.panel}>
-            <h3 className={styles.label}>Our vision</h3>
-            <p className={styles.copy}>{identity.vision}</p>
-          </article>
+          {mission ? (
+            <article className={styles.panel}>
+              <h3 className={styles.label}>Our mission</h3>
+              <p className={styles.copy}>{mission}</p>
+            </article>
+          ) : null}
+          {vision ? (
+            <article className={styles.panel}>
+              <h3 className={styles.label}>Our vision</h3>
+              <p className={styles.copy}>{vision}</p>
+            </article>
+          ) : null}
         </div>
         <p className={styles.more}>
           <Link href="/about">Learn more about NAC</Link>

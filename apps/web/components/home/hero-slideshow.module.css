@@ -211,7 +211,17 @@
 
 @media (max-width: 640px) {
   .hero {
-    min-height: min(92vh, 40rem);
+    min-height: min(88dvh, 36rem);
+  }
+
+  .content {
+    padding-top: clamp(4.5rem, 10vh, 6rem);
+    padding-bottom: clamp(2.75rem, 7vh, 4rem);
+  }
+
+  .brand {
+    max-width: min(14ch, 100%);
+    font-size: clamp(2.25rem, 11vw, 3.4rem);
   }
 
   .controls {

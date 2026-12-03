@@ -85,13 +85,11 @@ export type HomePageData = {
   downloads: HomeDownload[];
 };
 
-const FALLBACK_IDENTITY: HomeIdentity = {
+/** Brand constants for the hero — not CMS-invented mission/vision copy. */
+const BRAND_IDENTITY = {
   orgName: "Network for Active Citizens",
   tagline: "Locally Engaged, Globally Connected",
-  mission:
-    "To build youth resilience in Uganda through capability development and policy outreach.",
-  vision: "A resilient and prosperous Uganda",
-};
+} as const;
 
 export async function getHomePageData(): Promise<HomePageData> {
   const [
@@ -116,10 +114,10 @@ export async function getHomePageData(): Promise<HomePageData> {
 
   return {
     identity: {
-      orgName: FALLBACK_IDENTITY.orgName,
-      tagline: FALLBACK_IDENTITY.tagline,
-      mission: about?.mission?.trim() || FALLBACK_IDENTITY.mission,
-      vision: about?.vision?.trim() || FALLBACK_IDENTITY.vision,
+      orgName: BRAND_IDENTITY.orgName,
+      tagline: BRAND_IDENTITY.tagline,
+      mission: about?.mission?.trim() || "",
+      vision: about?.vision?.trim() || "",
     },
     slides: slides.map((slide) => ({
       id: slide.id,

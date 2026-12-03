@@ -11,17 +11,24 @@ export function ProgrammeCard({ programme }: Props) {
   return (
     <li className={styles.item}>
       {programme.cover ? (
-        <div className={styles.media}>
+        <Link
+          href={`/programs/${programme.slug}`}
+          className={styles.media}
+          tabIndex={-1}
+          aria-hidden="true"
+        >
           <Image
             src={programme.cover.url}
-            alt={programme.cover.altText}
+            alt=""
             width={640}
             height={400}
             className={styles.image}
             sizes="(max-width: 800px) 100vw, 320px"
           />
-        </div>
-      ) : null}
+        </Link>
+      ) : (
+        <div className={styles.mediaFallback} aria-hidden="true" />
+      )}
       <div className={styles.copy}>
         <h2 className={styles.title}>
           <Link href={`/programs/${programme.slug}`}>{programme.title}</Link>
@@ -30,7 +37,7 @@ export function ProgrammeCard({ programme }: Props) {
           <p className={styles.summary}>{programme.summary}</p>
         ) : null}
         <Link className={styles.more} href={`/programs/${programme.slug}`}>
-          View programme
+          Learn more →
         </Link>
       </div>
     </li>

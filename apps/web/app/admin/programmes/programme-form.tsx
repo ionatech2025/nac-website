@@ -21,7 +21,7 @@ import {
   unpublishProgramme,
   updateProgramme,
 } from "./actions";
-import { MAX_PROGRAMME_PHOTOS } from "./limits";
+import { MAX_PROGRAMME_PHOTOS, MIN_PROGRAMME_PHOTOS } from "./limits";
 import { ProgrammePhotosPanel, type ProgrammePhoto } from "./programme-photos";
 
 type ProgrammeWithExtras = Programme & {
@@ -37,7 +37,12 @@ type Props = {
 
 function errorCopy(error?: string): string | null {
   if (!error) return null;
-  if (error === "validation") return "Check the required fields and try again.";
+  if (error === "validation") {
+    return "Title, summary and body are required.";
+  }
+  if (error === "publish-incomplete") {
+    return `Publish needs title, summary, body, and at least ${MIN_PROGRAMME_PHOTOS} photos.`;
+  }
   if (error === "images-missing") return "Choose at least one photo to upload.";
   if (error === "photos-max") {
     return `A programme can have at most ${MAX_PROGRAMME_PHOTOS} photos. Remove one first.`;
@@ -120,9 +125,10 @@ export function ProgrammeForm({ programme, error, saved }: Props) {
               defaultValue={programme?.sortOrder ?? 0}
             />
           </Field>
-          <Field label="Summary" optional full hint="Shown on programme cards.">
+          <Field label="Summary" full hint="Required. Shown on programme cards and the detail page.">
             <textarea
               name="summary"
+              required
               placeholder="One or two sentences about this programme"
               defaultValue={programme?.summary ?? ""}
               style={{ minHeight: 80 }}
@@ -174,7 +180,7 @@ export function ProgrammeForm({ programme, error, saved }: Props) {
       {programme ? (
         <FormSection
           title="Photos"
-          description={`Up to ${MAX_PROGRAMME_PHOTOS} photos. The first one is used on programme cards.`}
+          description={`Upload ${MIN_PROGRAMME_PHOTOS}–${MAX_PROGRAMME_PHOTOS} photos before publishing. The first is the hero/card image; the rest appear on the detail page.`}
           single
         >
           <ProgrammePhotosPanel programmeId={programme.id} images={programme.images} />

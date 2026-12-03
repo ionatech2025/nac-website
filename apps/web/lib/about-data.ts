@@ -45,7 +45,6 @@ export type AboutProgramme = {
   title: string;
   slug: string;
   summary: string | null;
-  body: string | null;
 };
 
 export async function getAboutPageContent(): Promise<AboutPageContent> {
@@ -88,15 +87,7 @@ export async function getAboutProgrammes(): Promise<AboutProgramme[]> {
     title: programme.title,
     slug: programme.slug,
     summary: programme.summary,
-    body: null,
   }));
-}
-
-export async function getAboutProgrammeBySlug(
-  slug: string,
-): Promise<AboutProgramme | null> {
-  const programmes = await getAboutProgrammes();
-  return programmes.find((programme) => programme.slug === slug) ?? null;
 }
 
 export function aboutImageSrc(media: AboutMedia): string {

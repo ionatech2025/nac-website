@@ -109,14 +109,11 @@ export const defaultSiteSettings: SiteSettings = {
     tiktok: "",
   },
   externalServices: {
-    youthGoBudget: "https://youthgobudgetapp.org",
-    slogbaa: "https://slogbaa.org",
+    youthGoBudget: "",
+    slogbaa: "",
   },
   social: [],
-  external: [
-    { label: "Youth Go Budget", href: "https://youthgobudgetapp.org" },
-    { label: "SLOGBAA", href: "https://slogbaa.org" },
-  ],
+  external: [],
   latestDownloads: [],
 };
 

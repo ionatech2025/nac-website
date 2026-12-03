@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProgrammeList } from "@/components/programmes/programme-list";
+import { ProgrammesHero } from "@/components/programmes/programmes-hero";
 import { publicPageMetadata } from "@/lib/page-metadata";
 import { listProgrammes } from "@/lib/programmes-data";
 import styles from "./programs.module.css";
@@ -13,18 +14,14 @@ export const metadata: Metadata = publicPageMetadata({
 
 export default async function ProgramsPage() {
   const programmes = await listProgrammes();
+  const heroImage = programmes[0]?.cover ?? null;
 
   return (
-    <section className={styles.page} aria-labelledby="programs-heading">
-      <p className={styles.eyebrow}>Network for Active Citizens</p>
-      <h1 id="programs-heading" className={styles.title}>
-        Programmes
-      </h1>
-      <p className={styles.lead}>
-        Programme areas NAC runs with young people and partner organisations
-        across Uganda.
-      </p>
-      <ProgrammeList programmes={programmes} />
-    </section>
+    <div className={styles.page}>
+      <ProgrammesHero image={heroImage} />
+      <div className={styles.body}>
+        <ProgrammeList programmes={programmes} />
+      </div>
+    </div>
   );
 }

@@ -154,6 +154,10 @@
 @media (max-width: 1023px) {
   .inner {
     justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem var(--nac-gutter);
+    padding-right: calc(var(--nac-gutter) + env(safe-area-inset-right, 0px));
+    padding-left: calc(var(--nac-gutter) + env(safe-area-inset-left, 0px));
   }
 
   .header {
@@ -161,8 +165,15 @@
   }
 
   .logo {
-    height: 56px;
-    max-width: min(170px, 55vw);
+    height: 52px;
+    max-width: min(150px, 48vw);
+  }
+}
+
+@media (max-width: 380px) {
+  .logo {
+    height: 44px;
+    max-width: min(132px, 46vw);
   }
 }
 
