@@ -21,15 +21,18 @@ export function HubSpaces({ hubName, spaces }: Props) {
   const preview =
     active ?? spaces.find((space) => space.image) ?? spaces[0] ?? null;
 
-  const toggle = useCallback((slug: string) => {
-    setOpenSlug((current) => {
-      const next = current === slug ? null : slug;
-      if (typeof window !== "undefined") {
-        const path = window.location.pathname;
-        window.history.replaceState(null, "", next ? `#space-${next}` : path);
-      }
-      return next;
-    });
+  const close = useCallback(() => {
+    setActiveSlug(null);
+    if (typeof window !== "undefined" && window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
+
+  const openSpace = useCallback((slug: string) => {
+    setActiveSlug(slug);
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", `#space-${slug}`);
+    }
   }, []);
 
   useEffect(() => {
@@ -37,8 +40,22 @@ export function HubSpaces({ hubName, spaces }: Props) {
     const hash = window.location.hash.replace(/^#/, "");
     if (!hash.startsWith("space-")) return;
     const slug = hash.slice("space-".length);
-    if (spaces.some((space) => space.slug === slug)) setOpenSlug(slug);
+    if (spaces.some((space) => space.slug === slug)) setActiveSlug(slug);
   }, [spaces]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") close();
+    }
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open, close]);
 
   if (spaces.length === 0) {
     return <p className={styles.empty}>No spaces published in this hub yet.</p>;
@@ -48,7 +65,6 @@ export function HubSpaces({ hubName, spaces }: Props) {
     <>
       <div className={styles.board}>
         <div className={styles.listPane}>
-          <p className={styles.boardHeading}>Spaces in this hub</p>
           <ul className={styles.list}>
             {spaces.map((space) => {
               const selected = space.slug === activeSlug;
@@ -56,16 +72,14 @@ export function HubSpaces({ hubName, spaces }: Props) {
                 <li key={space.id} id={`space-${space.slug}`}>
                   <button
                     type="button"
-                    className={
-                      selected ? styles.rowActive : styles.row
-                    }
+                    className={selected ? styles.rowActive : styles.row}
                     onClick={() => openSpace(space.slug)}
                     aria-haspopup="dialog"
                     aria-expanded={selected}
                   >
                     <span className={styles.rowLabel}>{space.name}</span>
                     <span className={styles.rowCue} aria-hidden="true">
-                      {selected ? "–" : "+"}
+                      →
                     </span>
                   </button>
                 </li>
@@ -73,7 +87,7 @@ export function HubSpaces({ hubName, spaces }: Props) {
             })}
           </ul>
         </div>
-        <div className={styles.previewPane} aria-hidden={open ? true : undefined}>
+        <div className={styles.previewPane} aria-hidden="true">
           {preview?.image ? (
             <Image
               src={preview.image.url}
@@ -120,7 +134,10 @@ export function HubSpaces({ hubName, spaces }: Props) {
                       .join(" · ")}
                   </p>
                 ) : null}
-                <RichText text={active.description} className={dialog.cardBody} />
+                <RichText
+                  text={active.description}
+                  className={dialog.cardBody}
+                />
                 {active.organisations.length > 0 ? (
                   <ul className={dialog.orgs}>
                     {active.organisations.map((org) => (

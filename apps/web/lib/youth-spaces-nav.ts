@@ -1,7 +1,4 @@
-import {
-  getYouthHubBySlug,
-  listYouthHubs,
-} from "./youth-spaces-data";
+import { listYouthHubs } from "./youth-spaces-data";
 
 export type YouthSpacesNavColumn = {
   heading: string;
@@ -9,23 +6,9 @@ export type YouthSpacesNavColumn = {
   children: { label: string; href: string }[];
 };
 
+/** Mega columns unused — Youth Hubs dropdown lists hubs only (no spaces). */
 export async function youthSpacesNavColumns(): Promise<YouthSpacesNavColumn[]> {
-  const hubs = await listYouthHubs();
-  const details = await Promise.all(
-    hubs.map((hub) => getYouthHubBySlug(hub.slug)),
-  );
-
-  return hubs.map((hub, index) => {
-    const detail = details[index];
-    return {
-      heading: hub.name,
-      href: `/youth-spaces/${hub.slug}`,
-      children: (detail?.spaces ?? []).map((space) => ({
-        label: space.name,
-        href: `/youth-spaces/${hub.slug}#space-${space.slug}`,
-      })),
-    };
-  });
+  return [];
 }
 
 export async function youthSpacesNavLinks(): Promise<
