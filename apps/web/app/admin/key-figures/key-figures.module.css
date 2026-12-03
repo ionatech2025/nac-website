@@ -1,19 +1,9 @@
-.addActions {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: flex-end;
-}
-
 .list {
   display: grid;
   gap: 12px;
 }
 
 .row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px;
   padding-bottom: 12px;
   border-bottom: 1px solid #f1f5f9;
 }
@@ -23,14 +13,22 @@
   border-bottom: 0;
 }
 
-.rowForm {
-  display: grid;
-  flex: 1 1 420px;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 96px auto;
-  align-items: end;
-  gap: 12px;
+.figure {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem 0.75rem;
 }
 
-@media (max-width: 640px) {
-  .rowForm { grid-template-columns: minmax(0, 1fr); }
+.value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.label {
+  color: #64748b;
+  font-size: 0.95rem;
 }

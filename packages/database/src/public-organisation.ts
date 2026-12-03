@@ -130,13 +130,34 @@ export async function ensureAboutPage() {
   });
 }
 
-/** Key figures strip (E02 / E03) in admin order. Always public. */
+/**
+ * Key figures strip (E02 / E03).
+ * Values are live counts of published content — not the editable KeyFigure rows.
+ */
 export async function listKeyFigures() {
-  return prisma.keyFigure.findMany({
-    orderBy: [{ sortOrder: "asc" }, { label: "asc" }],
-    take: 20,
-    select: { id: true, label: true, value: true },
-  });
+  const [youthSpaces, memberOrganisations, programmes] = await Promise.all([
+    prisma.youthSpace.count({ where: { status: "PUBLISHED" } }),
+    prisma.memberOrganisation.count({ where: { status: "PUBLISHED" } }),
+    prisma.programme.count({ where: { status: "PUBLISHED" } }),
+  ]);
+
+  return [
+    {
+      id: "youth-spaces",
+      label: "Youth Spaces",
+      value: String(youthSpaces),
+    },
+    {
+      id: "member-organisations",
+      label: "Member Organizations",
+      value: String(memberOrganisations),
+    },
+    {
+      id: "programmes",
+      label: "Programmes",
+      value: String(programmes),
+    },
+  ];
 }
 
 /** Opportunity type filter chips (E08) — only types with published opportunities. */
