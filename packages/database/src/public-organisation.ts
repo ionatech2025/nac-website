@@ -85,7 +85,7 @@ export async function getPageContent(key: string) {
 }
 
 /**
- * About Us (E03): structured mission/vision/whatWeDo/why + up to 2 images.
+ * About Us (E03 / ISSUE-004): title, intro, mission/vision/whatWeDo/why + 1–2 images.
  * Creates the singleton row if missing (migrates legacy PageContent once).
  */
 export async function getPublishedAboutPage() {
@@ -94,6 +94,7 @@ export async function getPublishedAboutPage() {
     where: { id: "about" },
     select: {
       title: true,
+      intro: true,
       mission: true,
       vision: true,
       whatWeDo: true,

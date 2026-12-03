@@ -26,6 +26,7 @@ export type AboutImage = {
 
 export type AboutPageContent = {
   title: string;
+  intro: string;
   mission: string;
   vision: string;
   whatWeDo: string;
@@ -51,6 +52,7 @@ export async function getAboutPageContent(): Promise<AboutPageContent> {
   const page = await getPublishedAboutPage();
   return {
     title: page?.title?.trim() || "About us",
+    intro: page?.intro?.trim() || "",
     mission: page?.mission?.trim() || "",
     vision: page?.vision?.trim() || "",
     whatWeDo: page?.whatWeDo?.trim() || "",

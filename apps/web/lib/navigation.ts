@@ -36,10 +36,10 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
     { type: "link", label: "Home", href: "/" },
     {
       type: "group",
-      label: "About Us",
+      label: "About NAC",
       href: "/about",
       children: [
-        { label: "About Us", href: "/about" },
+        { label: "About NAC", href: "/about" },
         { label: "Our Staff", href: "/staff" },
         { label: "Member organisations", href: "/member-organisations" },
       ],

@@ -88,6 +88,8 @@ model PageContent {
 model AboutPage {
   id       String           @id @default("about")
   title    String           @default("About us")
+  /// Overview below the public hero (ISSUE-004 / AD-B3-09). Required in admin.
+  intro    String           @default("")
   mission  String           @default("")
   vision   String           @default("")
   whatWeDo String           @default("")

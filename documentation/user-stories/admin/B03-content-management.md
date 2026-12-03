@@ -202,3 +202,26 @@
 - [x] Public hub helper returns only **published** videos for that hub (AD-B11-10). `listPublishedVideos` still returns every published video, with or without a hub, for the main gallery.
 - [x] Saving a video revalidates `/videos` and, when a hub is set or was set, `/youth-spaces/<hub-slug>` for both the old and new hub.
 - [x] Deleting a hub that still has videos is blocked (AD-B11-06). Archiving a hub hides its videos from the hub page; it does not unpublish the videos.
+
+---
+
+## AD-B3-09 About Us intro + required hero photos
+
+| | |
+| --- | --- |
+| **Priority** | P1 |
+| **Depends on** | ISSUE-002 (done) |
+| **Issue** | [ISSUE-004](../../issues/ISSUE-004-about-hero-intro.md) |
+| **Frontend** | FE-E3-05, FE-E3-06 |
+
+**As the** Site Admin,  
+**I want** an About intro field and at least one photo on About Us,  
+**so that** the public page has a hero image and overview copy I control.
+
+### Acceptance criteria
+
+- [x] About form includes **Intro** (rich text) in addition to Mission, Vision, What we do, Why.
+- [x] **Required to save:** Title, Intro, Mission, Vision, What we do, Why, and at least **1** photo (max still **2**).
+- [x] Deleting photos cannot leave the page with zero images (block last delete).
+- [x] `getPublishedAboutPage()` returns `intro` and ordered `images` (admin sort order).
+- [x] Frontend data contract (`00-overview` / E03) updated for Dev A.

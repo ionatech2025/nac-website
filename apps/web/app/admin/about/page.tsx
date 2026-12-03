@@ -22,7 +22,10 @@ type Props = { searchParams: Promise<{ error?: string; saved?: string }> };
 function errorCopy(error?: string): string | null {
   if (!error) return null;
   if (error === "validation") {
-    return "Title, mission, vision and what we do are required.";
+    return "Title, intro, mission, vision, what we do and why are all required.";
+  }
+  if (error === "images-required") {
+    return "Add at least one photo before saving. The last photo cannot be removed.";
   }
   if (error === "images-missing") return "Choose at least one photo to upload.";
   if (error === "photos-max") {
@@ -82,9 +85,18 @@ export default async function AboutAdminPage({ searchParams }: Props) {
 
         <FormSection
           title="Sections"
-          description="Each block appears with its own heading on the public page."
+          description="Intro sits under the hero; the others are the Vision / Mission panels. All fields are required."
           single
         >
+          <Field label="Intro" full hint={RICH_TEXT_HINT}>
+            <textarea
+              name="intro"
+              required
+              placeholder="Overview below the About hero…"
+              defaultValue={page.intro}
+              style={{ minHeight: 140 }}
+            />
+          </Field>
           <Field label="Mission" full hint={RICH_TEXT_HINT}>
             <textarea
               name="mission"
@@ -112,9 +124,10 @@ export default async function AboutAdminPage({ searchParams }: Props) {
               style={{ minHeight: 160 }}
             />
           </Field>
-          <Field label="Why" optional full hint={RICH_TEXT_HINT}>
+          <Field label="Why" full hint={RICH_TEXT_HINT}>
             <textarea
               name="why"
+              required
               placeholder="Why this work matters…"
               defaultValue={page.why}
               style={{ minHeight: 120 }}
@@ -131,7 +144,7 @@ export default async function AboutAdminPage({ searchParams }: Props) {
 
       <FormSection
         title="Photos"
-        description={`Up to ${MAX_ABOUT_PHOTOS} photos for the About page.`}
+        description={`At least 1 and up to ${MAX_ABOUT_PHOTOS} photos (hero / carousel on the public page).`}
         single
       >
         <AboutPhotosPanel images={page.images} />

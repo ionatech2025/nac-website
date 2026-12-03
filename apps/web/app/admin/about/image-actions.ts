@@ -90,6 +90,11 @@ export async function moveAboutPhoto(imageId: string, direction: "up" | "down") 
 
 export async function removeAboutPhoto(imageId: string) {
   await assertAdminSession();
+  const count = await prisma.aboutPageImage.count({
+    where: { aboutPageId: ABOUT_ID },
+  });
+  if (count <= 1) redirect("/admin/about?error=images-required");
+
   const removed = await prisma.aboutPageImage.delete({
     where: { id: imageId },
     select: { mediaId: true },

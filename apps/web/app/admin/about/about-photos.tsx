@@ -42,7 +42,9 @@ export function AboutPhotosPanel({ images }: { images: AboutPhoto[] }) {
       )}
 
       {images.length === 0 ? (
-        <p className={styles.empty}>No photos yet.</p>
+        <p className={styles.empty}>
+          No photos yet. Upload at least one before you can save About Us.
+        </p>
       ) : (
         <ul className={styles.grid}>
           {images.map((img, index) => (
@@ -92,13 +94,17 @@ export function AboutPhotosPanel({ images }: { images: AboutPhoto[] }) {
                       ↓
                     </button>
                   ) : null}
-                  <button
-                    type="submit"
-                    className={`${styles.btn} ${styles.btnDanger}`}
-                    formAction={removeAboutPhoto.bind(null, img.id)}
-                  >
-                    Remove
-                  </button>
+                  {images.length > 1 ? (
+                    <button
+                      type="submit"
+                      className={`${styles.btn} ${styles.btnDanger}`}
+                      formAction={removeAboutPhoto.bind(null, img.id)}
+                    >
+                      Remove
+                    </button>
+                  ) : (
+                    <span className={styles.empty}>Keep at least one photo</span>
+                  )}
                 </div>
               </form>
             </li>

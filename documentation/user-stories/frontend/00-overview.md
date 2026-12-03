@@ -46,7 +46,7 @@ Import everything from `@repo/database` in **server components only**. Every hel
 | Page | Helpers |
 | --- | --- |
 | Home (E02) | `listPublishedSlideshowImages`, `listPublishedFeaturedConcepts`, `listPublishedPartners`, `listPublishedArticles(3)`, `listPublishedVideos`, `listPublishedDocuments(4)`, `listKeyFigures` |
-| About (E03) | `getPublishedAboutPage()` (title, mission, vision, whatWeDo, why, images ≤2), `listKeyFigures` |
+| About (E03) | `getPublishedAboutPage()` (title, **intro**, mission, vision, whatWeDo, why — all required on save; images 1–2 for hero/carousel) [ISSUE-004], `listKeyFigures` |
 | Staff (E04) | `listPublishedTeamMembers` |
 | Member organisations (E16) | `listPublishedMemberOrganisations`, `getPublishedMemberOrganisationBySlug` (bio, optional `websiteUrl`, up to 3 `images`; list includes first image as cover) |
 | Programmes (E05) | `listPublishedProgrammes` (first gallery image as cover), `getPublishedProgrammeBySlug` (ordered `strategies` + up to 3 `images`) |
