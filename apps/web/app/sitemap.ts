@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listAllPublicEvents } from "@/lib/events-data";
+import { listAlbumsPage } from "@/lib/galleries-data";
+import { listMemberOrganisations } from "@/lib/member-organisations-data";
 import { listArticlesPage } from "@/lib/news-data";
 import { listOpportunities } from "@/lib/opportunities-data";
 import { listProgrammes } from "@/lib/programmes-data";
@@ -12,6 +14,7 @@ const STATIC_PATHS = [
   "/staff",
   "/programs",
   "/youth-spaces",
+  "/member-organisations",
   "/news",
   "/opportunities",
   "/events",
@@ -39,13 +42,15 @@ function entry(
 
 /** Public XML sitemap — excludes /admin and /complaints (E15-02). */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [articles, programmes, opportunities, events, hubs] =
+  const [articles, programmes, opportunities, events, hubs, members, albums] =
     await Promise.all([
       listArticlesPage({ page: 1, pageSize: 100 }),
       listProgrammes(),
       listOpportunities(),
       listAllPublicEvents(),
       listYouthHubs(),
+      listMemberOrganisations(),
+      listAlbumsPage({ page: 1, pageSize: 100 }),
     ]);
 
   const dynamic: MetadataRoute.Sitemap = [
@@ -61,6 +66,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...events.map((event) => entry(`/events/${event.slug}`, "weekly", 0.6)),
     ...hubs.map((hub) =>
       entry(`/youth-spaces/${hub.slug}`, "monthly", 0.6),
+    ),
+    ...members.map((org) =>
+      entry(`/member-organisations/${org.slug}`, "monthly", 0.6),
+    ),
+    ...albums.items.map((album) =>
+      entry(`/galleries/photos/${album.slug}`, "monthly", 0.5),
     ),
   ];
 
