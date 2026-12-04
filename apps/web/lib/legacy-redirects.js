@@ -15,25 +15,27 @@ export const LEGACY_REDIRECTS = [
   { source: "/team", destination: "/staff", permanent: true },
   { source: "/events-calendar", destination: "/events", permanent: true },
   { source: "/events-calendar/:path*", destination: "/events", permanent: true },
-  { source: "/programmes", destination: "/programs", permanent: true },
+  // Temporary American spelling used during rebuild — keep bookmarks working.
+  { source: "/programs", destination: "/programmes", permanent: true },
+  { source: "/programs/:path*", destination: "/programmes/:path*", permanent: true },
   {
     source: "/governance-and-participation-gap",
-    destination: "/programs/gap",
+    destination: "/programmes/gap",
     permanent: true,
   },
   {
     source: "/youth-organizing-and-strengthening",
-    destination: "/programs/youth-organizing",
+    destination: "/programmes/youth-organizing",
     permanent: true,
   },
   {
     source: "/communication-development-c4d",
-    destination: "/programs/community-journalism",
+    destination: "/programmes/community-journalism",
     permanent: true,
   },
   {
     source: "/youth-climate-resilience",
-    destination: "/programs/ycr",
+    destination: "/programmes/ycr",
     permanent: true,
   },
   { source: "/photo-gallery", destination: "/galleries/photos", permanent: true },

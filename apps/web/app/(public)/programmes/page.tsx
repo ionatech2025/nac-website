@@ -3,16 +3,16 @@ import { ProgrammeList } from "@/components/programmes/programme-list";
 import { ProgrammesHero } from "@/components/programmes/programmes-hero";
 import { publicPageMetadata } from "@/lib/page-metadata";
 import { listProgrammes } from "@/lib/programmes-data";
-import styles from "./programs.module.css";
+import styles from "./programmes.module.css";
 
 export const metadata: Metadata = publicPageMetadata({
   title: "Programmes",
   description:
     "Explore NAC’s programme areas — governance, climate resilience, community journalism, and youth organizing.",
-  path: "/programs",
+  path: "/programmes",
 });
 
-export default async function ProgramsPage() {
+export default async function ProgrammesPage() {
   const programmes = await listProgrammes();
   const heroImage = programmes[0]?.cover ?? null;
 

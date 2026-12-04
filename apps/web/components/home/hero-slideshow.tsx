@@ -58,7 +58,7 @@ export function HeroSlideshow({ slides, identity }: Props) {
           <p className={styles.support}>{identity.mission}</p>
         ) : null}
         <div className={styles.ctas}>
-          <Link href="/programs" className={styles.primary}>
+          <Link href="/programmes" className={styles.primary}>
             Explore programmes
           </Link>
           <Link href="/youth-spaces" className={styles.secondary}>

@@ -9,15 +9,15 @@
 | **Depends on** | Site branding assets; nav structure from IA §5.1 |
 
 **As a** visitor,  
-**I want** a consistent header with NAC branding and primary navigation (including grouped Programs, Galleries and Contact menus),  
+**I want** a consistent header with NAC branding and primary navigation (including grouped Programmes, Galleries and Contact menus),  
 **so that** I can reach any main section from every page.
 
 ### Acceptance criteria
 
 - [x] Header shows correct NAC logo/branding on all public pages.
-- [x] Primary nav includes: Home, About Us, Our Staff, Programs, Youth Spaces, Opportunities, Events, Galleries, Blogs & News, Downloads, Contact Us.
+- [x] Primary nav includes: Home, About Us, Our Staff, Programmes, Youth Spaces, Opportunities, Events, Galleries, Blogs & News, Downloads, Contact Us.
 - [ ] Add **Member organisations** once E16 is built (suggested route `/member-organisations`; may sit under About or as its own top-level item — confirm with NAC IA).
-- [x] Programs, Galleries and Contact are grouped menus as specified.
+- [x] Programmes, Galleries and Contact are grouped menus as specified.
 - [x] Active section is indicated visually.
 - [x] Works with keyboard and screen readers (landmarks, focus order).
 

@@ -1,7 +1,7 @@
 import { LoadingState } from "@/components/content-states";
-import styles from "./programs.module.css";
+import styles from "./programmes.module.css";
 
-export default function ProgramsLoading() {
+export default function ProgrammesLoading() {
   return (
     <div className={styles.page}>
       <div className={styles.body}>

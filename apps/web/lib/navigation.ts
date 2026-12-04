@@ -47,7 +47,7 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
     {
       type: "group",
       label: "Programmes",
-      href: "/programs",
+      href: "/programmes",
       children: programmeChildren,
     },
     {
@@ -84,7 +84,7 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
 
 /**
  * Active-state helper. Use `exact` for index links that share a prefix with
- * child routes (e.g. /programs vs /programs/gap).
+ * child routes (e.g. /programmes vs /programmes/gap).
  */
 export function isNavActive(
   pathname: string,

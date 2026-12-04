@@ -27,12 +27,12 @@ export function AboutProgrammes({ programmes }: Props) {
         {programmes.map((programme) => (
           <li key={programme.id} className={styles.item}>
             <h3 className={styles.title}>
-              <Link href={`/programs/${programme.slug}`}>{programme.title}</Link>
+              <Link href={`/programmes/${programme.slug}`}>{programme.title}</Link>
             </h3>
             {programme.summary ? (
               <p className={styles.summary}>{programme.summary}</p>
             ) : null}
-            <Link className={styles.more} href={`/programs/${programme.slug}`}>
+            <Link className={styles.more} href={`/programmes/${programme.slug}`}>
               View programme
             </Link>
           </li>

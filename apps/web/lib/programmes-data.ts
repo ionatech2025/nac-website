@@ -138,10 +138,10 @@ export async function programmeNavLinks(): Promise<
 > {
   const programmes = await listProgrammes();
   return [
-    { label: "All programmes", href: "/programs" },
+    { label: "All programmes", href: "/programmes" },
     ...programmes.map((programme) => ({
       label: programme.title,
-      href: `/programs/${programme.slug}`,
+      href: `/programmes/${programme.slug}`,
     })),
   ];
 }

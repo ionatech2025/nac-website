@@ -29,7 +29,7 @@ Cover for cards: first image via medium/thumb URL. Body/strategies: `<RichText>`
 
 ### Acceptance criteria
 
-- [x] Programs nav/listing shows published programmes in admin order.
+- [x] Programmes nav/listing shows published programmes in admin order.
 - [x] Adding/removing a programme in admin updates the public list without code changes.
 
 ---

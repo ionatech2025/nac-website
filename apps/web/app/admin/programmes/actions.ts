@@ -34,6 +34,17 @@ function parseStrategies(formData: FormData) {
     .filter((row) => row.title.length > 0);
 }
 
+async function revalidateProgrammePublic(id: string) {
+  revalidatePath("/admin/programmes");
+  revalidatePath(`/admin/programmes/${id}`);
+  revalidatePath("/programmes");
+  const programme = await prisma.programme.findUnique({
+    where: { id },
+    select: { slug: true },
+  });
+  if (programme) revalidatePath(`/programmes/${programme.slug}`);
+}
+
 async function setStatus(id: string, status: ContentStatusValue) {
   await assertAdminSession();
   await prisma.programme.update({
@@ -43,8 +54,7 @@ async function setStatus(id: string, status: ContentStatusValue) {
       publishedAt: status === "PUBLISHED" ? new Date() : undefined,
     },
   });
-  revalidatePath("/admin/programmes");
-  revalidatePath(`/admin/programmes/${id}`);
+  await revalidateProgrammePublic(id);
 }
 
 export async function createProgramme(formData: FormData) {
@@ -77,7 +87,7 @@ export async function createProgramme(formData: FormData) {
     },
   });
 
-  revalidatePath("/admin/programmes");
+  await revalidateProgrammePublic(programme.id);
   redirect(`/admin/programmes/${programme.id}`);
 }
 
@@ -113,8 +123,7 @@ export async function updateProgramme(id: string, formData: FormData) {
     }),
   ]);
 
-  revalidatePath("/admin/programmes");
-  revalidatePath(`/admin/programmes/${id}`);
+  await revalidateProgrammePublic(id);
   redirect(`/admin/programmes/${id}?saved=1`);
 }
 
@@ -150,8 +159,7 @@ export async function unpublishProgramme(id: string) {
     where: { id },
     data: { status: "DRAFT" },
   });
-  revalidatePath("/admin/programmes");
-  revalidatePath(`/admin/programmes/${id}`);
+  await revalidateProgrammePublic(id);
   redirect(`/admin/programmes/${id}?saved=1`);
 }
 

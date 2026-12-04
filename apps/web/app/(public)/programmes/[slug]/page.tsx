@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return publicPageMetadata({
     title: programme.title,
     description: programme.summary,
-    path: `/programs/${programme.slug}`,
+    path: `/programmes/${programme.slug}`,
   });
 }
 

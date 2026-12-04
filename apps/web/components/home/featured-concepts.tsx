@@ -35,7 +35,7 @@ export function FeaturedConcepts({ concepts }: Props) {
       title="Where to start"
       lead="Programmes and themes visitors ask about most."
       tone="band"
-      action={<Link href="/programs">All programmes</Link>}
+      action={<Link href="/programmes">All programmes</Link>}
     >
       {concepts.length === 0 ? (
         <EmptyState title="No featured concepts yet" />
