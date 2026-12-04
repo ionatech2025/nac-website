@@ -12,9 +12,9 @@ Database schema (shared contract): [`documentation/database-schema.md`](document
 
 ## Goal
 
-- Show who NAC is and what it does (network positioning, results, programs).
+- Show who NAC is and what it does (network positioning, results, programmes).
 - Add **Youth Spaces** (~15 spaces, by region) and a richer **Members / Partners** directory.
-- Keep and improve existing sections: Home, About us, Programs, Opportunities, Events, Gallery, Videos, Staff, Partners.
+- Keep and improve existing sections: Home, About us, Programmes, Opportunities, Events, Gallery, Videos, Staff, Partners.
 - Deliver a living events calendar, sharper media, and a back office NAC staff can use without a developer.
 
 **Client presentation target:** from 1 December 2026  
@@ -48,7 +48,7 @@ Design cues: [DreamTown](https://dreamtown.org) (especially spaces / “where we
 
 ### Phase 1 — Presentable site (by 26 Nov 2026)
 
-Navigation and existing sections, Youth Spaces menu/pages (grouped by region), members/partners directory, programs, events calendar (upcoming + past), photo albums, YouTube video gallery, homepage slider, high-quality images, hidden admin login, and a usable back office for frequently changing content.
+Navigation and existing sections, Youth Spaces menu/pages (grouped by region), members/partners directory, programmes, events calendar (upcoming + past), photo albums, YouTube video gallery, homepage slider, high-quality images, hidden admin login, and a usable back office for frequently changing content.
 
 ### Phase 2 — After Phase 1
 
@@ -125,7 +125,7 @@ Public navigation should cover:
 
 - Home (slider; network story and key facts)
 - About us
-- Programs
+- Programmes
 - Youth Spaces (dropdown by region → space pages)
 - Members / Partners (directory with write-ups; naming TBD with NAC)
 - Opportunities

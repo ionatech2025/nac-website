@@ -207,7 +207,7 @@ async function ensureFeaturedConcepts() {
     {
       title: "Youth voice in budgets",
       summary: "Tools and training so young people can influence local budgeting.",
-      destinationUrl: "/programs/gap",
+      destinationUrl: "/programmes/gap",
       sortOrder: 1,
     },
   ];

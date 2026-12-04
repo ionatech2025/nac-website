@@ -162,7 +162,7 @@ The Vercel documentation checked on 16 November 2026 shows the following. Confir
 | Home | Homepage |
 | About Us | Organisation profile and key figures |
 | Our Staff | Staff directory |
-| Programs | GAP, YCR, Community Journalism, Youth Organizing and Strengthening (see 5.2) |
+| Programmes | GAP, YCR, Community Journalism, Youth Organizing and Strengthening (see 5.2) |
 | Youth Spaces | Youth spaces by region **[New]** |
 | Opportunities | Opportunities list with filters |
 | Events | Events calendar and past events |
@@ -187,7 +187,7 @@ Programme pages must be admin-managed, so the final list can change without code
 
 | ID | Requirement | Dev | P | Src |
 |---|---|---|---|---|
-| E1-01 | Consistent header with NAC branding and primary navigation, including grouped Programs, Galleries and Contact menus | A | P1 | [Observed] |
+| E1-01 | Consistent header with NAC branding and primary navigation, including grouped Programmes, Galleries and Contact menus | A | P1 | [Observed] |
 | E1-02 | Mobile navigation pattern, usable at all viewport sizes | A | P1 | [Proposed] |
 | E1-03 | Reusable footer with contact details, social links, latest downloads and copyright, all read from site settings | A+B | P1 | [Observed] |
 | E1-04 | Custom not-found (404) and error pages | A | P1 | [Proposed] |

@@ -8,7 +8,7 @@ type Props = {
 
 export function ProgrammesHero({ image }: Props) {
   return (
-    <header className={styles.hero} aria-labelledby="programs-heading">
+    <header className={styles.hero} aria-labelledby="programmes-heading">
       <div className={styles.frame}>
         {image ? (
           <Image
@@ -25,7 +25,7 @@ export function ProgrammesHero({ image }: Props) {
         <div className={styles.wash} aria-hidden="true" />
       </div>
       <div className={styles.content}>
-        <h1 id="programs-heading" className={styles.title}>
+        <h1 id="programmes-heading" className={styles.title}>
           All Programmes
         </h1>
         <p className={styles.lead}>

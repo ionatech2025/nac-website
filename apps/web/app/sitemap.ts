@@ -12,7 +12,7 @@ const STATIC_PATHS = [
   "/",
   "/about",
   "/staff",
-  "/programs",
+  "/programmes",
   "/youth-spaces",
   "/member-organisations",
   "/news",
@@ -58,7 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entry(`/news/${article.slug}`, "weekly", 0.7),
     ),
     ...programmes.map((programme) =>
-      entry(`/programs/${programme.slug}`, "monthly", 0.7),
+      entry(`/programmes/${programme.slug}`, "monthly", 0.7),
     ),
     ...opportunities.map((item) =>
       entry(`/opportunities/${item.slug}`, "weekly", 0.6),

@@ -12,7 +12,7 @@ export function ProgrammeCard({ programme }: Props) {
     <li className={styles.item}>
       {programme.cover ? (
         <Link
-          href={`/programs/${programme.slug}`}
+          href={`/programmes/${programme.slug}`}
           className={styles.media}
           tabIndex={-1}
           aria-hidden="true"
@@ -31,12 +31,12 @@ export function ProgrammeCard({ programme }: Props) {
       )}
       <div className={styles.copy}>
         <h2 className={styles.title}>
-          <Link href={`/programs/${programme.slug}`}>{programme.title}</Link>
+          <Link href={`/programmes/${programme.slug}`}>{programme.title}</Link>
         </h2>
         {programme.summary ? (
           <p className={styles.summary}>{programme.summary}</p>
         ) : null}
-        <Link className={styles.more} href={`/programs/${programme.slug}`}>
+        <Link className={styles.more} href={`/programmes/${programme.slug}`}>
           Learn more →
         </Link>
       </div>

@@ -31,7 +31,7 @@ export function ProgrammeDetailHero({ title, image }: Props) {
         <nav className={styles.crumbs} aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span aria-hidden="true">›</span>
-          <Link href="/programs">Programmes</Link>
+          <Link href="/programmes">Programmes</Link>
           <span aria-hidden="true">›</span>
           <span>{title}</span>
         </nav>
