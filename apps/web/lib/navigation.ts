@@ -57,7 +57,16 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
       layout: "vertical",
       children: youthChildren,
     },
-    { type: "link", label: "Opportunities", href: "/opportunities" },
+    {
+      type: "group",
+      label: "Get Involved",
+      href: "/get-involved",
+      children: [
+        { label: "Partner with Us", href: "/get-involved#partner" },
+        { label: "Donate / Support Us", href: "/get-involved#donate" },
+        { label: "Opportunities", href: "/opportunities" },
+      ],
+    },
     { type: "link", label: "Events", href: "/events" },
     {
       type: "group",

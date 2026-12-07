@@ -52,7 +52,7 @@ Import everything from `@repo/database` in **server components only**. Every hel
 | Programmes (E05) | `listPublishedProgrammes` (first gallery image as cover), `getPublishedProgrammeBySlug` (ordered `strategies` + up to 3 `images`) |
 | Youth spaces (E06) | **Hub model (AD-B11-10):** `listPublishedYouthHubs`, `getPublishedYouthHubBySlug` — see [E06](E06-youth-spaces.md). Legacy region helpers remain until FE-E6-05+ ships; do not build new UI on them |
 | News (E07) | `listPublishedArticlesPage({ page })`, `getPublishedArticleBySlug` |
-| Opportunities (E08) | `listPublishedOpportunities`, `getPublishedOpportunityBySlug`, `listOpportunityTypesInUse` (filter chips), `deriveOpportunityStatus` |
+| Opportunities (E08) | `listPublishedOpportunities`, `getPublishedOpportunityBySlug`, `listPublicOpportunityTypes` (Type filter), `listOpportunityTypesInUse` (optional chips), `deriveOpportunityStatus` |
 | Events (E09) | `listPublishedUpcomingEvents`, `listPublishedPastEventsPage({ page })`, `getPublishedEventBySlug` |
 | Galleries (E10) | `listPublishedAlbumsPage({ page })`, `getPublishedAlbumBySlug`, `listPublishedVideos`, `getPublishedVideoById` |
 | Downloads (E11) | `listPublishedDocumentsPage({ page, categorySlug })`, `listDocumentCategoriesInUse`; link to each row's `downloadPath` |

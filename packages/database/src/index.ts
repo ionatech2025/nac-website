@@ -26,6 +26,7 @@ export {
   getPublishedProgrammeBySlug,
   listKeyFigures,
   listOpportunityTypesInUse,
+  listPublicOpportunityTypes,
   listPublishedProgrammes,
   listPublishedTeamMembers,
 } from "./public-organisation";

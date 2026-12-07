@@ -168,3 +168,12 @@ export async function listOpportunityTypesInUse() {
     select: { id: true, name: true, slug: true },
   });
 }
+
+/** Full type catalog for the Opportunities filter (excludes seed sentinel `other`). */
+export async function listPublicOpportunityTypes() {
+  return prisma.opportunityType.findMany({
+    where: { slug: { not: "other" } },
+    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+    select: { id: true, name: true, slug: true },
+  });
+}

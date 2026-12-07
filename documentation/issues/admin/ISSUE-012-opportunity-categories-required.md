@@ -5,7 +5,7 @@
 | **Area** | Admin — Opportunities |
 | **Priority** | P1 |
 | **Related** | B06-02 (types), E08; **pairs with** [ISSUE-008](../frontface/ISSUE-008-get-involved-nav.md) |
-| **Status** | Open |
+| **Status** | Done |
 
 ## Problem
 
@@ -41,7 +41,7 @@
 
 ## Acceptance criteria
 
-- [ ] New/updated opportunities always have a type; admin validation errors are clear.
-- [ ] Other creates/reuses an `OpportunityType` and links it.
-- [ ] Existing opportunities remain published/visible after migrate; previously typeless rows get the fallback type.
-- [ ] Public helpers still return type; E08 contract notes type is always present.
+- [x] New/updated opportunities always have a type; admin validation errors are clear.
+- [x] Other creates/reuses an `OpportunityType` and links it.
+- [x] Existing opportunities remain published/visible after migrate; previously typeless rows get the fallback type.
+- [x] Public helpers still return type; E08 contract notes type is always present.

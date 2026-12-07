@@ -5,7 +5,7 @@
 | **Area** | Frontface — Navigation & Opportunities |
 | **Priority** | P1 |
 | **Related** | E01, E08; **pairs with** [ISSUE-012](../admin/ISSUE-012-opportunity-categories-required.md) |
-| **Status** | Open |
+| **Status** | Done |
 
 ## Problem
 
@@ -19,19 +19,16 @@
 Get Involved
   ├── Partner with Us
   ├── Donate / Support Us
-  ├── Jobs & Internships
-  ├── Volunteer
   └── Opportunities          (existing /opportunities list + detail)
 ```
 
 - Replace the standalone Opportunities link with this group.
-- First four children may be **static pages** or in-page anchors under `/get-involved` for v1 (copy placeholders until NAC supplies content). Prefer one hub page with sections + a clear link to Opportunities, **or** separate lightweight routes under `/get-involved/*`.
-- Jobs & Internships / Volunteer may deep-link to `/opportunities` filtered by type once ISSUE-012 makes types required and seeded — if filters are not ready, link to the full Opportunities list with a note.
+- Hub page `/get-involved` covers partner / donate / opportunities. Job, internship, volunteering, etc. are **not** separate nav items — use the Type filter on `/opportunities`.
 
 ### Opportunities UI
 
 - Opportunity cards/detail show the **required** type label (Job, Internship, Volunteering, Consultancy, or custom Other).
-- List filters (optional enhancement): filter chips by type using `listOpportunityTypesInUse()` (already exists) once types are always set.
+- List Type filter uses `listPublicOpportunityTypes()` (full catalog, excludes seed `other`).
 
 ### Redirects
 
@@ -40,7 +37,7 @@ Get Involved
 
 ## Acceptance criteria
 
-- [ ] Primary nav shows **Get Involved** with the four client options + Opportunities.
-- [ ] Opportunities remain reachable and listed/detailed as today.
-- [ ] Type label visible on public opportunity surfaces once admin enforces type.
-- [ ] E01 + E08 stories updated.
+- [x] Primary nav shows **Get Involved** with Partner, Donate/Support, and Opportunities (types filter on the list page).
+- [x] Opportunities remain reachable and listed/detailed as today.
+- [x] Type label visible on public opportunity surfaces once admin enforces type.
+- [x] E01 + E08 stories updated.

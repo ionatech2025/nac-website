@@ -443,8 +443,9 @@ model Opportunity {
   id                      String                  @id @default(uuid()) @db.Uuid
   title                   String
   slug                    String                  @unique
-  typeId                  String?                 @db.Uuid
-  type                    OpportunityType?        @relation(fields: [typeId], references: [id])
+  /// Required category (ISSUE-012). Seeded: job, internship, volunteering, consultancy (+ Other).
+  typeId                  String                  @db.Uuid
+  type                    OpportunityType         @relation(fields: [typeId], references: [id])
   description             String
   openingDate             DateTime?               @db.Date
   closingDate             DateTime?               @db.Date

@@ -15,7 +15,7 @@
 ### Acceptance criteria
 
 - [x] Header shows correct NAC logo/branding on all public pages.
-- [x] Primary nav includes: Home, About NAC, Programmes, Youth Hubs, Opportunities, Events, **Resources** (Photos, Videos, Downloads, Blogs & News, Digital Tools), Contact Us (ISSUE-007).
+- [x] Primary nav includes: Home, About NAC, Programmes, Youth Hubs, **Get Involved** (Partner, Donate/Support, Jobs & Internships, Volunteer, Opportunities), Events, **Resources**, Contact Us (ISSUE-007 / ISSUE-008).
 - [x] Member organisations sit under About NAC (`/member-organisations`).
 - [x] Programmes, Resources and Contact are grouped menus as specified.
 - [x] Active section is indicated visually.

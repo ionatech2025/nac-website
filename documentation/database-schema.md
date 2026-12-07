@@ -57,7 +57,8 @@ Stored fields: `openingDate`, `closingDate`, `manualStatus`.
 | --- | --- |
 | **Archived** | `manualStatus = ARCHIVED` → hide from public list |
 | **Closed** | `manualStatus = CLOSED`, **or** closing date has passed (end of day `Africa/Kampala`) |
-| **Open** | Otherwise, and if `openingDate` is set it must be reached; if no closing date, stays Open until admin closes |
+| **Upcoming** | Published, not manually closed, and `openingDate` is set but not yet reached |
+| **Open** | Otherwise (opening date reached or unset; closing date not passed); if no closing date, stays Open until admin closes |
 
 Implement as a shared helper in `packages/database` (or validation package) used by public queries and admin UI.
 
