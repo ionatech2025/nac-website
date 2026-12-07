@@ -8,6 +8,8 @@ import {
 import {
   COMPLAINT_CATEGORIES,
   COMPLAINT_HONEYPOT_FIELD,
+  COMPLAINT_KIND_LABEL,
+  COMPLAINT_KINDS,
   COMPLAINT_LIMITS,
   complaintFieldErrors,
   complaintSchema,
@@ -43,7 +45,7 @@ export function ComplaintForm({ todayYmd }: Props) {
       return "This form only accepts the listed fields. Remove any identity details and try again.";
     }
     if (state.error === "server") {
-      return "Something went wrong sending your complaint. Please try again.";
+      return "Something went wrong sending your message. Please try again.";
     }
     return "Please correct the highlighted fields and try again.";
   }, [state]);
@@ -63,9 +65,9 @@ export function ComplaintForm({ todayYmd }: Props) {
   if (state?.ok) {
     return (
       <div className={styles.success} role="status">
-        <h2 className={styles.heading}>Complaint submitted</h2>
+        <h2 className={styles.heading}>Message submitted</h2>
         <p>
-          Thank you. Your anonymous complaint was received. There is no email
+          Thank you. Your anonymous message was received. There is no email
           acknowledgement. Records are deleted automatically after 30 days.
         </p>
       </div>
@@ -80,10 +82,11 @@ export function ComplaintForm({ todayYmd }: Props) {
       noValidate
       autoComplete="off"
     >
-      <h2 className={styles.heading}>Submit a complaint</h2>
+      <h2 className={styles.heading}>Submit a message</h2>
       <p className={styles.lead}>
-        Description is required. Category, incident date, and programme/place are
-        optional. Do not include your name or contact details.
+        Choose Complaint or Feedback, then describe what happened. Topic,
+        incident date, and programme/place are optional. Do not include your
+        name or contact details.
       </p>
 
       {banner ? (
@@ -102,6 +105,27 @@ export function ComplaintForm({ todayYmd }: Props) {
           autoComplete="off"
         />
       </label>
+
+      <fieldset
+        className={styles.kindField}
+        aria-invalid={Boolean(fieldErrors.kind)}
+        aria-describedby={fieldErrors.kind ? "complaint-kind-error" : undefined}
+      >
+        <legend>Message type</legend>
+        <div className={styles.kindOptions}>
+          {COMPLAINT_KINDS.map((kind) => (
+            <label key={kind} className={styles.kindOption}>
+              <input type="radio" name="kind" value={kind} required />
+              {COMPLAINT_KIND_LABEL[kind]}
+            </label>
+          ))}
+        </div>
+        {fieldErrors.kind ? (
+          <p id="complaint-kind-error" className={styles.fieldError}>
+            {fieldErrors.kind}
+          </p>
+        ) : null}
+      </fieldset>
 
       <div className={styles.field}>
         <label htmlFor="complaint-description">Description</label>
@@ -124,7 +148,7 @@ export function ComplaintForm({ todayYmd }: Props) {
       </div>
 
       <div className={styles.field}>
-        <label htmlFor="complaint-category">Category (optional)</label>
+        <label htmlFor="complaint-category">Topic (optional)</label>
         <input
           id="complaint-category"
           name="category"
@@ -170,7 +194,7 @@ export function ComplaintForm({ todayYmd }: Props) {
       </div>
 
       <button type="submit" className={styles.submit} disabled={pending}>
-        {pending ? "Sending…" : "Submit anonymous complaint"}
+        {pending ? "Sending…" : "Submit anonymously"}
       </button>
     </form>
   );

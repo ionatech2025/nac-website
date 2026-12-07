@@ -26,6 +26,7 @@ export {
   getPublishedProgrammeBySlug,
   listKeyFigures,
   listOpportunityTypesInUse,
+  listPublicOpportunityTypes,
   listPublishedProgrammes,
   listPublishedTeamMembers,
 } from "./public-organisation";
@@ -36,6 +37,15 @@ export {
   labelDerivedOpportunityStatus,
 } from "./opportunity-status";
 export type { DerivedOpportunityStatus } from "./opportunity-status";
+export {
+  MEMBERSHIP_CATEGORIES,
+  MEMBERSHIP_CATEGORY_VALUES,
+  membershipCategoryLabel,
+} from "./membership-categories";
+export type {
+  MembershipCategoryInfo,
+  MembershipCategoryValue,
+} from "./membership-categories";
 export {
   getPublishedOpportunityBySlug,
   listPublishedOpportunities,
@@ -81,6 +91,10 @@ export type {
   SocialSettings,
 } from "./site-settings-keys";
 export {
+  listDigitalToolsAdmin,
+  listPublishedDigitalTools,
+} from "./public-digital-tools";
+export {
   listPublishedFeaturedConcepts,
   listPublishedPartners,
   listPublishedSlideshowImages,
@@ -91,7 +105,9 @@ export type {
   AdminUser,
   Article,
   Complaint,
+  ComplaintKind,
   ComplaintStatus,
+  DigitalTool,
   DeviceClass,
   Document,
   DocumentCategory,
@@ -99,6 +115,9 @@ export type {
   FeaturedConcept,
   Inquiry,
   KeyFigure,
+  MembershipApplication,
+  MembershipApplicationStatus,
+  MembershipCategory,
   MemberOrganisation,
   MemberOrganisationImage,
   Opportunity,

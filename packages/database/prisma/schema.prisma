@@ -48,6 +48,26 @@ enum ComplaintStatus {
   CLOSED
 }
 
+/// Anonymous submission type (ISSUE-010). Separate from optional free-text `category` (topic).
+enum ComplaintKind {
+  COMPLAINT
+  FEEDBACK
+}
+
+/// Public membership application inbox (ISSUE-009 / ISSUE-013).
+enum MembershipApplicationStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+/// Confirm labels with NAC before changing (paired with frontface category cards).
+enum MembershipCategory {
+  FULL
+  ASSOCIATE
+  YOUTH
+}
+
 enum DeviceClass {
   MOBILE
   TABLET
@@ -74,6 +94,20 @@ model SiteSetting {
   key       String   @unique
   value     Json
   updatedAt DateTime @updatedAt
+}
+
+/// Public Digital Tools (ISSUE-011). Replaces hard-coded SiteSetting `external` URLs.
+model DigitalTool {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String
+  url         String
+  description String?
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
 }
 
 model PageContent {
@@ -423,8 +457,9 @@ model Opportunity {
   id                      String                  @id @default(uuid()) @db.Uuid
   title                   String
   slug                    String                  @unique
-  typeId                  String?                 @db.Uuid
-  type                    OpportunityType?        @relation(fields: [typeId], references: [id])
+  /// Required category (ISSUE-012). Seeded: job, internship, volunteering, consultancy (+ Other).
+  typeId                  String                  @db.Uuid
+  type                    OpportunityType         @relation(fields: [typeId], references: [id])
   description             String
   openingDate             DateTime?               @db.Date
   closingDate             DateTime?               @db.Date
@@ -570,10 +605,13 @@ model Inquiry {
   @@index([isArchived])
 }
 
-/// Anonymous complaints. NEVER add IP, UA, referrer, geo, or identity fields.
+/// Anonymous complaints & feedback. NEVER add IP, UA, referrer, geo, or identity fields.
 model Complaint {
   id               String          @id @default(uuid()) @db.Uuid
   description      String
+  /// Complaint vs Feedback (required). Not the optional topic chip below.
+  kind             ComplaintKind   @default(COMPLAINT)
+  /// Optional free-text topic (e.g. safeguarding) — not Complaint/Feedback.
   category         String?
   incidentDate     DateTime?       @db.Date
   programmeOrPlace String?
@@ -584,6 +622,23 @@ model Complaint {
   createdAt        DateTime        @default(now())
 
   @@index([status, submittedOn])
+  @@index([kind, status, submittedOn])
+}
+
+/// Membership applications (not published MemberOrganisation rows).
+model MembershipApplication {
+  id               String                       @id @default(uuid()) @db.Uuid
+  category         MembershipCategory
+  organisationName String
+  contactName      String
+  email            String
+  phone            String?
+  message          String
+  status           MembershipApplicationStatus  @default(NEW)
+  adminNotes       String?
+  createdAt        DateTime                     @default(now())
+
+  @@index([status, createdAt])
 }
 
 // ─── Analytics ───────────────────────────────────────────────────────────────

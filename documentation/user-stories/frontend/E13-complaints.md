@@ -18,6 +18,7 @@
 - [x] Clear instructions and anonymity statement above the form, including that complaints are **deleted automatically after 30 days** (Q4).
 - [x] On success, a confirmation message is shown (no email acknowledgement).
 - [x] Page is linked from Contact grouping in navigation.
+- [x] Same Google Map pin + FAQs block as Contact Us (ISSUE-005); map uses `physicalAddress` from site settings; iframe uses `referrerPolicy="no-referrer"`.
 
 ---
 
@@ -34,18 +35,19 @@
 
 ### Acceptance criteria
 
-- [x] Fields: description (required); optional category/subject, incident date, programme/place.
+- [x] Fields: **kind** required (`COMPLAINT` | `FEEDBACK`); description (required); optional topic (`category`), incident date, programme/place (ISSUE-006 / ISSUE-010).
 - [x] **No** name, email, phone or other identity fields in the UI.
 - [x] No file attachment control in v1.
-- [x] Client validation for required description only. *(plus optional-field rules from shared schema)*
+- [x] Client validation for required kind + description. *(plus optional-field rules from shared schema)*
 - [x] Spam controls (honeypot / CAPTCHA UI) do not collect identity for storage.
 - [x] Form posts to Dev B’s anonymous handler. *(`submitComplaintAction`)*
+- [x] Page copy covers complaints and feedback; path remains `/complaints` for privacy headers.
 
-> **Server contract (ready, AD-B5-04):**
+> **Server contract (ready, AD-B5-04 / ISSUE-010):**
 > - Server action: `submitComplaintAction` from `apps/web/lib/complaint-action.ts` — use with `useActionState(submitComplaintAction, null)`.
 > - Or HTTP: `POST /api/complaints` (JSON or form data) → `201 {ok:true}` · `422 {error:"validation", fieldErrors}` · `400 {error:"unexpected-fields"}` (any extra field, e.g. name/email, is rejected) · `429 {error:"rate-limited", retryAfterSeconds}` + `Retry-After` header · `500 {error:"server"}` · `400 {error:"invalid"}` for an unreadable body. Every error body is `{ok:false, error, message, …}` (`apps/web/lib/api-response.ts`, AD-B9-02).
-> - Fields: `description` (required, 10–5000), optional `category`, `incidentDate` (`YYYY-MM-DD`, not in the future), `programmeOrPlace`; honeypot input name `website`.
-> - Suggested category options: `COMPLAINT_CATEGORIES` in `apps/web/lib/complaint-schema.ts` (free text also accepted).
+> - Fields: `kind` (required: `COMPLAINT` | `FEEDBACK`), `description` (required, 10–5000), optional `category` (topic), `incidentDate` (`YYYY-MM-DD`, not in the future), `programmeOrPlace`; honeypot input name `website`.
+> - Kind labels: `COMPLAINT_KIND_LABEL` / `COMPLAINT_KINDS` in `apps/web/lib/complaint-schema.ts`. Suggested topic options: `COMPLAINT_CATEGORIES` (free text also accepted).
 > - Put the page at a path containing `complaint` (e.g. `/complaints`): analytics skip it and `next.config.js` adds `no-referrer`, `noindex` and `no-store` headers automatically.
 
 ---

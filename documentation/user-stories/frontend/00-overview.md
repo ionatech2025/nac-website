@@ -48,15 +48,16 @@ Import everything from `@repo/database` in **server components only**. Every hel
 | Home (E02) | `listPublishedSlideshowImages`, `listPublishedFeaturedConcepts`, `listPublishedPartners`, `listPublishedArticles(3)`, `listPublishedVideos`, `listPublishedDocuments(4)`, `listKeyFigures` |
 | About (E03) | `getPublishedAboutPage()` (title, **intro**, mission, vision, whatWeDo, why — all required on save; images 1–2 for hero/carousel) [ISSUE-004], `listKeyFigures` |
 | Staff (E04) | `listPublishedTeamMembers` |
-| Member organisations (E16) | `listPublishedMemberOrganisations`, `getPublishedMemberOrganisationBySlug` (bio, optional `websiteUrl`, up to 3 `images`; list includes first image as cover) |
+| Member organisations / membership (E16, ISSUE-009) | Directory: `listPublishedMemberOrganisations`, `getPublishedMemberOrganisationBySlug`. Static Why Join + categories from `MEMBERSHIP_CATEGORIES`. Apply: `submitMembershipAction` (honeypot `website`, rate limit) → `MembershipApplication` |
 | Programmes (E05) | `listPublishedProgrammes` (first gallery image as cover), `getPublishedProgrammeBySlug` (ordered `strategies` + up to 3 `images`) |
 | Youth spaces (E06) | **Hub model (AD-B11-10):** `listPublishedYouthHubs`, `getPublishedYouthHubBySlug` — see [E06](E06-youth-spaces.md). Legacy region helpers remain until FE-E6-05+ ships; do not build new UI on them |
 | News (E07) | `listPublishedArticlesPage({ page })`, `getPublishedArticleBySlug` |
-| Opportunities (E08) | `listPublishedOpportunities`, `getPublishedOpportunityBySlug`, `listOpportunityTypesInUse` (filter chips), `deriveOpportunityStatus` |
+| Opportunities (E08) | `listPublishedOpportunities`, `getPublishedOpportunityBySlug`, `listPublicOpportunityTypes` (Type filter), `listOpportunityTypesInUse` (optional chips), `deriveOpportunityStatus` |
 | Events (E09) | `listPublishedUpcomingEvents`, `listPublishedPastEventsPage({ page })`, `getPublishedEventBySlug` |
 | Galleries (E10) | `listPublishedAlbumsPage({ page })`, `getPublishedAlbumBySlug`, `listPublishedVideos`, `getPublishedVideoById` |
 | Downloads (E11) | `listPublishedDocumentsPage({ page, categorySlug })`, `listDocumentCategoriesInUse`; link to each row's `downloadPath` |
-| Footer / Contact / Social (E01, E12, E14) | `getPublicSiteSettings()` → `{ contact, social, external }` (empty string = hide that field) |
+| Footer / Contact / Social (E01, E12, E14) | `getPublicSiteSettings()` → `{ contact, social }` (empty string = hide); Digital Tools via `listPublishedDigitalTools()` (ISSUE-011) |
+| Digital Tools (E14 / ISSUE-007) | `listPublishedDigitalTools()` — `/digital-tools`, footer, home partner promo, GAP programme links |
 
 - **Paging:** `…Page()` helpers take `{ page, pageSize }` (1-based, default 12; junk input falls back to page 1) and return `Page<T> = { items, page, pageSize, total, pageCount }`. Pass `searchParams.page` straight in.
 - **Images:** use `mediaVariantUrl(media, "thumb" | "medium")` for cards and grids; it falls back to the original.

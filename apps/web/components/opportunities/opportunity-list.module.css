@@ -1,6 +1,12 @@
 .list {
   display: grid;
-  gap: 1.75rem;
+  gap: 1rem;
   list-style: none;
-  margin-top: 2rem;
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 860px) {
+  .list {
+    gap: 1.15rem;
+  }
 }

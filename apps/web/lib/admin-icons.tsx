@@ -17,6 +17,7 @@ import {
   MapPin,
   MessageSquareWarning,
   Newspaper,
+  ClipboardList,
   Settings,
   Sparkles,
   Users,
@@ -46,6 +47,7 @@ const NAV_ICONS: Record<AdminNavIcon, LucideIcon> = {
   settings: Settings,
   account: KeyRound,
   inquiries: Mail,
+  membershipApps: ClipboardList,
   complaints: MessageSquareWarning,
   help: LifeBuoy,
 };

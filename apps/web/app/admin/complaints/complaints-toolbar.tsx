@@ -66,10 +66,18 @@ export function ComplaintFiltersBar({
         />
       </label>
       <label className={toolbar.field}>
-        Category
+        Type
+        <select name="kind" defaultValue={filters.kind} className={styles.select}>
+          <option value="">All types</option>
+          <option value="COMPLAINT">Complaint</option>
+          <option value="FEEDBACK">Feedback</option>
+        </select>
+      </label>
+      <label className={toolbar.field}>
+        Topic
         <select name="category" defaultValue={filters.category} className={styles.select}>
-          <option value="">All categories</option>
-          <option value="__none">Uncategorised</option>
+          <option value="">All topics</option>
+          <option value="__none">No topic</option>
           {categories.map((c) => (
             <option key={c} value={c}>
               {c}
@@ -91,6 +99,7 @@ export function ComplaintFiltersBar({
       {hasActiveComplaintFilters(filters) ? (
         <Link
           href={complaintListHref(filters, {
+            kind: "",
             q: "",
             category: "",
             from: "",

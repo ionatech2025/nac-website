@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Anonymous complaint schema (E13-02 / AD-B5-04).
+ * Anonymous complaint / feedback schema (E13-02 / AD-B5-04 / ISSUE-006 / ISSUE-010).
  * Strict: any key outside the allow-list (e.g. name, email, phone) is rejected.
  * Safe to import from client components for feedback; the server re-validates.
  */
@@ -11,7 +11,16 @@ export const COMPLAINT_LIMITS = {
   programmeOrPlace: { max: 200 },
 } as const;
 
-/** Suggested options for the public form; free text is also accepted. */
+/** Required message kind — separate from optional free-text topic (`category`). */
+export const COMPLAINT_KINDS = ["COMPLAINT", "FEEDBACK"] as const;
+export type ComplaintKindValue = (typeof COMPLAINT_KINDS)[number];
+
+export const COMPLAINT_KIND_LABEL: Record<ComplaintKindValue, string> = {
+  COMPLAINT: "Complaint",
+  FEEDBACK: "Feedback",
+};
+
+/** Suggested topic options for the public form; free text is also accepted. */
 export const COMPLAINT_CATEGORIES = [
   "Programme delivery",
   "Staff or volunteer conduct",
@@ -35,8 +44,11 @@ const optionalText = (max: number, label: string) =>
 
 export function complaintSchema(todayYmd: string) {
   return z.strictObject({
+    kind: z.enum(COMPLAINT_KINDS, {
+      error: "Please choose Complaint or Feedback.",
+    }),
     description: z
-      .string({ error: "Please describe your complaint." })
+      .string({ error: "Please describe your message." })
       .trim()
       .min(
         COMPLAINT_LIMITS.description.min,
@@ -46,7 +58,7 @@ export function complaintSchema(todayYmd: string) {
         COMPLAINT_LIMITS.description.max,
         `Please keep it under ${COMPLAINT_LIMITS.description.max} characters.`,
       ),
-    category: optionalText(COMPLAINT_LIMITS.category.max, "Category"),
+    category: optionalText(COMPLAINT_LIMITS.category.max, "Topic"),
     incidentDate: z
       .string()
       .trim()
@@ -66,6 +78,7 @@ export function complaintSchema(todayYmd: string) {
 }
 
 export type ComplaintField =
+  | "kind"
   | "description"
   | "category"
   | "incidentDate"

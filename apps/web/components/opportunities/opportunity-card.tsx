@@ -10,8 +10,19 @@ type Props = {
   opportunity: OpportunityItem;
 };
 
+function statusClass(status: OpportunityItem["derivedStatus"]) {
+  if (status === "OPEN") return styles.badgeOpen;
+  if (status === "UPCOMING") return styles.badgeUpcoming;
+  return styles.badgeClosed;
+}
+
+function excerpt(text: string, max = 180): string {
+  const flat = text.replace(/\s+/g, " ").trim();
+  if (flat.length <= max) return flat;
+  return `${flat.slice(0, max).replace(/\s+\S*$/, "")}…`;
+}
+
 export function OpportunityCard({ opportunity }: Props) {
-  const open = opportunity.derivedStatus === "OPEN";
   const opens = formatOpportunityDate(opportunity.openingDate);
   const closes = formatOpportunityDate(opportunity.closingDate);
 
@@ -19,7 +30,7 @@ export function OpportunityCard({ opportunity }: Props) {
     <li className={styles.item}>
       <div className={styles.top}>
         <span
-          className={open ? styles.badgeOpen : styles.badgeClosed}
+          className={statusClass(opportunity.derivedStatus)}
           aria-label={`Status: ${labelStatus(opportunity.derivedStatus)}`}
         >
           {labelStatus(opportunity.derivedStatus)}
@@ -31,7 +42,7 @@ export function OpportunityCard({ opportunity }: Props) {
       <h2 className={styles.title}>
         <Link href={`/opportunities/${opportunity.slug}`}>{opportunity.title}</Link>
       </h2>
-      <p className={styles.description}>{opportunity.description}</p>
+      <p className={styles.description}>{excerpt(opportunity.description)}</p>
       <dl className={styles.dates}>
         {opens ? (
           <div>
@@ -41,20 +52,24 @@ export function OpportunityCard({ opportunity }: Props) {
         ) : null}
         {closes ? (
           <div>
-            <dt>Closes</dt>
+            <dt>Deadline</dt>
             <dd>{closes}</dd>
           </div>
         ) : null}
       </dl>
-      {opportunity.attachments.length > 0 ? (
-        <p className={styles.attachments}>
-          {opportunity.attachments.length} PDF
-          {opportunity.attachments.length === 1 ? "" : "s"} attached
-        </p>
-      ) : null}
-      <Link className={styles.more} href={`/opportunities/${opportunity.slug}`}>
-        View opportunity
-      </Link>
+      <div className={styles.footer}>
+        {opportunity.attachments.length > 0 ? (
+          <p className={styles.attachments}>
+            {opportunity.attachments.length} PDF
+            {opportunity.attachments.length === 1 ? "" : "s"}
+          </p>
+        ) : (
+          <span />
+        )}
+        <Link className={styles.more} href={`/opportunities/${opportunity.slug}`}>
+          View posting
+        </Link>
+      </div>
     </li>
   );
 }

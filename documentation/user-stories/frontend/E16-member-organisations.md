@@ -25,6 +25,18 @@ const detail = await getPublishedMemberOrganisationBySlug(slug);
 
 Suggested routes: `/member-organisations` and `/member-organisations/[slug]`.
 
+### Membership landing + application (ISSUE-009 / ISSUE-013)
+
+```ts
+import { MEMBERSHIP_CATEGORIES } from "@repo/database";
+import { submitMembershipAction } from "@/lib/membership-action";
+// Form fields: category (FULL|ASSOCIATE|YOUTH), organisationName, contactName,
+// email, phone?, message + honeypot `website`.
+```
+
+- Page sections on `/member-organisations`: Why Join (static) → categories/benefits (`MEMBERSHIP_CATEGORIES`) → directory → Become a Member form.
+- Admin inbox: `/admin/membership-applications` (does not auto-create `MemberOrganisation`).
+
 ---
 
 ## FE-E16-01 Member organisations listing

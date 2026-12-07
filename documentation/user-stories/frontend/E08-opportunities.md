@@ -1,6 +1,6 @@
 # E8 — Opportunities
 
-> Applicants apply **by email outside the site**. No application form. Status is derived server-side (Dev B); UI must display Open/Closed correctly.
+> Applicants apply **by email outside the site**. No application form. Status is derived server-side (Dev B); UI must display Upcoming / Open / Closed correctly (Upcoming = before opening date; Closed = after deadline or manual close).
 
 ## FE-E8-01 Opportunities listing
 
@@ -16,7 +16,7 @@
 ### Acceptance criteria
 
 - [x] Lists non-archived published opportunities. *(seed until CMS)*
-- [x] Shows title, type, opening/closing dates and short description.
+- [x] Shows title, type, opening/closing dates and short description. *(type required after ISSUE-012; filter supports comma-separated type slugs e.g. `job,internship` for Get Involved)*
 - [x] Attached PDFs are discoverable on the detail/card as agreed.
 
 ---
@@ -72,6 +72,6 @@
 
 ### Acceptance criteria
 
-- [x] Closed items are labelled Closed.
-- [x] Apply/mailto CTA is hidden or disabled for closed items.
+- [x] Closed items are labelled Closed; not-yet-open items are labelled Upcoming (not Closed).
+- [x] Apply/mailto CTA is hidden for closed and upcoming items.
 - [x] Open items remain clearly actionable.

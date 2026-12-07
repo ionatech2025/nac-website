@@ -3,12 +3,16 @@ import { richText } from "../../../lib/rich-text";
 import { prisma } from "@repo/database";
 import { slugify } from "../../../lib/slugify";
 import { savePdfUpload } from "../../../lib/save-pdf-upload";
+import { OPPORTUNITY_TYPE_OTHER } from "./opportunity-type-constants";
+
+export { OPPORTUNITY_TYPE_OTHER };
 
 export const opportunityFields = z.object({
   title: z.string().trim().min(1).max(200),
   slug: z.string().trim().min(1).max(80),
   description: richText(50000),
-  typeId: z.string().trim().optional(),
+  /** UUID, or `__other__` when creating a custom type via newTypeName. */
+  typeId: z.string().trim().min(1, "Choose a type"),
   newTypeName: z.string().trim().max(120).optional(),
   openingDate: z.string().trim().optional(),
   closingDate: z.string().trim().optional(),
@@ -34,7 +38,7 @@ export function parseOpportunityFields(formData: FormData) {
     title,
     slug: slugify(slugRaw) || slugify(title),
     description: formString(formData, "description"),
-    typeId: formString(formData, "typeId") || undefined,
+    typeId: formString(formData, "typeId"),
     newTypeName: formString(formData, "newTypeName") || undefined,
     openingDate: formString(formData, "openingDate") || undefined,
     closingDate: formString(formData, "closingDate") || undefined,
@@ -45,16 +49,24 @@ export function parseOpportunityFields(formData: FormData) {
   });
 }
 
+/** Resolve required typeId; `__other__` + newTypeName creates/reuses a custom type. */
 export async function resolveOpportunityTypeId(
   typeId: string | undefined,
   newTypeName: string | undefined,
 ): Promise<string | null> {
   const name = newTypeName?.trim();
-  if (name) {
+  if (typeId === OPPORTUNITY_TYPE_OTHER) {
+    if (!name) return null;
     const slug = slugify(name) || `type-${Date.now()}`;
+    if (slug === "other") {
+      const other = await prisma.opportunityType.findUnique({
+        where: { slug: "other" },
+      });
+      return other?.id ?? null;
+    }
     const row = await prisma.opportunityType.upsert({
       where: { slug },
-      create: { name, slug },
+      create: { name, slug, sortOrder: 50 },
       update: { name },
     });
     return row.id;

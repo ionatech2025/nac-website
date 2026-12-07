@@ -1,19 +1,11 @@
-import type {
-  ContactSettings,
-  ExternalSettings,
-  SocialSettings,
-} from "@repo/database";
+import type { ContactSettings, SocialSettings } from "@repo/database";
 import {
   Field,
   FormFooter,
   FormSection,
   formClass,
 } from "../_components/form/form-fields";
-import {
-  saveContactSettings,
-  saveExternalSettings,
-  saveSocialSettings,
-} from "./actions";
+import { saveContactSettings, saveSocialSettings } from "./actions";
 
 export function ContactSettingsForm({ contact }: { contact: ContactSettings }) {
   return (
@@ -51,15 +43,27 @@ export function ContactSettingsForm({ contact }: { contact: ContactSettings }) {
           <input name="email" type="email" placeholder="info@nacuganda.org" defaultValue={contact.email} />
         </Field>
         <Field
-          label="WhatsApp"
+          label="WhatsApp (public)"
           optional
           full
-          hint="International digits (2567…) or a https://wa.me/… link. Leave blank to hide WhatsApp buttons."
+          hint="International digits (2567…) or https://wa.me/…. Used on Contact, footer and home. Leave blank to hide public WhatsApp buttons."
         >
           <input
             name="whatsapp"
             placeholder="2567XXXXXXXX or https://wa.me/2567XXXXXXXX"
             defaultValue={contact.whatsapp}
+          />
+        </Field>
+        <Field
+          label="WhatsApp (Membership Coordinator)"
+          optional
+          full
+          hint="Separate number for sharing membership applications from the admin inbox. Leave blank to hide Share on WhatsApp."
+        >
+          <input
+            name="membershipCoordinatorWhatsapp"
+            placeholder="2567XXXXXXXX or https://wa.me/2567XXXXXXXX"
+            defaultValue={contact.membershipCoordinatorWhatsapp}
           />
         </Field>
       </FormSection>
@@ -99,31 +103,3 @@ export function SocialSettingsForm({ social }: { social: SocialSettings }) {
   );
 }
 
-export function ExternalSettingsForm({ external }: { external: ExternalSettings }) {
-  return (
-    <form action={saveExternalSettings} className={formClass} id="external">
-      <FormSection
-        title="External services"
-        description="Youth Go Budget and SLOGBAA links in the footer and programme pages."
-      >
-        <Field label="Youth Go Budget" optional full hint="Usually https://youthgobudgetapp.org">
-          <input
-            name="youthGoBudget"
-            type="url"
-            placeholder="https://youthgobudgetapp.org"
-            defaultValue={external.youthGoBudget}
-          />
-        </Field>
-        <Field label="SLOGBAA" optional full hint="Usually https://slogbaa.org">
-          <input
-            name="slogbaa"
-            type="url"
-            placeholder="https://slogbaa.org"
-            defaultValue={external.slogbaa}
-          />
-        </Field>
-      </FormSection>
-      <FormFooter cancelHref="/admin" submitLabel="Save external links" note="Changes go live as soon as you save." />
-    </form>
-  );
-}

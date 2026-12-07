@@ -12,7 +12,7 @@ type Props = {
 
 export function MemberOrgDetailView({ organisation }: Props) {
   const website = organisation.websiteUrl?.trim() || null;
-  const images = organisation.images.slice(0, 3);
+  const [primary, ...rest] = organisation.images.slice(0, 3);
 
   return (
     <article className={styles.page}>
@@ -21,20 +21,40 @@ export function MemberOrgDetailView({ organisation }: Props) {
       </p>
       <h1 className={styles.title}>{organisation.name}</h1>
 
-      <RichText text={organisation.bio} className={styles.body} />
+      <div className={primary ? styles.intro : styles.introSolo}>
+        <div className={styles.copy}>
+          <RichText text={organisation.bio} className={styles.body} />
+          {website ? (
+            <p className={styles.website}>
+              <ExternalLink href={website}>
+                {memberExternalLinkLabel(website)}
+              </ExternalLink>
+            </p>
+          ) : null}
+        </div>
 
-      {website ? (
-        <p className={styles.website}>
-          <ExternalLink href={website}>
-            {memberExternalLinkLabel(website)}
-          </ExternalLink>
-        </p>
-      ) : null}
+        {primary ? (
+          <figure className={styles.primaryFigure}>
+            <Image
+              src={primary.url}
+              alt={primary.altText}
+              width={720}
+              height={540}
+              className={styles.primaryImage}
+              sizes="(max-width: 900px) 100vw, 380px"
+              priority
+            />
+            {primary.caption ? (
+              <figcaption className={styles.caption}>{primary.caption}</figcaption>
+            ) : null}
+          </figure>
+        ) : null}
+      </div>
 
-      {images.length > 0 ? (
-        <section className={styles.gallery} aria-label="Organisation photos">
+      {rest.length > 0 ? (
+        <section className={styles.gallery} aria-label="More organisation photos">
           <ul className={styles.images}>
-            {images.map((image) => (
+            {rest.map((image) => (
               <li key={image.id} className={styles.imageItem}>
                 <Image
                   src={image.url}
@@ -42,7 +62,7 @@ export function MemberOrgDetailView({ organisation }: Props) {
                   width={960}
                   height={640}
                   className={styles.image}
-                  sizes="(max-width: 900px) 100vw, 640px"
+                  sizes="(max-width: 900px) 100vw, 50vw"
                 />
                 {image.caption ? (
                   <p className={styles.caption}>{image.caption}</p>

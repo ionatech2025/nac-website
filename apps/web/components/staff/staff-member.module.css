@@ -104,12 +104,16 @@
 }
 
 .popup {
+  --popup-x: -50%;
+  --popup-y-hidden: -42%;
+  --popup-y-open: -50%;
   position: absolute;
   z-index: 20;
   top: 50%;
   left: 50%;
-  width: min(34rem, calc(100vw - 2rem));
-  max-width: calc(100vw - 2rem);
+  right: auto;
+  width: min(34rem, calc(100vw - 2 * var(--nac-gutter)));
+  max-width: min(34rem, calc(100vw - 2 * var(--nac-gutter)));
   display: grid;
   gap: 1.15rem;
   padding: 1.2rem;
@@ -122,7 +126,7 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate(-50%, -42%) scale(0.96);
+  transform: translate(var(--popup-x), var(--popup-y-hidden)) scale(0.96);
   transition:
     opacity 0.45s var(--ease),
     transform 0.55s var(--ease),
@@ -199,25 +203,66 @@
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translate(-50%, -50%) scale(1);
+  transform: translate(var(--popup-x), var(--popup-y-open)) scale(1);
+}
+
+/* Two-column grid: keep edge bios inside the viewport */
+@media (min-width: 700px) and (max-width: 999px) {
+  .itemInteractive:nth-child(odd) .popup {
+    left: 0;
+    right: auto;
+    --popup-x: 0%;
+  }
+
+  .itemInteractive:nth-child(even) .popup {
+    left: auto;
+    right: 0;
+    --popup-x: 0%;
+  }
+}
+
+/* Three-column grid: left / center / right alignment */
+@media (min-width: 1000px) {
+  .itemInteractive:nth-child(3n + 1) .popup {
+    left: 0;
+    right: auto;
+    --popup-x: 0%;
+  }
+
+  .itemInteractive:nth-child(3n + 2) .popup {
+    left: 50%;
+    right: auto;
+    --popup-x: -50%;
+  }
+
+  .itemInteractive:nth-child(3n) .popup {
+    left: auto;
+    right: 0;
+    --popup-x: 0%;
+  }
 }
 
 @media (max-width: 699px) {
   .popup {
+    --popup-x: -50%;
+    --popup-y-hidden: 0.75rem;
+    --popup-y-open: 0;
     position: fixed;
     top: auto;
     bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
     left: 50%;
+    right: auto;
     width: calc(100vw - 1.5rem);
+    max-width: calc(100vw - 1.5rem);
     max-height: min(70dvh, 32rem);
     overflow: auto;
-    transform: translate(-50%, 0.75rem) scale(0.98);
+    transform: translate(var(--popup-x), var(--popup-y-hidden)) scale(0.98);
   }
 
   .itemInteractive:hover .popup,
   .itemInteractive:focus .popup,
   .itemInteractive:focus-within .popup {
-    transform: translate(-50%, 0) scale(1);
+    transform: translate(var(--popup-x), var(--popup-y-open)) scale(1);
   }
 }
 
@@ -245,14 +290,6 @@
   .itemInteractive:hover .popup,
   .itemInteractive:focus .popup,
   .itemInteractive:focus-within .popup {
-    transform: translate(-50%, -50%);
-  }
-
-  @media (max-width: 699px) {
-    .itemInteractive:hover .popup,
-    .itemInteractive:focus .popup,
-    .itemInteractive:focus-within .popup {
-      transform: translate(-50%, 0);
-    }
+    transform: translate(var(--popup-x), var(--popup-y-open));
   }
 }

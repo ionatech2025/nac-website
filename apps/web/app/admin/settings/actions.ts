@@ -29,6 +29,7 @@ const contactSchema = z.object({
       error: "Enter a valid email or leave blank",
     }),
   whatsapp: z.string().trim().max(200),
+  membershipCoordinatorWhatsapp: z.string().trim().max(200),
 });
 
 const socialSchema = z.object({
@@ -38,11 +39,6 @@ const socialSchema = z.object({
   youtube: optionalHttpUrl,
   linkedin: optionalHttpUrl,
   tiktok: optionalHttpUrl,
-});
-
-const externalSchema = z.object({
-  youthGoBudget: optionalHttpUrl,
-  slogbaa: optionalHttpUrl,
 });
 
 function text(formData: FormData, key: string): string {
@@ -58,6 +54,10 @@ function contactFrom(formData: FormData) {
     tollFree: text(formData, "tollFree"),
     email: text(formData, "email"),
     whatsapp: text(formData, "whatsapp"),
+    membershipCoordinatorWhatsapp: text(
+      formData,
+      "membershipCoordinatorWhatsapp",
+    ),
   });
 }
 
@@ -69,13 +69,6 @@ function socialFrom(formData: FormData) {
     youtube: text(formData, "youtube"),
     linkedin: text(formData, "linkedin"),
     tiktok: text(formData, "tiktok"),
-  });
-}
-
-function externalFrom(formData: FormData) {
-  return externalSchema.safeParse({
-    youthGoBudget: text(formData, "youthGoBudget"),
-    slogbaa: text(formData, "slogbaa"),
   });
 }
 
@@ -111,11 +104,3 @@ export async function saveSocialSettings(formData: FormData) {
   redirect("/admin/settings?saved=social");
 }
 
-export async function saveExternalSettings(formData: FormData) {
-  await assertAdminSession();
-  const parsed = externalFrom(formData);
-  if (!parsed.success) redirect("/admin/settings?error=external");
-  await upsert(SITE_SETTING_KEYS.external, parsed.data);
-  revalidatePublic();
-  redirect("/admin/settings?saved=external");
-}

@@ -3,7 +3,11 @@
  * Calculated on read — no scheduler. End-of-day = Africa/Kampala calendar date.
  */
 
-export type DerivedOpportunityStatus = "OPEN" | "CLOSED" | "ARCHIVED";
+export type DerivedOpportunityStatus =
+  | "UPCOMING"
+  | "OPEN"
+  | "CLOSED"
+  | "ARCHIVED";
 
 export type OpportunityStatusInput = {
   status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
@@ -22,9 +26,12 @@ export function kampalaTodayYmd(now = new Date()): string {
   }).format(now);
 }
 
-/** Date-only fields from Prisma (@db.Date) as YYYY-MM-DD. */
+/** Date-only fields from Prisma (@db.Date) as YYYY-MM-DD (UTC calendar day). */
 export function dateOnlyYmd(d: Date): string {
-  return d.toISOString().slice(0, 10);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
 }
 
 /**
@@ -44,18 +51,18 @@ export function deriveOpportunityStatus(
 
   const today = kampalaTodayYmd(now);
 
-  if (opp.openingDate) {
-    const openYmd = dateOnlyYmd(opp.openingDate);
-    if (today < openYmd) {
-      return "CLOSED";
-    }
-  }
-
   if (opp.closingDate) {
     const closeYmd = dateOnlyYmd(opp.closingDate);
     // Closed after the end of the closing date (Kampala) ⇒ when today > closeYmd.
     if (today > closeYmd) {
       return "CLOSED";
+    }
+  }
+
+  if (opp.openingDate) {
+    const openYmd = dateOnlyYmd(opp.openingDate);
+    if (today < openYmd) {
+      return "UPCOMING";
     }
   }
 
@@ -66,6 +73,8 @@ export function labelDerivedOpportunityStatus(
   status: DerivedOpportunityStatus,
 ): string {
   switch (status) {
+    case "UPCOMING":
+      return "Upcoming";
     case "OPEN":
       return "Open";
     case "CLOSED":

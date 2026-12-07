@@ -57,17 +57,27 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
       layout: "vertical",
       children: youthChildren,
     },
-    { type: "link", label: "Opportunities", href: "/opportunities" },
+    {
+      type: "group",
+      label: "Get Involved",
+      href: "/get-involved",
+      children: [
+        { label: "Partner with Us", href: "/get-involved#partner" },
+        { label: "Donate / Support Us", href: "/get-involved#donate" },
+        { label: "Opportunities", href: "/opportunities" },
+      ],
+    },
     { type: "link", label: "Events", href: "/events" },
     {
       type: "group",
-      label: "Media",
+      label: "Resources",
       href: "/galleries",
       children: [
         { label: "Photos", href: "/galleries/photos" },
         { label: "Videos", href: "/galleries/videos" },
-        { label: "Documents", href: "/downloads" },
+        { label: "Downloads", href: "/downloads" },
         { label: "Blogs & News", href: "/news" },
+        { label: "Digital Tools", href: "/digital-tools" },
       ],
     },
     {
@@ -76,7 +86,7 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
       href: "/contact",
       children: [
         { label: "Inquiries", href: "/contact" },
-        { label: "Complaints", href: "/complaints" },
+        { label: "Complaints & feedback", href: "/complaints" },
       ],
     },
   ];

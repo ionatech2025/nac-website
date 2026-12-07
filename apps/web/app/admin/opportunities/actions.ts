@@ -22,6 +22,9 @@ export async function createOpportunity(formData: FormData) {
     parsed.data.typeId,
     parsed.data.newTypeName,
   );
+  if (!typeId) {
+    redirect("/admin/opportunities/new?error=validation");
+  }
   const opp = await prisma.opportunity.create({
     data: {
       title: parsed.data.title,
@@ -42,6 +45,7 @@ export async function createOpportunity(formData: FormData) {
     redirect(`/admin/opportunities/${opp.id}?error=pdf-${attachError}`);
   }
   revalidatePath("/admin/opportunities");
+  revalidatePath("/opportunities");
   redirect(`/admin/opportunities/${opp.id}`);
 }
 
@@ -55,6 +59,9 @@ export async function updateOpportunity(id: string, formData: FormData) {
     parsed.data.typeId,
     parsed.data.newTypeName,
   );
+  if (!typeId) {
+    redirect(`/admin/opportunities/${id}?error=validation`);
+  }
   await prisma.opportunity.update({
     where: { id },
     data: {
@@ -75,6 +82,7 @@ export async function updateOpportunity(id: string, formData: FormData) {
   }
   revalidatePath("/admin/opportunities");
   revalidatePath(`/admin/opportunities/${id}`);
+  revalidatePath("/opportunities");
   redirect(`/admin/opportunities/${id}?saved=1`);
 }
 
@@ -85,6 +93,7 @@ export async function publishOpportunity(id: string) {
     data: { status: "PUBLISHED" },
   });
   revalidatePath("/admin/opportunities");
+  revalidatePath("/opportunities");
   redirect(`/admin/opportunities/${id}?saved=1`);
 }
 

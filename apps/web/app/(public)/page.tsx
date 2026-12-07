@@ -36,7 +36,7 @@ export default async function HomePage() {
       <KeyFiguresStrip figures={home.keyFigures} />
       <LatestStories stories={home.stories} />
       <LatestVideos videos={home.videos} />
-      <PartnerToolsPromo services={settings.externalServices} />
+      <PartnerToolsPromo tools={settings.digitalTools} />
       <HomeDownloads downloads={home.downloads} />
       <PartnersStrip partners={home.partners} />
       <HomeContactSummary settings={settings} />

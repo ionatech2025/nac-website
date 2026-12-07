@@ -23,6 +23,7 @@ import { createOpportunity, updateOpportunity } from "./actions";
 import { OpportunityActionsBar } from "./opportunity-actions-bar";
 import { OpportunityAttachments } from "./opportunity-attachments";
 import { OpportunityContactFields } from "./opportunity-contact-fields";
+import { OpportunityTypeFields } from "./opportunity-type-fields";
 
 type AttachmentRow = {
   id: string;
@@ -122,19 +123,11 @@ export function OpportunityForm({
               defaultValue={opp?.slug ?? ""}
             />
           </Field>
-          <Field label="Type" optional>
-            <select name="typeId" defaultValue={opp?.typeId ?? ""}>
-              <option value="">— None —</option>
-              {types.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.name}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label="Or create type" optional>
-            <input name="newTypeName" placeholder="New type name" />
-          </Field>
+          <OpportunityTypeFields
+            types={types}
+            selectedTypeId={opp?.typeId ?? null}
+            selectedTypeSlug={opp?.type?.slug ?? null}
+          />
           <Field label="Description" full hint={RICH_TEXT_HINT}>
             <textarea
               name="description"

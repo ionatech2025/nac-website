@@ -1,7 +1,8 @@
 /**
- * Site settings shape for contact, social and external links (AD-B6-01).
- * Stored as three `SiteSetting` rows (`contact` / `social` / `external`) with
- * JSON values so the admin form and public footer share one typed contract.
+ * Site settings shape for contact and social links (AD-B6-01).
+ * Stored as `SiteSetting` rows (`contact` / `social` / legacy `external`) with
+ * JSON values. Partner URLs now live in `DigitalTool` (ISSUE-011); `external`
+ * is kept for backward compatibility until removed in a later cleanup.
  */
 
 export const SITE_SETTING_KEYS = {
@@ -23,10 +24,15 @@ export type ContactSettings = {
   tollFree: string;
   email: string;
   /**
-   * WhatsApp contact for E14-04 buttons: international digits (e.g. 2567…)
+   * Public WhatsApp for E14-04 buttons: international digits (e.g. 2567…)
    * or a full https://wa.me/… URL. Empty = hide the button.
    */
   whatsapp: string;
+  /**
+   * Membership Coordinator WhatsApp only (admin share from applications inbox).
+   * Same formats as `whatsapp`. Empty = hide Share on WhatsApp.
+   */
+  membershipCoordinatorWhatsapp: string;
 };
 
 export type SocialSettings = {
@@ -57,6 +63,7 @@ export const DEFAULT_CONTACT: ContactSettings = {
   tollFree: "",
   email: "",
   whatsapp: "",
+  membershipCoordinatorWhatsapp: "",
 };
 
 export const DEFAULT_SOCIAL: SocialSettings = {
@@ -100,6 +107,7 @@ export function parseContact(value: unknown): ContactSettings {
     tollFree: str(r, "tollFree"),
     email: str(r, "email"),
     whatsapp: str(r, "whatsapp"),
+    membershipCoordinatorWhatsapp: str(r, "membershipCoordinatorWhatsapp"),
   };
 }
 

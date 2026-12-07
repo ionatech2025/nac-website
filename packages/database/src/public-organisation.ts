@@ -132,13 +132,21 @@ export async function ensureAboutPage() {
 
 /**
  * Key figures strip (E02 / E03).
- * Values are live counts of published content — not the editable KeyFigure rows.
+ * Live counts — published content plus public form submission totals.
  */
 export async function listKeyFigures() {
-  const [youthSpaces, memberOrganisations, programmes] = await Promise.all([
+  const [
+    youthSpaces,
+    memberOrganisations,
+    programmes,
+    membershipRequests,
+    inquiries,
+  ] = await Promise.all([
     prisma.youthSpace.count({ where: { status: "PUBLISHED" } }),
     prisma.memberOrganisation.count({ where: { status: "PUBLISHED" } }),
     prisma.programme.count({ where: { status: "PUBLISHED" } }),
+    prisma.membershipApplication.count(),
+    prisma.inquiry.count(),
   ]);
 
   return [
@@ -157,6 +165,16 @@ export async function listKeyFigures() {
       label: "Programmes",
       value: String(programmes),
     },
+    {
+      id: "membership-requests",
+      label: "Membership Requests",
+      value: String(membershipRequests),
+    },
+    {
+      id: "inquiries",
+      label: "Inquiries",
+      value: String(inquiries),
+    },
   ];
 }
 
@@ -164,6 +182,15 @@ export async function listKeyFigures() {
 export async function listOpportunityTypesInUse() {
   return prisma.opportunityType.findMany({
     where: { opportunities: { some: { status: "PUBLISHED" } } },
+    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+    select: { id: true, name: true, slug: true },
+  });
+}
+
+/** Full type catalog for the Opportunities filter (excludes seed sentinel `other`). */
+export async function listPublicOpportunityTypes() {
+  return prisma.opportunityType.findMany({
+    where: { slug: { not: "other" } },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     select: { id: true, name: true, slug: true },
   });

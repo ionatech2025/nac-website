@@ -9,7 +9,7 @@ const PRIVATE_HEADERS = {
 
 /**
  * Public anonymous complaint endpoint (AD-B5-04).
- * Accepts JSON or form data: { description, category?, incidentDate?, programmeOrPlace?, website? }.
+ * Accepts JSON or form data: { kind, description, category?, incidentDate?, programmeOrPlace?, website? }.
  * Only returns { ok } / error codes — never complaint data.
  */
 export async function POST(request: Request) {

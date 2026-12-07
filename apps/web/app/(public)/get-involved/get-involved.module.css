@@ -1,0 +1,129 @@
+.page {
+  padding-bottom: clamp(3rem, 8vw, 4.75rem);
+}
+
+.hero {
+  padding:
+    clamp(3rem, 8vw, 5rem)
+    var(--nac-gutter)
+    clamp(2.5rem, 6vw, 3.75rem);
+  background:
+    radial-gradient(circle at 12% 20%, rgb(11 143 201 / 0.22), transparent 42%),
+    linear-gradient(150deg, var(--nac-orange-deep), var(--nac-orange));
+  color: #fff;
+}
+
+.heroInner {
+  max-width: var(--nac-max);
+  margin: 0 auto;
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.35rem, 5.5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.lead {
+  margin: 0;
+  max-width: 40rem;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  opacity: 0.95;
+}
+
+.heroCta {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.7rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--nac-orange-deep);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.heroCta:hover,
+.heroCta:focus-visible {
+  color: var(--nac-orange);
+}
+
+.body {
+  max-width: var(--nac-max);
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4vw, 2.75rem) var(--nac-gutter) 0;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 800px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  scroll-margin-top: 6rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--nac-line);
+  border-radius: 1.15rem;
+  background: #fff;
+  box-shadow: 0 16px 30px -26px rgb(196 84 8 / 0.45);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--nac-ink);
+}
+
+.cardCopy {
+  margin: 0;
+  font-family: var(--font-body), system-ui, sans-serif;
+  color: var(--nac-muted);
+  line-height: 1.55;
+}
+
+.cardCta {
+  justify-self: start;
+  font-weight: 700;
+  color: var(--nac-orange-deep);
+  text-decoration: none;
+}
+
+.cardCta:hover,
+.cardCta:focus-visible {
+  color: var(--nac-orange);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

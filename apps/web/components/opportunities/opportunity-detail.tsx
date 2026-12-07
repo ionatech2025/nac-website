@@ -13,106 +13,167 @@ type Props = {
   opportunity: OpportunityItem;
 };
 
+function statusClass(status: OpportunityItem["derivedStatus"]) {
+  if (status === "OPEN") return styles.badgeOpen;
+  if (status === "UPCOMING") return styles.badgeUpcoming;
+  return styles.badgeClosed;
+}
+
 export function OpportunityDetailView({ opportunity }: Props) {
-  const open = opportunity.derivedStatus === "OPEN";
+  const status = opportunity.derivedStatus;
+  const accepting = status === "OPEN";
   const opens = formatOpportunityDate(opportunity.openingDate);
   const closes = formatOpportunityDate(opportunity.closingDate);
+  const mailto = applyMailto(opportunity.contactEmail, opportunity.title);
 
   return (
     <article className={styles.page}>
-      <p className={styles.eyebrow}>
+      <nav className={styles.crumb} aria-label="Breadcrumb">
         <Link href="/opportunities">Opportunities</Link>
-      </p>
-      <div className={styles.top}>
-        <span className={open ? styles.badgeOpen : styles.badgeClosed}>
-          {labelStatus(opportunity.derivedStatus)}
-        </span>
-        {opportunity.type ? (
-          <span className={styles.type}>{opportunity.type.name}</span>
-        ) : null}
-      </div>
-      <h1 className={styles.title}>{opportunity.title}</h1>
+        <span aria-hidden="true">/</span>
+        <span>{opportunity.title}</span>
+      </nav>
 
-      <dl className={styles.dates}>
-        {opens ? (
-          <div>
-            <dt>Opens</dt>
-            <dd>{opens}</dd>
-          </div>
-        ) : null}
-        {closes ? (
-          <div>
-            <dt>Closes</dt>
-            <dd>{closes}</dd>
-          </div>
-        ) : null}
-      </dl>
+      <div className={styles.layout}>
+        <div className={styles.main}>
+          <header className={styles.hero}>
+            <div className={styles.meta}>
+              <span className={statusClass(status)}>
+                {labelStatus(status)}
+              </span>
+              {opportunity.type ? (
+                <span className={styles.type}>{opportunity.type.name}</span>
+              ) : null}
+            </div>
+            <h1 className={styles.title}>{opportunity.title}</h1>
+            <dl className={styles.dateRow}>
+              {opens ? (
+                <div>
+                  <dt>Opens</dt>
+                  <dd>{opens}</dd>
+                </div>
+              ) : null}
+              {closes ? (
+                <div>
+                  <dt>Application deadline</dt>
+                  <dd>{closes}</dd>
+                </div>
+              ) : null}
+            </dl>
+          </header>
 
-      <RichText text={opportunity.description} className={styles.body} />
+          <section className={styles.section} aria-labelledby="about-heading">
+            <h2 id="about-heading" className={styles.heading}>
+              About this opportunity
+            </h2>
+            <RichText text={opportunity.description} className={styles.body} />
+          </section>
 
-      {opportunity.attachments.length > 0 ? (
-        <section className={styles.block} aria-labelledby="docs-heading">
-          <h2 id="docs-heading" className={styles.heading}>
-            Documents
-          </h2>
-          <ul className={styles.docs}>
-            {opportunity.attachments.map((file) => (
-              <li key={file.id}>
-                <a href={file.href} target="_blank" rel="noopener noreferrer">
-                  {file.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+          {opportunity.attachments.length > 0 ? (
+            <section className={styles.section} aria-labelledby="docs-heading">
+              <h2 id="docs-heading" className={styles.heading}>
+                Documents
+              </h2>
+              <ul className={styles.docs}>
+                {opportunity.attachments.map((file) => (
+                  <li key={file.id}>
+                    <a
+                      href={file.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className={styles.docLabel}>{file.title}</span>
+                      <span className={styles.docHint}>PDF</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
-      <section className={styles.block} aria-labelledby="apply-heading">
-        <h2 id="apply-heading" className={styles.heading}>
-          How to apply
-        </h2>
-        {opportunity.applicationInstructions ? (
-          <RichText
-            text={opportunity.applicationInstructions}
-            className={styles.instructions}
+          {opportunity.applicationInstructions ? (
+            <section className={styles.section} aria-labelledby="howto-heading">
+              <h2 id="howto-heading" className={styles.heading}>
+                How to apply
+              </h2>
+              <RichText
+                text={opportunity.applicationInstructions}
+                className={styles.instructions}
+              />
+            </section>
+          ) : null}
+
+          <ShareLinks
+            path={`/opportunities/${opportunity.slug}`}
+            title={opportunity.title}
           />
-        ) : null}
-        <p className={styles.contact}>
-          <span className={styles.contactLabel}>Email</span>
-          {open ? (
-            <a href={applyMailto(opportunity.contactEmail, opportunity.title)}>
-              {opportunity.contactEmail}
-            </a>
-          ) : (
-            <span>{opportunity.contactEmail}</span>
-          )}
-        </p>
-        {opportunity.contactPhone ? (
-          <p className={styles.contact}>
-            <span className={styles.contactLabel}>Phone</span>
-            <a href={`tel:${opportunity.contactPhone.replace(/\s+/g, "")}`}>
-              {opportunity.contactPhone}
-            </a>
-          </p>
-        ) : null}
-        {open ? (
-          <a
-            className={styles.apply}
-            href={applyMailto(opportunity.contactEmail, opportunity.title)}
-          >
-            Apply by email
-          </a>
-        ) : (
-          <p className={styles.closedNote}>
-            This opportunity is closed and is not accepting applications.
-          </p>
-        )}
-      </section>
+        </div>
 
-      <ShareLinks
-        path={`/opportunities/${opportunity.slug}`}
-        title={opportunity.title}
-      />
+        <aside className={styles.aside} aria-label="Application details">
+          <div className={styles.panel}>
+            <p className={styles.panelEyebrow}>Apply outside this site</p>
+            <h2 className={styles.panelTitle}>Application</h2>
+
+            {accepting ? (
+              <a className={styles.apply} href={mailto}>
+                Apply by email
+              </a>
+            ) : status === "UPCOMING" ? (
+              <p className={styles.panelNote}>
+                Applications open{opens ? ` on ${opens}` : " soon"}. The apply
+                link will be available then.
+              </p>
+            ) : (
+              <p className={styles.panelNote}>
+                This opportunity is closed and is not accepting applications.
+              </p>
+            )}
+
+            <dl className={styles.facts}>
+              {opportunity.type ? (
+                <div>
+                  <dt>Type</dt>
+                  <dd>{opportunity.type.name}</dd>
+                </div>
+              ) : null}
+              {opens ? (
+                <div>
+                  <dt>Opens</dt>
+                  <dd>{opens}</dd>
+                </div>
+              ) : null}
+              {closes ? (
+                <div>
+                  <dt>Deadline</dt>
+                  <dd>{closes}</dd>
+                </div>
+              ) : null}
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  {accepting ? (
+                    <a href={mailto}>{opportunity.contactEmail}</a>
+                  ) : (
+                    opportunity.contactEmail
+                  )}
+                </dd>
+              </div>
+              {opportunity.contactPhone ? (
+                <div>
+                  <dt>Phone</dt>
+                  <dd>
+                    <a
+                      href={`tel:${opportunity.contactPhone.replace(/\s+/g, "")}`}
+                    >
+                      {opportunity.contactPhone}
+                    </a>
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+          </div>
+        </aside>
+      </div>
     </article>
   );
 }

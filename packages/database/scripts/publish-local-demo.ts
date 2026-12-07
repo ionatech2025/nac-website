@@ -370,6 +370,38 @@ async function main() {
     slogbaa: "https://slogbaa.org",
   });
 
+  const digitalTools = [
+    {
+      id: "b1000000-0000-4000-8000-000000000001",
+      name: "Youth Go Budget",
+      url: "https://youthgobudgetapp.org",
+      description:
+        "Mobilize young people to take part in budgeting processes and push for pro-youth, gender-sensitive local decisions.",
+      sortOrder: 0,
+    },
+    {
+      id: "b1000000-0000-4000-8000-000000000002",
+      name: "SLOGBAA",
+      url: "https://slogbaa.org",
+      description:
+        "Support stronger local governance and accountability so communities can shape decisions that affect them.",
+      sortOrder: 1,
+    },
+  ] as const;
+  for (const tool of digitalTools) {
+    await prisma.digitalTool.upsert({
+      where: { id: tool.id },
+      create: { ...tool, isPublished: true },
+      update: {
+        name: tool.name,
+        url: tool.url,
+        description: tool.description,
+        sortOrder: tool.sortOrder,
+        isPublished: true,
+      },
+    });
+  }
+
   await ensureAboutPage();
   await prisma.aboutPage.update({
     where: { id: "about" },

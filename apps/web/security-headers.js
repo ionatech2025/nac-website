@@ -19,7 +19,7 @@ const csp = [
   "font-src 'self' data:",
   `media-src 'self' ${BLOB}`,
   `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
-  "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://www.google.com",
+  "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://www.google.com https://maps.google.com",
   "frame-ancestors 'none'",
   "form-action 'self'",
   "base-uri 'self'",

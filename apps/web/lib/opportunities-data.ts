@@ -6,11 +6,11 @@ import {
   dateOnlyYmd,
   getPublishedOpportunityBySlug,
   labelDerivedOpportunityStatus,
-  listOpportunityTypesInUse,
+  listPublicOpportunityTypes,
   listPublishedOpportunities,
 } from "@repo/database";
 
-export type DerivedStatus = "OPEN" | "CLOSED";
+export type DerivedStatus = "UPCOMING" | "OPEN" | "CLOSED";
 
 export type OpportunityType = {
   id: string;
@@ -31,6 +31,7 @@ export type OpportunityItem = {
   title: string;
   slug: string;
   description: string;
+  /** Always set after ISSUE-012; keep null-tolerant for older rows during deploy. */
   type: OpportunityType | null;
   openingDate: string | null;
   closingDate: string | null;
@@ -73,7 +74,12 @@ function toItem(row: Awaited<
       fileName: attachment.media.fileName,
       byteSize: attachment.media.byteSize ?? undefined,
     })),
-    derivedStatus: row.derivedStatus === "OPEN" ? "OPEN" : "CLOSED",
+    derivedStatus:
+      row.derivedStatus === "OPEN"
+        ? "OPEN"
+        : row.derivedStatus === "UPCOMING"
+          ? "UPCOMING"
+          : "CLOSED",
   };
 }
 
@@ -98,7 +104,7 @@ export function applyMailto(email: string, title: string): string {
 }
 
 export async function listOpportunityTypes(): Promise<OpportunityType[]> {
-  return listOpportunityTypesInUse();
+  return listPublicOpportunityTypes();
 }
 
 export async function listOpportunities(
@@ -117,7 +123,14 @@ export async function listOpportunities(
   let items = published.filter((item) => {
     if (status === "open" && item.derivedStatus !== "OPEN") return false;
     if (status === "closed" && item.derivedStatus !== "CLOSED") return false;
-    if (typeSlug && item.type?.slug !== typeSlug) return false;
+    if (typeSlug) {
+      const allowed = typeSlug
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (allowed.length > 0 && !item.type?.slug) return false;
+      if (allowed.length > 0 && !allowed.includes(item.type!.slug)) return false;
+    }
     if (from && (!item.closingDate || item.closingDate < from)) return false;
     if (to && (!item.closingDate || item.closingDate > to)) return false;
     return true;
