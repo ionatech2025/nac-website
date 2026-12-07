@@ -43,15 +43,27 @@ export function ContactSettingsForm({ contact }: { contact: ContactSettings }) {
           <input name="email" type="email" placeholder="info@nacuganda.org" defaultValue={contact.email} />
         </Field>
         <Field
-          label="WhatsApp"
+          label="WhatsApp (public)"
           optional
           full
-          hint="International digits (2567…) or a https://wa.me/… link. Leave blank to hide WhatsApp buttons."
+          hint="International digits (2567…) or https://wa.me/…. Used on Contact, footer and home. Leave blank to hide public WhatsApp buttons."
         >
           <input
             name="whatsapp"
             placeholder="2567XXXXXXXX or https://wa.me/2567XXXXXXXX"
             defaultValue={contact.whatsapp}
+          />
+        </Field>
+        <Field
+          label="WhatsApp (Membership Coordinator)"
+          optional
+          full
+          hint="Separate number for sharing membership applications from the admin inbox. Leave blank to hide Share on WhatsApp."
+        >
+          <input
+            name="membershipCoordinatorWhatsapp"
+            placeholder="2567XXXXXXXX or https://wa.me/2567XXXXXXXX"
+            defaultValue={contact.membershipCoordinatorWhatsapp}
           />
         </Field>
       </FormSection>

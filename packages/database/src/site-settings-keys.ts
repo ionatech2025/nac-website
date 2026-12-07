@@ -24,10 +24,15 @@ export type ContactSettings = {
   tollFree: string;
   email: string;
   /**
-   * WhatsApp contact for E14-04 buttons: international digits (e.g. 2567…)
+   * Public WhatsApp for E14-04 buttons: international digits (e.g. 2567…)
    * or a full https://wa.me/… URL. Empty = hide the button.
    */
   whatsapp: string;
+  /**
+   * Membership Coordinator WhatsApp only (admin share from applications inbox).
+   * Same formats as `whatsapp`. Empty = hide Share on WhatsApp.
+   */
+  membershipCoordinatorWhatsapp: string;
 };
 
 export type SocialSettings = {
@@ -58,6 +63,7 @@ export const DEFAULT_CONTACT: ContactSettings = {
   tollFree: "",
   email: "",
   whatsapp: "",
+  membershipCoordinatorWhatsapp: "",
 };
 
 export const DEFAULT_SOCIAL: SocialSettings = {
@@ -101,6 +107,7 @@ export function parseContact(value: unknown): ContactSettings {
     tollFree: str(r, "tollFree"),
     email: str(r, "email"),
     whatsapp: str(r, "whatsapp"),
+    membershipCoordinatorWhatsapp: str(r, "membershipCoordinatorWhatsapp"),
   };
 }
 

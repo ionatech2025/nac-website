@@ -132,13 +132,21 @@ export async function ensureAboutPage() {
 
 /**
  * Key figures strip (E02 / E03).
- * Values are live counts of published content — not the editable KeyFigure rows.
+ * Live counts — published content plus public form submission totals.
  */
 export async function listKeyFigures() {
-  const [youthSpaces, memberOrganisations, programmes] = await Promise.all([
+  const [
+    youthSpaces,
+    memberOrganisations,
+    programmes,
+    membershipRequests,
+    inquiries,
+  ] = await Promise.all([
     prisma.youthSpace.count({ where: { status: "PUBLISHED" } }),
     prisma.memberOrganisation.count({ where: { status: "PUBLISHED" } }),
     prisma.programme.count({ where: { status: "PUBLISHED" } }),
+    prisma.membershipApplication.count(),
+    prisma.inquiry.count(),
   ]);
 
   return [
@@ -156,6 +164,16 @@ export async function listKeyFigures() {
       id: "programmes",
       label: "Programmes",
       value: String(programmes),
+    },
+    {
+      id: "membership-requests",
+      label: "Membership Requests",
+      value: String(membershipRequests),
+    },
+    {
+      id: "inquiries",
+      label: "Inquiries",
+      value: String(inquiries),
     },
   ];
 }

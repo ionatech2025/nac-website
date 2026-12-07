@@ -1,11 +1,17 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Archive, ArchiveRestore, MailOpen, Reply } from "lucide-react";
-import { membershipCategoryLabel, prisma } from "@repo/database";
+import { Archive, ArchiveRestore, MailOpen, MessageCircle } from "lucide-react";
+import {
+  getPublicSiteSettings,
+  membershipCategoryLabel,
+  prisma,
+} from "@repo/database";
 import { requireAdmin } from "../../../../lib/require-admin";
 import {
   formatInquiryTimestamp,
   initialsOf,
 } from "../../../../lib/inquiry-format";
+import { membershipApplicationWhatsAppHref } from "../../../../lib/membership-whatsapp";
 import { ConfirmDelete } from "../../_components/confirm-delete";
 import { AsideCard, FormPage } from "../../_components/form/form-page";
 import layout from "../../_components/form/form-layout.module.css";
@@ -13,9 +19,9 @@ import {
   archiveMembershipApplication,
   deleteMembershipApplication,
   markMembershipUnread,
-  saveMembershipNotes,
   unarchiveMembershipApplication,
 } from "../actions";
+import { MembershipNotesForm } from "../notes-form";
 import styles from "../../_components/inbox/detail.module.css";
 
 type Props = {
@@ -47,8 +53,20 @@ export default async function MembershipApplicationDetailPage({
         })
       : found;
 
+  const settings = await getPublicSiteSettings();
   const received = formatInquiryTimestamp(application.createdAt);
-  const replySubject = `Re: NAC membership — ${application.organisationName}`;
+  const whatsappHref = membershipApplicationWhatsAppHref(
+    settings.contact.membershipCoordinatorWhatsapp,
+    {
+      organisationName: application.organisationName,
+      category: application.category,
+      contactName: application.contactName,
+      email: application.email,
+      phone: application.phone,
+      message: application.message,
+      receivedLabel: received,
+    },
+  );
 
   return (
     <FormPage
@@ -59,13 +77,23 @@ export default async function MembershipApplicationDetailPage({
       aside={
         <>
           <AsideCard title="Actions">
-            <a
-              href={`mailto:${application.email}?subject=${encodeURIComponent(replySubject)}`}
-              className={styles.reply}
-            >
-              <Reply size={15} aria-hidden />
-              Reply by email
-            </a>
+            {whatsappHref ? (
+              <a
+                href={whatsappHref}
+                className={styles.reply}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle size={15} aria-hidden />
+                Share on WhatsApp
+              </a>
+            ) : (
+              <p className={styles.mutedNote}>
+                Set the Membership Coordinator WhatsApp number in{" "}
+                <Link href="/admin/settings#contact">Site settings</Link> to
+                share applications.
+              </p>
+            )}
             <div className={styles.stack}>
               {application.status !== "ARCHIVED" ? (
                 <form action={markMembershipUnread.bind(null, application.id)}>
@@ -156,25 +184,10 @@ export default async function MembershipApplicationDetailPage({
         <p className={styles.body}>{application.message}</p>
       </article>
 
-      <form
-        action={saveMembershipNotes.bind(null, application.id)}
-        className={styles.card}
-        style={{ marginTop: "1rem" }}
-      >
-        <label htmlFor="adminNotes">
-          <strong>Admin notes</strong>
-        </label>
-        <textarea
-          id="adminNotes"
-          name="adminNotes"
-          rows={4}
-          defaultValue={application.adminNotes ?? ""}
-          style={{ width: "100%", marginTop: "0.5rem" }}
-        />
-        <button type="submit" className={styles.btn} style={{ marginTop: "0.75rem" }}>
-          Save notes
-        </button>
-      </form>
+      <MembershipNotesForm
+        id={application.id}
+        adminNotes={application.adminNotes}
+      />
     </FormPage>
   );
 }

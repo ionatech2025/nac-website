@@ -29,6 +29,7 @@ const contactSchema = z.object({
       error: "Enter a valid email or leave blank",
     }),
   whatsapp: z.string().trim().max(200),
+  membershipCoordinatorWhatsapp: z.string().trim().max(200),
 });
 
 const socialSchema = z.object({
@@ -53,6 +54,10 @@ function contactFrom(formData: FormData) {
     tollFree: text(formData, "tollFree"),
     email: text(formData, "email"),
     whatsapp: text(formData, "whatsapp"),
+    membershipCoordinatorWhatsapp: text(
+      formData,
+      "membershipCoordinatorWhatsapp",
+    ),
   });
 }
 

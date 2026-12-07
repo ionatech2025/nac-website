@@ -44,6 +44,7 @@ export default async function SiteSettingsPage({ searchParams }: Props) {
     settings.contact.email && "email",
     settings.contact.phone && "phone",
     settings.contact.whatsapp && "WhatsApp",
+    settings.contact.membershipCoordinatorWhatsapp && "Membership WhatsApp",
   ].filter(Boolean);
 
   return (

@@ -3,9 +3,8 @@
   gap: 1.15rem;
   list-style: none;
   margin: 1.75rem 0 0;
-  padding: 0;
-  /* Room for floating bio cards near the edges */
-  padding-bottom: 1rem;
+  padding: 0 0 1rem;
+  overflow: visible;
 }
 
 @media (min-width: 700px) {

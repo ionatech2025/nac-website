@@ -17,8 +17,10 @@ There is no way for visitors to apply for membership, or for staff to see applic
 - Public `submitMembershipAction` (honeypot, rate limit, generic errors).
 - Categories: Full / Associate / Youth (`MEMBERSHIP_CATEGORIES` in `@repo/database`).
 - Admin: `/admin/membership-applications` — list (inbox/new/read/archived), detail, mark new, archive, notes, delete.
+- Share on WhatsApp uses Site settings `membershipCoordinatorWhatsapp` (separate from public `whatsapp`).
 - Sidebar under Inbox.
 - Does **not** auto-create a `MemberOrganisation` in v1.
+- Home/About key figures include live Membership Requests + Inquiries totals.
 
 ## Migration (no data loss)
 
