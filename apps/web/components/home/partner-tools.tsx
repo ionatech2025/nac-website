@@ -40,7 +40,7 @@ export function PartnerToolsPromo({ services }: Props) {
     <section className={styles.section} aria-labelledby="partner-tools-heading">
       <div className={styles.inner}>
         <header className={styles.intro}>
-          <p className={styles.eyebrow}>Partner tools</p>
+          <p className={styles.eyebrow}>Digital tools</p>
           <h2 id="partner-tools-heading" className={styles.heading}>
             Platforms that extend the work
           </h2>

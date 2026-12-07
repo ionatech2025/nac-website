@@ -119,8 +119,8 @@ export function SiteFooter({ settings }: Props) {
           ) : null}
           {settings.external.length > 0 ? (
             <>
-              <h2 className={styles.heading}>Partner tools</h2>
-              <ul className={styles.list} aria-label="Partner tools">
+              <h2 className={styles.heading}>Digital tools</h2>
+              <ul className={styles.list} aria-label="Digital tools">
                 {settings.external.map((item) => (
                   <li key={item.href}>
                     <ExternalLink href={item.href}>{item.label}</ExternalLink>
