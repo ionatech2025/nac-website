@@ -61,9 +61,9 @@ export default async function ComplaintsPage({ searchParams }: Props) {
     <div className={inbox.page}>
       <header className={inbox.header}>
         <div>
-          <h1 className={inbox.title}>Complaints</h1>
+          <h1 className={inbox.title}>Complaints &amp; feedback</h1>
           <p className={inbox.description}>
-            Anonymous complaints from the public website.
+            Anonymous complaints and feedback from the public website.
             {counts.new > 0 ? ` ${counts.new} awaiting review.` : " Nothing awaiting review."}
           </p>
         </div>
@@ -72,9 +72,9 @@ export default async function ComplaintsPage({ searchParams }: Props) {
       <div className={styles.privacy}>
         <ShieldCheck size={16} aria-hidden />
         <span>
-          Complainants are anonymous. No name, contact details, IP address, device,
+          Submitters are anonymous. No name, contact details, IP address, device,
           location or exact time is stored — only what they chose to write and the
-          date it was submitted. Complaints are deleted automatically{" "}
+          date it was submitted. Records are deleted automatically{" "}
           {COMPLAINT_RETENTION_DAYS} days after submission.
         </span>
       </div>
@@ -88,7 +88,7 @@ export default async function ComplaintsPage({ searchParams }: Props) {
 
       <ComplaintTabs filters={filters} counts={counts} />
 
-      <section className={inbox.card} aria-label="Complaints">
+      <section className={inbox.card} aria-label="Complaints and feedback">
         <ComplaintFiltersBar filters={filters} categories={categories} />
         {items.length === 0 ? (
           <ComplaintEmpty filters={filters} />

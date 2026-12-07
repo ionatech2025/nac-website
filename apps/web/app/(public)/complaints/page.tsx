@@ -8,9 +8,9 @@ import { complaintTodayYmd } from "@/lib/complaint-today";
 import styles from "./complaints.module.css";
 
 export const metadata: Metadata = {
-  title: "Complaints",
+  title: "Complaints & feedback",
   description:
-    "Submit an anonymous complaint to Network for Active Citizens. No name or contact details are requested.",
+    "Submit an anonymous complaint or feedback to Network for Active Citizens. No name or contact details are requested.",
   robots: { index: false, follow: false },
 };
 
@@ -22,11 +22,11 @@ export default async function ComplaintsPage() {
     <section className={styles.page} aria-labelledby="complaints-heading">
       <p className={styles.eyebrow}>Network for Active Citizens</p>
       <h1 id="complaints-heading" className={styles.title}>
-        Anonymous complaints
+        Complaints &amp; feedback
       </h1>
       <p className={styles.lead}>
-        Use this page to raise a concern without sharing your identity. Read the
-        process notes before you submit. For a named reply, use the{" "}
+        Raise a concern or share feedback without sharing your identity. Read
+        the process notes before you submit. For a named reply, use the{" "}
         <Link href="/contact">inquiry form</Link>.
       </p>
       <div className={styles.layout}>

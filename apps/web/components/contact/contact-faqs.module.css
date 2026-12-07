@@ -7,15 +7,18 @@
 .heading {
   margin: 0;
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--nac-ink);
 }
 
 .list {
   display: grid;
   gap: 0.4rem;
+  max-height: min(28rem, 70vh);
+  overflow: auto;
+  padding-right: 0.15rem;
 }
 
 .item {
@@ -29,6 +32,7 @@
   cursor: pointer;
   list-style: none;
   padding: 0.7rem 0;
+  font-family: inherit;
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--nac-ink);
@@ -55,6 +59,7 @@
   margin: 0 0 0.75rem;
   padding-top: 0.45rem;
   border-top: 1px solid var(--nac-line);
+  font-family: var(--font-body), system-ui, sans-serif;
   font-size: 0.92rem;
   color: var(--nac-muted);
   line-height: 1.55;

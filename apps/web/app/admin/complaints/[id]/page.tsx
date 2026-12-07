@@ -9,6 +9,7 @@ import {
   purgeExpiredComplaints,
 } from "../../../../lib/complaint-retention";
 import {
+  COMPLAINT_KIND_LABEL,
   COMPLAINT_STATUSES,
   COMPLAINT_STATUS_LABEL,
   formatComplaintDate,
@@ -55,9 +56,9 @@ export default async function ComplaintDetailPage({ params, searchParams }: Prop
   return (
     <FormPage
       backHref="/admin/complaints"
-      backLabel="Complaints"
-      title={complaint.category ?? "Complaint"}
-      description={`Submitted ${submitted} · anonymous`}
+      backLabel="Complaints & feedback"
+      title={complaint.category ?? COMPLAINT_KIND_LABEL[complaint.kind]}
+      description={`${COMPLAINT_KIND_LABEL[complaint.kind]} · submitted ${submitted} · anonymous`}
       saved={Boolean(sp.saved)}
       error={sp.error === "notes" ? "Notes must be 5,000 characters or fewer." : null}
       aside={
@@ -137,12 +138,13 @@ export default async function ComplaintDetailPage({ params, searchParams }: Prop
 
       <article className={detail.card}>
         <header className={styles.head}>
-          Complaint
+          {COMPLAINT_KIND_LABEL[complaint.kind]}
           <ComplaintStatusPill status={complaint.status} />
         </header>
         <pre className={detail.body}>{complaint.description}</pre>
         <dl className={styles.facts}>
-          <Fact label="Category" value={complaint.category} />
+          <Fact label="Type" value={COMPLAINT_KIND_LABEL[complaint.kind]} />
+          <Fact label="Topic" value={complaint.category} />
           <Fact
             label="Incident date"
             value={complaint.incidentDate ? formatComplaintDate(complaint.incidentDate) : null}

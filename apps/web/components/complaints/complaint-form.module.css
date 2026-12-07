@@ -20,6 +20,51 @@
   line-height: 1.5;
 }
 
+.kindField {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.kindField legend {
+  margin: 0 0 0.15rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--nac-ink);
+}
+
+.kindOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.kindOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--nac-line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.95rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.kindOption:has(input:checked) {
+  border-color: var(--nac-orange);
+  background: rgb(232 111 18 / 0.08);
+  color: var(--nac-orange-deep);
+}
+
+.kindOption input {
+  accent-color: var(--nac-orange-deep);
+}
+
 .field {
   display: grid;
   gap: 0.35rem;

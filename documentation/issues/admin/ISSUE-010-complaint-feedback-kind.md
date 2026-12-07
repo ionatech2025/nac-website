@@ -5,7 +5,7 @@
 | **Area** | Admin — Complaints inbox + public submit API |
 | **Priority** | P1 |
 | **Related** | B05, E13; **pairs with** [ISSUE-006](../frontface/ISSUE-006-complaint-feedback-form.md) |
-| **Status** | Open |
+| **Status** | Done |
 
 ## Problem
 
@@ -36,7 +36,7 @@ Optional rename of admin nav label to “Complaints & feedback” without changi
 
 ## Acceptance criteria
 
-- [ ] Migration applies on Neon without wiping rows; existing complaints readable as `COMPLAINT`.
-- [ ] Submit requires kind; invalid/missing → 422.
-- [ ] Admin can filter by Complaint / Feedback / All.
-- [ ] B05 + E13 server contract updated for Dev A.
+- [x] Migration applies on Neon without wiping rows; existing complaints readable as `COMPLAINT`.
+- [x] Submit requires kind; invalid/missing → 422.
+- [x] Admin can filter by Complaint / Feedback / All.
+- [x] B05 + E13 server contract updated for Dev A.

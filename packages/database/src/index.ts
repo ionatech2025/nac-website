@@ -91,6 +91,7 @@ export type {
   AdminUser,
   Article,
   Complaint,
+  ComplaintKind,
   ComplaintStatus,
   DeviceClass,
   Document,

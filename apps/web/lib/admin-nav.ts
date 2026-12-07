@@ -79,7 +79,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     label: "Inbox",
     links: [
       { href: "/admin/inquiries", label: "Inquiries", icon: "inquiries" },
-      { href: "/admin/complaints", label: "Complaints", icon: "complaints" },
+      { href: "/admin/complaints", label: "Complaints & feedback", icon: "complaints" },
     ],
   },
   {

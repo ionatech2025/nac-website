@@ -76,7 +76,7 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
       href: "/contact",
       children: [
         { label: "Inquiries", href: "/contact" },
-        { label: "Complaints", href: "/complaints" },
+        { label: "Complaints & feedback", href: "/complaints" },
       ],
     },
   ];

@@ -13,8 +13,8 @@
 
 ### Acceptance criteria
 
-- [x] List view: date, category, status (new/reviewed/closed). *(`/admin/complaints`; status tabs with counts, category + submitted-date filters, text search, 25 per page; sidebar badge shows the NEW count only)*
-- [x] Detail view: submitted fields only (description, optional category, incident date, programme/place). *(`/admin/complaints/[id]`)*
+- [x] List view: date, kind (Complaint/Feedback), topic, status (new/reviewed/closed). *(`/admin/complaints`; status tabs with counts, kind + topic + submitted-date filters, text search, 25 per page; sidebar badge shows the NEW count only — ISSUE-010)*
+- [x] Detail view: submitted fields only (kind, description, optional topic, incident date, programme/place). *(`/admin/complaints/[id]`)*
 - [x] **No** IP, user agent, referrer, cookies, device or location stored or shown with a complaint. *(schema has no such columns; handler never reads them; `createdAt` is forced to the submission date)*
 - [x] Complaint data never returned by public routes; never in analytics, exports or application logs. *(public API returns only `{ok}`/error codes; no public read helpers; errors log only a Prisma code; dashboard shows counts only; no exports exist)*
 - [x] Complaint pages excluded from visitor analytics collection. *(beacon + `shouldTrackPath` skip any path containing `complaint`; `next.config.js` sends `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex`, `Cache-Control: no-store` on those paths)*
@@ -72,6 +72,7 @@
 ### Acceptance criteria
 
 - [x] Handler accepts only allowed fields; rejects identity fields if sent. *(`POST /api/complaints` + `submitComplaintAction` → `lib/submit-complaint.ts`; `z.strictObject` in `lib/complaint-schema.ts` → `400 unexpected-fields`)*
+- [x] Required `kind`: `COMPLAINT` | `FEEDBACK` (ISSUE-010). Optional `category` remains free-text topic.
 - [x] Spam controls do not persist identifying data linked to the complaint. *(honeypot `website`; in-memory limit 3 / 30 min keyed by a salted SHA-256 of the IP with a per-process random salt — never stored, never linked to the row)*
 - [x] Prefer storing submission **date** only (not exact time) where practical (P2 enhancement). *(`submittedOn` = Kampala date; `createdAt` overridden to the same midnight)*
 - [x] No file attachments in v1. *(no file field accepted; non-string form values dropped)*

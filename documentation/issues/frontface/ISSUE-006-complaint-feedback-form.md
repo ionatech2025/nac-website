@@ -5,7 +5,7 @@
 | **Area** | Frontface — Complaints / feedback |
 | **Priority** | P1 |
 | **Related** | E13, B05; **depends on** [ISSUE-010](../admin/ISSUE-010-complaint-feedback-kind.md) |
-| **Status** | Open |
+| **Status** | Done |
 
 ## Problem
 
@@ -29,7 +29,7 @@ Today `category` is an optional free-text / subject chip (`COMPLAINT_CATEGORIES`
 
 ## Acceptance criteria
 
-- [ ] Visitor must select Complaint or Feedback before submit; client + server validation.
-- [ ] Success / error UX unchanged aside from updated wording.
-- [ ] Honeypot and rate-limit behaviour unchanged.
-- [ ] E13 story + server contract block updated after ISSUE-010 lands.
+- [x] Visitor must select Complaint or Feedback before submit; client + server validation.
+- [x] Success / error UX unchanged aside from updated wording.
+- [x] Honeypot and rate-limit behaviour unchanged.
+- [x] E13 story + server contract block updated after ISSUE-010 lands.

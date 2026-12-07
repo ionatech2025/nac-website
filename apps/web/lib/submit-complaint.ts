@@ -56,11 +56,13 @@ export async function submitComplaint(
     return { ok: false, error: "rate-limited", retryAfterSeconds: limit.retryAfterSeconds };
   }
 
-  const { description, category, incidentDate, programmeOrPlace } = parsed.data;
+  const { kind, description, category, incidentDate, programmeOrPlace } =
+    parsed.data;
   const submittedOn = new Date(`${today}T00:00:00.000Z`);
   try {
     await prisma.complaint.create({
       data: {
+        kind,
         description,
         category: category ?? null,
         incidentDate: incidentDate ? new Date(`${incidentDate}T00:00:00.000Z`) : null,

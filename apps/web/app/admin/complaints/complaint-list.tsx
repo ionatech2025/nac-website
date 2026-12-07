@@ -10,6 +10,7 @@ import {
 import { complaintDaysLeft } from "../../../lib/complaint-retention";
 import type { Complaint } from "@repo/database";
 import {
+  COMPLAINT_KIND_LABEL,
   COMPLAINT_PAGE_SIZE,
   COMPLAINT_STATUS_LABEL,
   type ComplaintFilters,
@@ -47,12 +48,13 @@ export function ComplaintList({ items }: { items: Complaint[] }) {
         <li key={c.id}>
           <Link href={`/admin/complaints/${c.id}`} className={styles.row}>
             <ComplaintStatusPill status={c.status} />
-            <span
-              className={
-                c.category ? styles.category : `${styles.category} ${styles.uncategorised}`
-              }
-            >
-              {c.category ?? "Uncategorised"}
+            <span className={styles.kindCol}>
+              <span className={`${styles.kind} ${styles[`kind${c.kind}`]}`}>
+                {COMPLAINT_KIND_LABEL[c.kind]}
+              </span>
+              {c.category ? (
+                <span className={styles.topic}>{c.category}</span>
+              ) : null}
             </span>
             <span className={styles.summary}>
               <span className={styles.snippet}>{inquirySnippet(c.description, 120)}</span>
@@ -85,11 +87,11 @@ export function ComplaintEmpty({ filters }: { filters: ComplaintFilters }) {
         <MessageSquareWarning size={22} aria-hidden />
       </span>
       <p className={inbox.emptyTitle}>
-        {filtered ? "No complaints match these filters" : "No complaints here"}
+        {filtered ? "No messages match these filters" : "No messages here"}
       </p>
       {filtered
-        ? "Try a different search, category or date range."
-        : "Anonymous complaints submitted on the website will appear here."}
+        ? "Try a different search, type, topic or date range."
+        : "Anonymous complaints and feedback submitted on the website will appear here."}
     </div>
   );
 }
