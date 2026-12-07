@@ -5,7 +5,7 @@
 | **Area** | Frontface — Contact Us |
 | **Priority** | P1 |
 | **Related** | E12 contact/inquiries, E13 complaints; site settings address (`getPublicSiteSettings`) |
-| **Status** | Open |
+| **Status** | Done |
 | **Admin pair** | None required for v1 (static FAQs; map uses existing contact address). Optional later: CMS FAQs. |
 
 ## Problem
@@ -32,8 +32,8 @@ These must appear whether the visitor is on the inquiry surface or the complaint
 
 ## Acceptance criteria
 
-- [ ] Inquiry page shows NAC map pin + FAQs.
-- [ ] Complaint/feedback page shows the same map pin + FAQs.
-- [ ] Missing address hides the map rather than showing an empty/error frame.
-- [ ] Complaint anonymity / no-tracking rules unchanged (E13).
-- [ ] E12 / E13 stories updated with the new sections.
+- [x] Inquiry page shows NAC map pin + FAQs.
+- [x] Complaint/feedback page shows the same map pin + FAQs.
+- [x] Missing address hides the map rather than showing an empty/error frame.
+- [x] Complaint anonymity / no-tracking rules unchanged (E13).
+- [x] E12 / E13 stories updated with the new sections.

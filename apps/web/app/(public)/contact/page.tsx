@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactDetails } from "@/components/contact/contact-details";
+import { ContactLocationBlock } from "@/components/contact/contact-location-block";
 import { InquiryForm } from "@/components/contact/inquiry-form";
 import { getContactSettings } from "@/lib/contact-data";
 import styles from "./contact.module.css";
@@ -35,6 +36,7 @@ export default async function ContactPage() {
           </p>
         </div>
       </div>
+      <ContactLocationBlock address={contact.physicalAddress} />
     </section>
   );
 }

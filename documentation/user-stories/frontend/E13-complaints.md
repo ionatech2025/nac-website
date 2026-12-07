@@ -18,6 +18,7 @@
 - [x] Clear instructions and anonymity statement above the form, including that complaints are **deleted automatically after 30 days** (Q4).
 - [x] On success, a confirmation message is shown (no email acknowledgement).
 - [x] Page is linked from Contact grouping in navigation.
+- [x] Same Google Map pin + FAQs block as Contact Us (ISSUE-005); map uses `physicalAddress` from site settings; iframe uses `referrerPolicy="no-referrer"`.
 
 ---
 

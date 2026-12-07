@@ -1,0 +1,53 @@
+.section {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--nac-ink);
+}
+
+.frame {
+  overflow: hidden;
+  width: 100%;
+  height: 18rem;
+  margin-top: 0.15rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--nac-line);
+  background: var(--nac-surface);
+  box-shadow: 0 14px 28px -24px rgb(196 84 8 / 0.5);
+}
+
+@media (min-width: 900px) {
+  .frame {
+    height: 22rem;
+  }
+}
+
+.iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.openLink {
+  justify-self: start;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--nac-orange-deep);
+  text-decoration: none;
+}
+
+.openLink:hover,
+.openLink:focus-visible {
+  color: var(--nac-orange);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

@@ -31,7 +31,7 @@ Cross-links: each ticket lists its paired issue under **Related**.
 
 | ID | Title | Priority | Status | Pairs with |
 | --- | --- | --- | --- | --- |
-| [ISSUE-005](./frontface/ISSUE-005-contact-map-and-faqs.md) | Contact: Google Map pin + FAQs on inquiry & complaint | P1 | Open | — (static / site settings address) |
+| [ISSUE-005](./frontface/ISSUE-005-contact-map-and-faqs.md) | Contact: Google Map pin + FAQs on inquiry & complaint | P1 | Done | — (static / site settings address) |
 | [ISSUE-006](./frontface/ISSUE-006-complaint-feedback-form.md) | Complaint / Feedback category on anonymous form | P1 | Open | [ISSUE-010](./admin/ISSUE-010-complaint-feedback-kind.md) |
 | [ISSUE-007](./frontface/ISSUE-007-resources-nav-and-digital-tools.md) | Resources nav + Digital Tools page | P1 | Open | [ISSUE-011](./admin/ISSUE-011-digital-tools-cms.md) |
 | [ISSUE-008](./frontface/ISSUE-008-get-involved-nav.md) | Get Involved nav; Opportunities under it | P1 | Open | [ISSUE-012](./admin/ISSUE-012-opportunity-categories-required.md) |

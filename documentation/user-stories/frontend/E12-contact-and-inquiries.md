@@ -17,6 +17,8 @@
 
 - [x] Contact fields come from site settings. *(seed `getContactSettings` until CMS `getPublicSiteSettings`)*
 - [x] Phone and email are clickable (`tel:` / `mailto:`) where appropriate.
+- [x] Google Map pin for NAC when `physicalAddress` is set; hidden when empty (ISSUE-005).
+- [x] Shared FAQs section on Contact (same block as Complaints) — static copy for v1.
 
 > **Server contract (ready, AD-B6-01):**
 > - `const { contact } = await getPublicSiteSettings()` from `@repo/database`.
