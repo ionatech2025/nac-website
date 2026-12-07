@@ -73,12 +73,12 @@ export const CONTACT_FAQS: ContactFaq[] = [
     id: "events-media",
     question: "How do I find events, news or downloads?",
     answer:
-      "Events lists upcoming and past activities. Under Media / Resources you can browse photos, videos, downloads and blogs & news as they are published.",
+      "Events lists upcoming and past activities. Under Resources you can browse photos, videos, downloads, blogs & news, and Digital Tools as they are published.",
   },
   {
     id: "digital-tools",
     question: "What are NAC’s digital tools?",
     answer:
-      "Partner tools such as Youth Go Budget and SLOGBAA are linked from the site footer and programme pages. A dedicated Digital Tools page will list all tools the admin publishes.",
+      "Open Resources → Digital Tools for the full list of partner platforms. The same tools also appear in the footer and on relevant programme pages when published.",
   },
 ];

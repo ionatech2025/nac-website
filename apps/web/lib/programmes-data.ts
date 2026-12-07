@@ -43,23 +43,16 @@ export type ProgrammeListItem = {
   cover: ProgrammeImage | null;
 };
 
-/** Partner tool keys resolved from site settings (E14-01). */
-export type ProgrammeExternalKey = "youthGoBudget" | "slogbaa";
-
 export type ProgrammeDetail = ProgrammeListItem & {
   body: string | null;
   strategies: ProgrammeStrategy[];
   images: ProgrammeImage[];
-  /** Keys only — URLs come from `getSiteSettings().externalServices`. */
-  externalLinkKeys: ProgrammeExternalKey[];
+  /** GAP shows published Digital Tools (ISSUE-007 / ISSUE-011). */
+  showDigitalTools: boolean;
   relatedStories: ProgrammeRelatedStory[];
   relatedDownloads: ProgrammeRelatedDownload[];
   linksToYouthSpaces: boolean;
 };
-
-function externalKeysForSlug(slug: string): ProgrammeExternalKey[] {
-  return slug === "gap" ? ["youthGoBudget", "slogbaa"] : [];
-}
 
 function toCover(
   image:
@@ -125,7 +118,7 @@ export async function getProgrammeBySlug(
       body: strategy.body,
     })),
     images,
-    externalLinkKeys: externalKeysForSlug(programme.slug),
+    showDigitalTools: programme.slug === "gap",
     relatedStories: [],
     relatedDownloads: [],
     linksToYouthSpaces: programme.slug === "youth-organizing",

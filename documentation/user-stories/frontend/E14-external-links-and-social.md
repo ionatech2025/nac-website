@@ -8,19 +8,21 @@
 | **Requirements** | E14-01 |
 
 **As a** visitor,  
-**I want** links to youthgobudgetapp.org and slogbaa.org from editable site settings,  
-**so that** those services stay reachable if URLs change.
+**I want** Digital Tools (partner platforms) from an editable admin list,  
+**so that** Youth Go Budget, SLOGBAA and any further tools stay reachable if URLs change.
 
 ### Acceptance criteria
 
-- [x] Links render from site settings in footer/home/programme contexts as designed. *(ready — see server contract below)*
-- [x] Marked external and open safely.
+- [x] Links render from Digital Tools in footer / home / `/digital-tools` / GAP programme contexts (ISSUE-007 / ISSUE-011).
+- [x] Marked external and open safely (`rel="noopener noreferrer"` `target="_blank"`).
+- [x] Nav: **Resources** → Digital Tools.
 
-> **Server contract (ready, AD-B6-01):**
-> - `const { external, social, contact } = await getPublicSiteSettings()` from `@repo/database`.
-> - External: `external.youthGoBudget`, `external.slogbaa` (seeded to the known `.org` URLs; empty = hide).
-> - Social: `social.facebook` / `x` / `instagram` / `youtube` / `linkedin` / `tiktok` — only render icons for non-empty URLs; open with `rel="noopener noreferrer" target="_blank"`.
+> **Server contract (ISSUE-011):**
+> - `listPublishedDigitalTools()` from `@repo/database` → `{ id, name, url, description, sortOrder }[]` (published only).
+> - Or via layout helper: `getSiteSettings().digitalTools` / `.external` (label+href derived from tools).
+> - Social still from `getPublicSiteSettings().social` (`facebook` / `x` / `instagram` / `youtube` / `linkedin` / `tiktok` — empty = hide).
 > - WhatsApp buttons (FE-E14-04): use `contact.whatsapp` (digits or `wa.me` URL).
+> - Legacy `SiteSetting` key `external` may still exist but is no longer written by admin.
 
 ---
 

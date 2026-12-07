@@ -5,7 +5,7 @@
 | **Area** | Admin — Site settings / Digital Tools |
 | **Priority** | P1 |
 | **Related** | B06, E14; **pairs with** [ISSUE-007](../frontface/ISSUE-007-resources-nav-and-digital-tools.md) |
-| **Status** | Open |
+| **Status** | Done |
 
 ## Problem
 
@@ -46,7 +46,7 @@ model DigitalTool {
 
 ## Acceptance criteria
 
-- [ ] Admin can add more than two Digital Tools; rename visible in UI.
-- [ ] Existing Youth Go Budget + SLOGBAA URLs survive migration into the new table.
-- [ ] Public helper returns ordered published tools; documented in E14 / frontend overview.
-- [ ] Programme/footer consumers can drop hard-coded `youthGoBudget` / `slogbaa` keys after cutover.
+- [x] Admin can add more than two Digital Tools; rename visible in UI.
+- [x] Existing Youth Go Budget + SLOGBAA URLs survive migration into the new table.
+- [x] Public helper returns ordered published tools; documented in E14 / frontend overview.
+- [x] Programme/footer consumers can drop hard-coded `youthGoBudget` / `slogbaa` keys after cutover.

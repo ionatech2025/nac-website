@@ -1,39 +1,12 @@
 import { ExternalLink } from "@/components/external-link";
-import type { ExternalServices } from "@/lib/site-settings";
+import type { DigitalToolLink } from "@/lib/site-settings";
 import styles from "./partner-tools.module.css";
 
-type Tool = {
-  key: keyof ExternalServices;
-  title: string;
-  copy: string;
-  cta: string;
-};
-
-const TOOLS: Tool[] = [
-  {
-    key: "youthGoBudget",
-    title: "Youth Go Budget",
-    copy: "Mobilize young people to take part in budgeting processes and push for pro-youth, gender-sensitive local decisions.",
-    cta: "Open Youth Go Budget",
-  },
-  {
-    key: "slogbaa",
-    title: "SLOGBAA",
-    copy: "Support stronger local governance and accountability so communities can shape decisions that affect them.",
-    cta: "Open SLOGBAA",
-  },
-];
-
 type Props = {
-  services: ExternalServices;
+  tools: DigitalToolLink[];
 };
 
-export function PartnerToolsPromo({ services }: Props) {
-  const tools = TOOLS.flatMap((tool) => {
-    const href = services[tool.key].trim();
-    return href ? [{ ...tool, href }] : [];
-  });
-
+export function PartnerToolsPromo({ tools }: Props) {
   if (tools.length === 0) return null;
 
   return (
@@ -46,17 +19,15 @@ export function PartnerToolsPromo({ services }: Props) {
           </h2>
         </header>
 
-        <ul
-          className={
-            tools.length > 1 ? styles.grid : styles.gridSingle
-          }
-        >
+        <ul className={tools.length > 1 ? styles.grid : styles.gridSingle}>
           {tools.map((tool) => (
-            <li key={tool.key} className={styles.item}>
-              <h3 className={styles.title}>{tool.title}</h3>
-              <p className={styles.copy}>{tool.copy}</p>
-              <ExternalLink href={tool.href} className={styles.cta}>
-                {tool.cta}
+            <li key={tool.id} className={styles.item}>
+              <h3 className={styles.title}>{tool.name}</h3>
+              {tool.description ? (
+                <p className={styles.copy}>{tool.description}</p>
+              ) : null}
+              <ExternalLink href={tool.url} className={styles.cta}>
+                Open {tool.name}
               </ExternalLink>
             </li>
           ))}

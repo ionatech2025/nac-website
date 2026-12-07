@@ -61,13 +61,14 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
     { type: "link", label: "Events", href: "/events" },
     {
       type: "group",
-      label: "Media",
+      label: "Resources",
       href: "/galleries",
       children: [
         { label: "Photos", href: "/galleries/photos" },
         { label: "Videos", href: "/galleries/videos" },
-        { label: "Documents", href: "/downloads" },
+        { label: "Downloads", href: "/downloads" },
         { label: "Blogs & News", href: "/news" },
+        { label: "Digital Tools", href: "/digital-tools" },
       ],
     },
     {

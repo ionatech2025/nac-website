@@ -13,6 +13,7 @@ const STATIC_PATHS = [
   "/about",
   "/staff",
   "/programmes",
+  "/digital-tools",
   "/youth-spaces",
   "/member-organisations",
   "/news",

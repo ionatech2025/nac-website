@@ -23,7 +23,7 @@ Cross-links: each ticket lists its paired issue under **Related**.
 | ID | Title | Priority | Status | Pairs with |
 | --- | --- | --- | --- | --- |
 | [ISSUE-010](./admin/ISSUE-010-complaint-feedback-kind.md) | Complaint vs Feedback kind + inbox filter | P1 | Done | [ISSUE-006](./frontface/ISSUE-006-complaint-feedback-form.md) |
-| [ISSUE-011](./admin/ISSUE-011-digital-tools-cms.md) | Digital Tools CMS (replace External services) | P1 | Open | [ISSUE-007](./frontface/ISSUE-007-resources-nav-and-digital-tools.md) |
+| [ISSUE-011](./admin/ISSUE-011-digital-tools-cms.md) | Digital Tools CMS (replace External services) | P1 | Done | [ISSUE-007](./frontface/ISSUE-007-resources-nav-and-digital-tools.md) |
 | [ISSUE-012](./admin/ISSUE-012-opportunity-categories-required.md) | Required opportunity categories + Other | P1 | Open | [ISSUE-008](./frontface/ISSUE-008-get-involved-nav.md) |
 | [ISSUE-013](./admin/ISSUE-013-membership-applications-inbox.md) | Membership applications inbox | P1 | Open | [ISSUE-009](./frontface/ISSUE-009-membership-page-and-application.md) |
 
@@ -33,7 +33,7 @@ Cross-links: each ticket lists its paired issue under **Related**.
 | --- | --- | --- | --- | --- |
 | [ISSUE-005](./frontface/ISSUE-005-contact-map-and-faqs.md) | Contact: Google Map pin + FAQs on inquiry & complaint | P1 | Done | — (static / site settings address) |
 | [ISSUE-006](./frontface/ISSUE-006-complaint-feedback-form.md) | Complaint / Feedback category on anonymous form | P1 | Done | [ISSUE-010](./admin/ISSUE-010-complaint-feedback-kind.md) |
-| [ISSUE-007](./frontface/ISSUE-007-resources-nav-and-digital-tools.md) | Resources nav + Digital Tools page | P1 | Open | [ISSUE-011](./admin/ISSUE-011-digital-tools-cms.md) |
+| [ISSUE-007](./frontface/ISSUE-007-resources-nav-and-digital-tools.md) | Resources nav + Digital Tools page | P1 | Done | [ISSUE-011](./admin/ISSUE-011-digital-tools-cms.md) |
 | [ISSUE-008](./frontface/ISSUE-008-get-involved-nav.md) | Get Involved nav; Opportunities under it | P1 | Open | [ISSUE-012](./admin/ISSUE-012-opportunity-categories-required.md) |
 | [ISSUE-009](./frontface/ISSUE-009-membership-page-and-application.md) | Membership: Why Join, categories, Become a Member | P1 | Open | [ISSUE-013](./admin/ISSUE-013-membership-applications-inbox.md) |
 

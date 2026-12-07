@@ -40,11 +40,6 @@ const socialSchema = z.object({
   tiktok: optionalHttpUrl,
 });
 
-const externalSchema = z.object({
-  youthGoBudget: optionalHttpUrl,
-  slogbaa: optionalHttpUrl,
-});
-
 function text(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "");
 }
@@ -69,13 +64,6 @@ function socialFrom(formData: FormData) {
     youtube: text(formData, "youtube"),
     linkedin: text(formData, "linkedin"),
     tiktok: text(formData, "tiktok"),
-  });
-}
-
-function externalFrom(formData: FormData) {
-  return externalSchema.safeParse({
-    youthGoBudget: text(formData, "youthGoBudget"),
-    slogbaa: text(formData, "slogbaa"),
   });
 }
 
@@ -111,11 +99,3 @@ export async function saveSocialSettings(formData: FormData) {
   redirect("/admin/settings?saved=social");
 }
 
-export async function saveExternalSettings(formData: FormData) {
-  await assertAdminSession();
-  const parsed = externalFrom(formData);
-  if (!parsed.success) redirect("/admin/settings?error=external");
-  await upsert(SITE_SETTING_KEYS.external, parsed.data);
-  revalidatePublic();
-  redirect("/admin/settings?saved=external");
-}

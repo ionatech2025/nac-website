@@ -1,10 +1,11 @@
 /**
  * Public site settings for layout (footer, contact, social, E14).
- * Empty string = hide that field.
+ * Empty string = hide that field. Digital Tools come from listPublishedDigitalTools.
  */
 
 import {
   getPublicSiteSettings,
+  listPublishedDigitalTools,
   listPublishedDocuments,
 } from "@repo/database";
 
@@ -24,9 +25,11 @@ export type SocialProfiles = {
   tiktok: string;
 };
 
-export type ExternalServices = {
-  youthGoBudget: string;
-  slogbaa: string;
+export type DigitalToolLink = {
+  id: string;
+  name: string;
+  url: string;
+  description: string | null;
 };
 
 export type SiteSettings = {
@@ -41,10 +44,10 @@ export type SiteSettings = {
   whatsapp: string;
   copyright: string;
   socialProfiles: SocialProfiles;
-  externalServices: ExternalServices;
+  digitalTools: DigitalToolLink[];
   /** Non-empty social profile links for footer rendering. */
   social: { label: string; href: string }[];
-  /** Non-empty partner tool links for footer / programmes. */
+  /** Published digital tools as footer links. */
   external: { label: string; href: string }[];
   latestDownloads: SiteDownload[];
 };
@@ -58,25 +61,11 @@ const SOCIAL_LABELS: { key: keyof SocialProfiles; label: string }[] = [
   { key: "tiktok", label: "TikTok" },
 ];
 
-const EXTERNAL_LABELS: { key: keyof ExternalServices; label: string }[] = [
-  { key: "youthGoBudget", label: "Youth Go Budget" },
-  { key: "slogbaa", label: "SLOGBAA" },
-];
-
 export function linksFromSocial(
   social: SocialProfiles,
 ): { label: string; href: string }[] {
   return SOCIAL_LABELS.flatMap(({ key, label }) => {
     const href = social[key].trim();
-    return href ? [{ label, href }] : [];
-  });
-}
-
-export function linksFromExternal(
-  external: ExternalServices,
-): { label: string; href: string }[] {
-  return EXTERNAL_LABELS.flatMap(({ key, label }) => {
-    const href = external[key].trim();
     return href ? [{ label, href }] : [];
   });
 }
@@ -108,19 +97,17 @@ export const defaultSiteSettings: SiteSettings = {
     linkedin: "",
     tiktok: "",
   },
-  externalServices: {
-    youthGoBudget: "",
-    slogbaa: "",
-  },
+  digitalTools: [],
   social: [],
   external: [],
   latestDownloads: [],
 };
 
 export async function getSiteSettings(): Promise<SiteSettings> {
-  const [settings, documents] = await Promise.all([
+  const [settings, documents, tools] = await Promise.all([
     getPublicSiteSettings(),
     listPublishedDocuments(4),
+    listPublishedDigitalTools(),
   ]);
 
   const phones = [settings.contact.phone, settings.contact.phoneAlt]
@@ -128,7 +115,12 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     .filter(Boolean);
 
   const socialProfiles: SocialProfiles = { ...settings.social };
-  const externalServices: ExternalServices = { ...settings.external };
+  const digitalTools: DigitalToolLink[] = tools.map((tool) => ({
+    id: tool.id,
+    name: tool.name,
+    url: tool.url,
+    description: tool.description,
+  }));
 
   return {
     orgName: defaultSiteSettings.orgName,
@@ -141,9 +133,12 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     whatsapp: settings.contact.whatsapp.trim(),
     copyright: defaultSiteSettings.copyright,
     socialProfiles,
-    externalServices,
+    digitalTools,
     social: linksFromSocial(socialProfiles),
-    external: linksFromExternal(externalServices),
+    external: digitalTools.map((tool) => ({
+      label: tool.name,
+      href: tool.url,
+    })),
     latestDownloads: documents.map((doc) => ({
       title: doc.title,
       href: doc.downloadPath,

@@ -1,7 +1,8 @@
 /**
- * Site settings shape for contact, social and external links (AD-B6-01).
- * Stored as three `SiteSetting` rows (`contact` / `social` / `external`) with
- * JSON values so the admin form and public footer share one typed contract.
+ * Site settings shape for contact and social links (AD-B6-01).
+ * Stored as `SiteSetting` rows (`contact` / `social` / legacy `external`) with
+ * JSON values. Partner URLs now live in `DigitalTool` (ISSUE-011); `external`
+ * is kept for backward compatibility until removed in a later cleanup.
  */
 
 export const SITE_SETTING_KEYS = {

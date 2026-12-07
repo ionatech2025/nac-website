@@ -56,7 +56,8 @@ Import everything from `@repo/database` in **server components only**. Every hel
 | Events (E09) | `listPublishedUpcomingEvents`, `listPublishedPastEventsPage({ page })`, `getPublishedEventBySlug` |
 | Galleries (E10) | `listPublishedAlbumsPage({ page })`, `getPublishedAlbumBySlug`, `listPublishedVideos`, `getPublishedVideoById` |
 | Downloads (E11) | `listPublishedDocumentsPage({ page, categorySlug })`, `listDocumentCategoriesInUse`; link to each row's `downloadPath` |
-| Footer / Contact / Social (E01, E12, E14) | `getPublicSiteSettings()` → `{ contact, social, external }` (empty string = hide that field) |
+| Footer / Contact / Social (E01, E12, E14) | `getPublicSiteSettings()` → `{ contact, social }` (empty string = hide); Digital Tools via `listPublishedDigitalTools()` (ISSUE-011) |
+| Digital Tools (E14 / ISSUE-007) | `listPublishedDigitalTools()` — `/digital-tools`, footer, home partner promo, GAP programme links |
 
 - **Paging:** `…Page()` helpers take `{ page, pageSize }` (1-based, default 12; junk input falls back to page 1) and return `Page<T> = { items, page, pageSize, total, pageCount }`. Pass `searchParams.page` straight in.
 - **Images:** use `mediaVariantUrl(media, "thumb" | "medium")` for cards and grids; it falls back to the original.

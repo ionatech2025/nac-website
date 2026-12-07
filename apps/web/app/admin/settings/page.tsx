@@ -1,14 +1,12 @@
 import {
   ensureSiteSettings,
   getPublicSiteSettings,
+  listDigitalToolsAdmin,
 } from "@repo/database";
 import { requireAdmin } from "../../../lib/require-admin";
 import { FormPage, AsideCard } from "../_components/form/form-page";
-import {
-  ContactSettingsForm,
-  ExternalSettingsForm,
-  SocialSettingsForm,
-} from "./settings-forms";
+import { DigitalToolsPanel } from "./digital-tools-panel";
+import { ContactSettingsForm, SocialSettingsForm } from "./settings-forms";
 import styles from "./settings.module.css";
 
 type Props = {
@@ -18,13 +16,13 @@ type Props = {
 const ERRORS: Record<string, string> = {
   contact: "Check the contact fields. Email must be valid if set.",
   social: "Social links must be empty or start with http:// or https://.",
-  external: "External links must be empty or start with http:// or https://.",
+  digital: "Digital tool name is required; URL must start with http:// or https://.",
 };
 
 const SAVED: Record<string, string> = {
   contact: "Contact details saved.",
   social: "Social links saved.",
-  external: "External links saved.",
+  digital: "Digital Tools updated.",
 };
 
 function filled(value: string): boolean {
@@ -35,9 +33,13 @@ export default async function SiteSettingsPage({ searchParams }: Props) {
   await requireAdmin();
   const query = await searchParams;
   await ensureSiteSettings();
-  const settings = await getPublicSiteSettings();
+  const [settings, tools] = await Promise.all([
+    getPublicSiteSettings(),
+    listDigitalToolsAdmin(),
+  ]);
 
   const socialCount = Object.values(settings.social).filter(filled).length;
+  const publishedTools = tools.filter((tool) => tool.isPublished).length;
   const contactBits = [
     settings.contact.email && "email",
     settings.contact.phone && "phone",
@@ -49,7 +51,7 @@ export default async function SiteSettingsPage({ searchParams }: Props) {
       backHref="/admin"
       backLabel="Dashboard"
       title="Site settings"
-      description="Contact details, social profiles and external service links used across the public site."
+      description="Contact details, social profiles and Digital Tools used across the public site."
       error={query.error ? ERRORS[query.error] ?? "Could not save." : null}
       saved={Boolean(query.saved)}
       aside={
@@ -60,12 +62,12 @@ export default async function SiteSettingsPage({ searchParams }: Props) {
                 Contact page and footer read these values — nothing is hard-coded.
               </li>
               <li>
-                Empty fields are hidden, so leave a social network blank if NAC
-                does not use it.
+                Empty social fields are hidden. Digital Tools can be unpublished
+                without deleting them.
               </li>
               <li>
-                External links default to youthgobudgetapp.org and slogbaa.org;
-                change them here if the URLs move.
+                Add any number of Digital Tools; they appear in the footer, home
+                promo, Digital Tools page, and GAP programme links.
               </li>
             </ul>
           </AsideCard>
@@ -80,14 +82,10 @@ export default async function SiteSettingsPage({ searchParams }: Props) {
                 <dd>{socialCount} of 6 filled</dd>
               </div>
               <div>
-                <dt>Youth Go Budget</dt>
-                <dd className={styles.mono}>
-                  {settings.external.youthGoBudget || "—"}
+                <dt>Digital Tools</dt>
+                <dd>
+                  {publishedTools} published · {tools.length} total
                 </dd>
-              </div>
-              <div>
-                <dt>SLOGBAA</dt>
-                <dd className={styles.mono}>{settings.external.slogbaa || "—"}</dd>
               </div>
             </dl>
             {query.saved && SAVED[query.saved] ? (
@@ -100,7 +98,7 @@ export default async function SiteSettingsPage({ searchParams }: Props) {
       <div className={styles.stack}>
         <ContactSettingsForm contact={settings.contact} />
         <SocialSettingsForm social={settings.social} />
-        <ExternalSettingsForm external={settings.external} />
+        <DigitalToolsPanel tools={tools} />
       </div>
     </FormPage>
   );

@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { ProgrammeDetailView } from "@/components/programmes/programme-detail";
 import { publicPageMetadata } from "@/lib/page-metadata";
 import { getProgrammeBySlug } from "@/lib/programmes-data";
-import { resolveProgrammeExternalLinks } from "@/lib/programmes-external";
 import { getSiteSettings } from "@/lib/site-settings";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,10 +27,12 @@ export default async function ProgrammeDetailPage({ params }: Props) {
 
   if (!programme) notFound();
 
-  const externalLinks = resolveProgrammeExternalLinks(
-    programme.externalLinkKeys,
-    settings.externalServices,
-  );
+  const externalLinks = programme.showDigitalTools
+    ? settings.digitalTools.map((tool) => ({
+        label: tool.name,
+        href: tool.url,
+      }))
+    : [];
 
   return (
     <ProgrammeDetailView programme={programme} externalLinks={externalLinks} />

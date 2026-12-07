@@ -81,6 +81,10 @@ export type {
   SocialSettings,
 } from "./site-settings-keys";
 export {
+  listDigitalToolsAdmin,
+  listPublishedDigitalTools,
+} from "./public-digital-tools";
+export {
   listPublishedFeaturedConcepts,
   listPublishedPartners,
   listPublishedSlideshowImages,
@@ -93,6 +97,7 @@ export type {
   Complaint,
   ComplaintKind,
   ComplaintStatus,
+  DigitalTool,
   DeviceClass,
   Document,
   DocumentCategory,

@@ -5,7 +5,7 @@
 | **Area** | Frontface — Navigation & Digital Tools |
 | **Priority** | P1 |
 | **Related** | E01 nav, E14 external links, E09 downloads/galleries; **depends on** [ISSUE-011](../admin/ISSUE-011-digital-tools-cms.md) for the tools list helper |
-| **Status** | Open |
+| **Status** | Done |
 
 ## Problem
 
@@ -44,7 +44,7 @@ Group parent label = **Resources**; parent `href` can stay `/galleries` or move 
 
 ## Acceptance criteria
 
-- [ ] Nav labels: Resources, Downloads, Digital Tools.
-- [ ] Digital Tools page renders tools from `@repo/database` helper only (no Prisma in client).
-- [ ] Footer / partner-tools / programme external links use the new contract (no dead `youthGoBudget` / `slogbaa` hard keys after cutover).
-- [ ] E01 + E14 stories / data contract updated.
+- [x] Nav labels: Resources, Downloads, Digital Tools.
+- [x] Digital Tools page renders tools from `@repo/database` helper only (no Prisma in client).
+- [x] Footer / partner-tools / programme external links use the new contract (no dead `youthGoBudget` / `slogbaa` hard keys after cutover).
+- [x] E01 + E14 stories / data contract updated.

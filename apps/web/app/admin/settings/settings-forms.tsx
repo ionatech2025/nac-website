@@ -1,19 +1,11 @@
-import type {
-  ContactSettings,
-  ExternalSettings,
-  SocialSettings,
-} from "@repo/database";
+import type { ContactSettings, SocialSettings } from "@repo/database";
 import {
   Field,
   FormFooter,
   FormSection,
   formClass,
 } from "../_components/form/form-fields";
-import {
-  saveContactSettings,
-  saveExternalSettings,
-  saveSocialSettings,
-} from "./actions";
+import { saveContactSettings, saveSocialSettings } from "./actions";
 
 export function ContactSettingsForm({ contact }: { contact: ContactSettings }) {
   return (
@@ -99,31 +91,3 @@ export function SocialSettingsForm({ social }: { social: SocialSettings }) {
   );
 }
 
-export function ExternalSettingsForm({ external }: { external: ExternalSettings }) {
-  return (
-    <form action={saveExternalSettings} className={formClass} id="external">
-      <FormSection
-        title="External services"
-        description="Youth Go Budget and SLOGBAA links in the footer and programme pages."
-      >
-        <Field label="Youth Go Budget" optional full hint="Usually https://youthgobudgetapp.org">
-          <input
-            name="youthGoBudget"
-            type="url"
-            placeholder="https://youthgobudgetapp.org"
-            defaultValue={external.youthGoBudget}
-          />
-        </Field>
-        <Field label="SLOGBAA" optional full hint="Usually https://slogbaa.org">
-          <input
-            name="slogbaa"
-            type="url"
-            placeholder="https://slogbaa.org"
-            defaultValue={external.slogbaa}
-          />
-        </Field>
-      </FormSection>
-      <FormFooter cancelHref="/admin" submitLabel="Save external links" note="Changes go live as soon as you save." />
-    </form>
-  );
-}

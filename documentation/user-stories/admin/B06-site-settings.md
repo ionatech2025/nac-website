@@ -14,15 +14,17 @@
 ### Acceptance criteria
 
 - [x] Editable: physical/postal address, phones, toll-free, email. *(`/admin/settings` → Contact details; also WhatsApp for E14-04 buttons)*
-- [x] Editable: social profile URLs, youthgobudgetapp.org and slogbaa.org links. *(`social` + `external` SiteSetting rows; Facebook, X, Instagram, YouTube, LinkedIn, TikTok — blank = hidden)*
-- [x] Public footer/contact pages read these values. *(`getPublicSiteSettings()` in `@repo/database`; returns typed `{ contact, social, external }` with empty-string fallbacks)*
+- [x] Editable: social profile URLs. *(`social` SiteSetting row; Facebook, X, Instagram, YouTube, LinkedIn, TikTok — blank = hidden)*
+- [x] Editable: **Digital Tools** list (name, URL, optional description, sort, publish) replacing hard-coded External services (ISSUE-011).
+- [x] Public footer/contact pages read contact/social from `getPublicSiteSettings()`; tools from `listPublishedDigitalTools()`.
 
 ### Implementation notes
 
-- Three `SiteSetting` keys hold JSON: `contact`, `social`, `external`. Seeded idempotently by `ensureSiteSettings()` / `db:seed`.
-- Each section of the admin page saves on its own (three server actions) so a bad social URL doesn't block saving the address.
-- Optional links must be empty or `http(s)://…`. Email is optional but validated when set.
-- Revalidates `/` layout and `/contact` on save so Dev A's footer picks up changes.
+- `SiteSetting` keys: `contact`, `social` (plus legacy unused `external` JSON kept for safety). Seeded by `ensureSiteSettings()` / `db:seed`.
+- Digital Tools: `DigitalTool` model; admin CRUD on `/admin/settings` (`digital-tool-actions.ts`); public helper `listPublishedDigitalTools()`.
+- Contact + social each save on their own server action. Digital Tools save per create/update/delete.
+- Optional social links must be empty or `http(s)://…`. Tool URLs require `http(s)://…`. Email is optional but validated when set.
+- Revalidates `/` layout, `/contact`, `/digital-tools`, `/programmes` on tool changes.
 
 ---
 
