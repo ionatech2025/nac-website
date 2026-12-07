@@ -43,6 +43,8 @@
 | `VideoProvider` | `YOUTUBE`, `VIMEO` | `VideoLink` (allowlist) |
 | `InquiryArchiveState` | optional via `isArchived` boolean | `Inquiry` |
 | `ComplaintStatus` | `NEW`, `REVIEWED`, `CLOSED` | `Complaint` |
+| `MembershipCategory` | `FULL`, `ASSOCIATE`, `YOUTH` | `MembershipApplication` |
+| `MembershipApplicationStatus` | `NEW`, `READ`, `ARCHIVED` | `MembershipApplication` |
 | `DeviceClass` | `MOBILE`, `TABLET`, `DESKTOP`, `UNKNOWN` | Analytics |
 
 **Do not** persist a denormalised “Open/Closed” opportunity status column as source of truth. Compute on read.
@@ -468,6 +470,23 @@ Past vs upcoming = query on `endAt` / `startAt`, not a separate table.
 | createdAt | timestamptz | server bookkeeping; do not expose publicly; avoid logging `description` |
 
 **Forbidden columns on** `Complaint`**:** ip, userAgent, referrer, sessionId, fingerprint, geo, email, name, phone, attachment.
+
+`MembershipApplication` — Become a Member inbox (ISSUE-009 / ISSUE-013); separate from published `MemberOrganisation`
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | uuid PK | |
+| category | MembershipCategory | `FULL`, `ASSOCIATE`, `YOUTH` |
+| organisationName | text | |
+| contactName | text | |
+| email | text | |
+| phone | text? | |
+| message | text | |
+| status | MembershipApplicationStatus | `NEW`, `READ`, `ARCHIVED` |
+| adminNotes | text? | admin-only |
+| createdAt | timestamptz | |
+
+Does **not** auto-create directory rows.
 
 ---
 

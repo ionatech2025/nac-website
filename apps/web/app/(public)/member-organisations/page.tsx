@@ -1,28 +1,55 @@
 import type { Metadata } from "next";
+import { MEMBERSHIP_CATEGORIES } from "@repo/database";
 import { MemberOrgList } from "@/components/member-organisations/member-org-list";
+import { MembershipApplyForm } from "@/components/member-organisations/membership-apply-form";
+import { MembershipFloatCta } from "@/components/member-organisations/membership-float-cta";
+import { MembershipLanding } from "@/components/member-organisations/membership-landing";
+import { MembershipWhyJoin } from "@/components/member-organisations/membership-why-join";
 import { listMemberOrganisations } from "@/lib/member-organisations-data";
+import { MEMBERSHIP_CATEGORY_VALUES } from "@/lib/membership-schema";
+import { publicPageMetadata } from "@/lib/page-metadata";
 import styles from "./member-organisations.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "Member organisations",
   description:
-    "Organisations in the Network for Active Citizens — youth-led groups working with NAC across Uganda.",
+    "Why join NAC, membership categories and benefits, the member directory, and how to become a member.",
+  path: "/member-organisations",
+});
+
+type Props = {
+  searchParams: Promise<{ category?: string }>;
 };
 
-export default async function MemberOrganisationsPage() {
+export default async function MemberOrganisationsPage({ searchParams }: Props) {
+  const params = await searchParams;
+  const raw = (params.category ?? "").toUpperCase();
+  const defaultCategory = (
+    MEMBERSHIP_CATEGORY_VALUES as readonly string[]
+  ).includes(raw)
+    ? raw
+    : undefined;
   const organisations = await listMemberOrganisations();
 
   return (
-    <section className={styles.page} aria-labelledby="members-heading">
-      <p className={styles.eyebrow}>Network for Active Citizens</p>
-      <h1 id="members-heading" className={styles.title}>
-        Member organisations
-      </h1>
-      <p className={styles.lead}>
-        NAC is a network of member organisations. Meet the groups that share
-        spaces, programmes and advocacy with young people across Uganda.
-      </p>
+    <div className={styles.page}>
+      <header className={styles.hero}>
+        <MembershipWhyJoin />
+        <div className={styles.heroForm}>
+          <MembershipApplyForm
+            categories={MEMBERSHIP_CATEGORIES.map((c) => ({
+              value: c.value,
+              name: c.name,
+            }))}
+            defaultCategory={defaultCategory}
+            compact
+          />
+        </div>
+      </header>
+
+      <MembershipLanding />
       <MemberOrgList organisations={organisations} />
-    </section>
+      <MembershipFloatCta />
+    </div>
   );
 }

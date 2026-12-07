@@ -1,0 +1,50 @@
+.cta {
+  position: fixed;
+  z-index: 40;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1.15rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.85rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background: var(--nac-orange);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow:
+    0 14px 32px rgb(196 84 8 / 0.35),
+    0 2px 8px rgb(26 26 26 / 0.12);
+  animation: rise 0.35s ease-out;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  background: var(--nac-orange-deep);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--nac-orange-deep);
+  outline-offset: 3px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 960px) {
+  .cta {
+    right: max(1.5rem, env(safe-area-inset-right));
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+}

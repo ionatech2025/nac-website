@@ -38,6 +38,15 @@ export {
 } from "./opportunity-status";
 export type { DerivedOpportunityStatus } from "./opportunity-status";
 export {
+  MEMBERSHIP_CATEGORIES,
+  MEMBERSHIP_CATEGORY_VALUES,
+  membershipCategoryLabel,
+} from "./membership-categories";
+export type {
+  MembershipCategoryInfo,
+  MembershipCategoryValue,
+} from "./membership-categories";
+export {
   getPublishedOpportunityBySlug,
   listPublishedOpportunities,
 } from "./public-opportunities";
@@ -106,6 +115,9 @@ export type {
   FeaturedConcept,
   Inquiry,
   KeyFigure,
+  MembershipApplication,
+  MembershipApplicationStatus,
+  MembershipCategory,
   MemberOrganisation,
   MemberOrganisationImage,
   Opportunity,

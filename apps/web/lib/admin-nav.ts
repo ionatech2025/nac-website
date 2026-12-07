@@ -19,6 +19,7 @@ export type AdminNavIcon =
   | "settings"
   | "account"
   | "inquiries"
+  | "membershipApps"
   | "complaints"
   | "help";
 
@@ -79,6 +80,11 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     label: "Inbox",
     links: [
       { href: "/admin/inquiries", label: "Inquiries", icon: "inquiries" },
+      {
+        href: "/admin/membership-applications",
+        label: "Membership apps",
+        icon: "membershipApps",
+      },
       { href: "/admin/complaints", label: "Complaints & feedback", icon: "complaints" },
     ],
   },

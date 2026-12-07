@@ -1,7 +1,7 @@
 .page {
   max-width: var(--nac-max);
   margin: 0 auto;
-  padding: 1.75rem 1.25rem 3.5rem;
+  padding: 1.75rem var(--nac-gutter) 3.5rem;
 }
 
 .eyebrow {
@@ -10,7 +10,7 @@
 }
 
 .eyebrow a {
-  color: var(--nac-green-deep);
+  color: var(--nac-orange-deep);
   text-decoration: none;
 }
 
@@ -23,39 +23,78 @@
 .title {
   margin-top: 0.75rem;
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(1.85rem, 4vw, 2.6rem);
+  font-size: clamp(1.95rem, 4.2vw, 2.85rem);
   font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   color: var(--nac-ink);
+}
+
+.intro,
+.introSolo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  align-items: stretch;
+}
+
+.copy {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .body {
-  margin-top: 1.35rem;
-  max-width: 42rem;
   color: var(--nac-ink);
-  line-height: 1.65;
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
 
 .website {
-  margin-top: 1.25rem;
-  font-weight: 650;
+  margin-top: 1.15rem;
+  font-weight: 700;
+}
+
+.primaryFigure {
+  margin: 0;
+  flex: 0 0 auto;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--nac-surface);
+  box-shadow: 0 14px 32px rgb(26 26 26 / 0.08);
+}
+
+.primaryImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+.caption {
+  padding: 0.65rem 0.85rem 0.85rem;
+  color: var(--nac-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .gallery {
-  margin-top: 2rem;
+  margin-top: 1.75rem;
 }
 
 .images {
   display: grid;
-  gap: 1.25rem;
+  gap: 1rem;
   list-style: none;
 }
 
 .imageItem {
   overflow: hidden;
-  border-radius: 0.85rem;
+  border-radius: 0.9rem;
   background: var(--nac-surface);
+  box-shadow: 0 8px 22px rgb(26 26 26 / 0.05);
 }
 
 .image {
@@ -63,21 +102,27 @@
   height: auto;
   display: block;
   object-fit: cover;
+  aspect-ratio: 3 / 2;
 }
 
-.caption {
-  padding: 0.65rem 0.85rem 0.85rem;
-  color: var(--nac-muted);
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
+@media (min-width: 720px) {
+  .intro {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+  }
 
-@media (min-width: 800px) {
+  .primaryFigure {
+    width: min(22rem, 40%);
+    flex: 0 0 min(22rem, 40%);
+  }
+
   .images {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .imageItem:first-child:nth-last-child(odd) {
+  .imageItem:only-child {
     grid-column: 1 / -1;
+    max-width: 36rem;
   }
 }

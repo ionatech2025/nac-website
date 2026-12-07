@@ -54,6 +54,20 @@ enum ComplaintKind {
   FEEDBACK
 }
 
+/// Public membership application inbox (ISSUE-009 / ISSUE-013).
+enum MembershipApplicationStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+/// Confirm labels with NAC before changing (paired with frontface category cards).
+enum MembershipCategory {
+  FULL
+  ASSOCIATE
+  YOUTH
+}
+
 enum DeviceClass {
   MOBILE
   TABLET
@@ -609,6 +623,22 @@ model Complaint {
 
   @@index([status, submittedOn])
   @@index([kind, status, submittedOn])
+}
+
+/// Membership applications (not published MemberOrganisation rows).
+model MembershipApplication {
+  id               String                       @id @default(uuid()) @db.Uuid
+  category         MembershipCategory
+  organisationName String
+  contactName      String
+  email            String
+  phone            String?
+  message          String
+  status           MembershipApplicationStatus  @default(NEW)
+  adminNotes       String?
+  createdAt        DateTime                     @default(now())
+
+  @@index([status, createdAt])
 }
 
 // ─── Analytics ───────────────────────────────────────────────────────────────

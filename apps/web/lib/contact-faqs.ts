@@ -43,7 +43,7 @@ export const CONTACT_FAQS: ContactFaq[] = [
     id: "membership",
     question: "How can my organisation join NAC?",
     answer:
-      "Browse member organisations on the membership page under About NAC. Membership categories, benefits and a Become a Member application are being expanded — until then, send an inquiry expressing interest in joining.",
+      "Open Member organisations under About NAC for why to join, categories and benefits, the directory, and the Become a Member application form.",
   },
   {
     id: "partnering",

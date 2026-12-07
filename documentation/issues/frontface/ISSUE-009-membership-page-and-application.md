@@ -5,7 +5,7 @@
 | **Area** | Frontface — Member organisations / membership |
 | **Priority** | P1 |
 | **Related** | E16 member organisations; **depends on** [ISSUE-013](../admin/ISSUE-013-membership-applications-inbox.md) for the application action |
-| **Status** | Open |
+| **Status** | Done |
 
 ## Problem
 
@@ -18,27 +18,27 @@ Public membership today is only a **directory** of member organisations. Client 
 
 ## Desired behaviour
 
-### Page structure (`/member-organisations` or dedicated `/membership`)
+### Page structure (`/member-organisations`)
 
-Prefer extending the existing membership route so nav (“Member organisations”) still lands on one coherent page, unless NAC prefers a separate `/membership` URL (then redirect or dual-link).
+Extended the existing membership route so nav (“Member organisations”) lands on one coherent page.
 
 Order:
 
-1. Why Join NAC — static sections/copy (placeholders OK).
-2. Categories & benefits — static cards; category **ids/slugs** must match the form select and ISSUE-013 enum/seed list (agree names with NAC; e.g. Full / Associate / Youth — confirm before coding).
+1. Why Join NAC — static sections (`membership-copy.ts`).
+2. Categories & benefits — `MEMBERSHIP_CATEGORIES` from `@repo/database` (Full / Associate / Youth).
 3. Directory — current list/detail behaviour unchanged (published helpers only).
-4. CTA **Become a Member** — opens form (same page section, modal, or `/member-organisations/apply`).
+4. CTA **Become a Member** — same-page form `#become-a-member` via `submitMembershipAction`.
 
 ### Application form
 
-- Required: selected membership category (one of the published static categories).
-- Collect identity fields appropriate for an application (name, organisation, email, phone, message, etc.) — **this is not anonymous**; honeypot + rate limit like inquiries.
-- Submit via documented server action from ISSUE-013.
-- Success confirmation; no assumption of auto-email unless already in platform scope.
+- Required: membership category (`FULL` | `ASSOCIATE` | `YOUTH`).
+- Fields: organisation name, contact name, email, optional phone, message.
+- Honeypot `website` + rate limit (same pattern as inquiries).
+- Success confirmation; no auto-email.
 
 ## Acceptance criteria
 
-- [ ] Why Join + categories/benefits + directory + Become a Member CTA on the membership surface.
-- [ ] Form requires a category and posts to the admin-backed action.
-- [ ] Directory still uses `listPublished…` helpers only; static blocks do not invent Prisma calls.
-- [ ] E16 story + data contract updated.
+- [x] Why Join + categories/benefits + directory + Become a Member CTA on the membership surface.
+- [x] Form requires a category and posts to the admin-backed action.
+- [x] Directory still uses `listPublished…` helpers only; static blocks do not invent Prisma calls.
+- [x] E16 story + data contract updated.

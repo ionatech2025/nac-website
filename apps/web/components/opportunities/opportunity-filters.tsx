@@ -37,7 +37,7 @@ export function OpportunityFilters({ types, values }: Props) {
       </div>
 
       <div className={styles.field}>
-        <label htmlFor="sort">Closing date</label>
+        <label htmlFor="sort">Sort</label>
         <select id="sort" name="sort" defaultValue={values.sort}>
           <option value="closing-asc">Soonest first</option>
           <option value="closing-desc">Latest first</option>
@@ -45,7 +45,7 @@ export function OpportunityFilters({ types, values }: Props) {
       </div>
 
       <div className={styles.field}>
-        <label htmlFor="closingFrom">Closing from</label>
+        <label htmlFor="closingFrom">From</label>
         <input
           id="closingFrom"
           name="closingFrom"
@@ -55,7 +55,7 @@ export function OpportunityFilters({ types, values }: Props) {
       </div>
 
       <div className={styles.field}>
-        <label htmlFor="closingTo">Closing to</label>
+        <label htmlFor="closingTo">To</label>
         <input
           id="closingTo"
           name="closingTo"
@@ -66,7 +66,7 @@ export function OpportunityFilters({ types, values }: Props) {
 
       <div className={styles.actions}>
         <button type="submit" className={styles.submit}>
-          Apply filters
+          Apply
         </button>
         <a className={styles.reset} href="/opportunities">
           Reset

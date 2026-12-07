@@ -7,15 +7,19 @@
   gap: 0.9rem;
   align-content: start;
   height: 100%;
+  padding: 0.85rem;
+  border: 1px solid var(--nac-line);
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow: 0 12px 28px rgb(26 26 26 / 0.05);
 }
 
 .media {
   position: relative;
   overflow: hidden;
-  border-radius: 0.95rem;
+  border-radius: 0.8rem;
   background: var(--nac-surface);
   aspect-ratio: 4 / 3;
-  box-shadow: 0 16px 30px -24px rgb(8 69 40 / 0.45);
 }
 
 .image {
@@ -62,13 +66,12 @@
   justify-self: start;
   font-weight: 700;
   font-size: 0.92rem;
-  color: var(--nac-green-deep);
+  color: var(--nac-orange-deep);
   text-decoration: none;
-  border-bottom: 2px solid var(--nac-accent);
-  padding-bottom: 0.05rem;
 }
 
 .more:hover,
 .more:focus-visible {
-  color: var(--nac-green);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
