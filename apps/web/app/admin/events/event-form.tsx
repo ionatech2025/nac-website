@@ -159,6 +159,7 @@ export function EventForm({ event, error, saved }: Props) {
             <FileDrop
               name="image"
               accept="image/jpeg,image/png,image/webp"
+              folder="events"
               currentUrl={event?.image?.url}
               hint={`JPEG, PNG or WebP · up to ${maxMb} MB`}
             />

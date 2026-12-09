@@ -27,6 +27,7 @@ export function HubPhotosPanel({ hubId, images }: { hubId: string; images: HubPh
           <FileDrop
             name="images"
             accept="image/jpeg,image/png,image/webp"
+            folder="youth-hubs"
             multiple
             required
             hint={`JPEG, PNG or WebP · up to ${maxMb} MB each · ${remaining} more allowed · publish needs ${HUB_IMAGE_MIN}–${HUB_IMAGE_MAX}`}

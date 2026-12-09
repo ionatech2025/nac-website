@@ -2,6 +2,7 @@ export { prisma } from "./client";
 export {
   documentDownloadPath,
   mediaVariantUrl,
+  resolveMediaUrl,
   PUBLIC_IMAGE_SELECT,
 } from "./media-urls";
 export type { ImageSize, SizedMedia } from "./media-urls";

@@ -156,6 +156,7 @@ export function VideoForm({ video, hubs, error, saved }: Props) {
             <FileDrop
               name="thumbnail"
               accept="image/jpeg,image/png,image/webp"
+              folder="videos"
               currentUrl={video?.thumbnailMedia?.url}
               hint={`JPEG, PNG or WebP · up to ${maxMb} MB`}
             />

@@ -6,6 +6,7 @@ import { z } from "zod";
 import { prisma } from "@repo/database";
 import { deleteMediaIfUnused } from "../../../lib/media-cleanup";
 import { assertAdminSession } from "../../../lib/require-admin";
+import { uploadSourcesFromForm } from "../../../lib/client-blob-form";
 import { saveImageUpload } from "../../../lib/save-image-upload";
 import { MAX_PROGRAMME_PHOTOS } from "./limits";
 
@@ -27,19 +28,17 @@ async function done(programmeId: string, query = "saved=1"): Promise<never> {
 
 export async function addProgrammePhotos(programmeId: string, formData: FormData) {
   await assertAdminSession();
-  const files = formData
-    .getAll("images")
-    .filter((v): v is File => v instanceof File && v.size > 0);
-  if (files.length === 0) redirect(`/admin/programmes/${programmeId}?error=images-missing`);
+  const sources = uploadSourcesFromForm(formData, "images");
+  if (sources.length === 0) redirect(`/admin/programmes/${programmeId}?error=images-missing`);
 
   const existing = await prisma.programmeGalleryImage.count({ where: { programmeId } });
-  if (existing + files.length > MAX_PROGRAMME_PHOTOS) {
+  if (existing + sources.length > MAX_PROGRAMME_PHOTOS) {
     redirect(`/admin/programmes/${programmeId}?error=photos-max`);
   }
 
   let order = existing;
-  for (const file of files) {
-    const upload = await saveImageUpload(file, "programmes");
+  for (const source of sources) {
+    const upload = await saveImageUpload(source, "programmes");
     if (!upload.ok) redirect(`/admin/programmes/${programmeId}?error=image-${upload.error}`);
     await prisma.programmeGalleryImage.create({
       data: { programmeId, mediaId: upload.mediaId, sortOrder: order },

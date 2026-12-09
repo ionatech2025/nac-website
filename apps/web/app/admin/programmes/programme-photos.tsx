@@ -33,6 +33,7 @@ export function ProgrammePhotosPanel({
           <FileDrop
             name="images"
             accept="image/jpeg,image/png,image/webp"
+            folder="programmes"
             multiple
             required
             hint={`JPEG, PNG or WebP · up to ${maxMb} MB each · ${remaining} more allowed`}

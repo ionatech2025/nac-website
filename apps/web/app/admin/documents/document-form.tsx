@@ -3,7 +3,7 @@ import {
   type Document,
   type DocumentCategory,
 } from "@repo/database";
-import { MAX_UPLOAD_BYTES } from "../../../lib/media-limits";
+import { MAX_PDF_UPLOAD_BYTES } from "../../../lib/media-limits";
 import {
   pdfUploadErrorMessage,
   type PdfUploadError,
@@ -58,7 +58,7 @@ export function DocumentForm({
   const action = isEdit
     ? updateDocument.bind(null, doc!.id)
     : createDocument;
-  const maxMb = MAX_UPLOAD_BYTES / (1024 * 1024);
+  const maxMb = MAX_PDF_UPLOAD_BYTES / (1024 * 1024);
 
   return (
     <FormPage
@@ -151,6 +151,7 @@ export function DocumentForm({
               name="file"
               accept="application/pdf,.pdf"
               kind="pdf"
+              folder="documents"
               required={!isEdit}
               currentUrl={doc?.media?.url}
               hint={`PDF only · up to ${maxMb} MB`}

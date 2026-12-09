@@ -94,6 +94,7 @@ export function SlideForm({ slide, error, saved }: Props) {
             <FileDrop
               name="image"
               accept="image/jpeg,image/png,image/webp"
+              folder="slideshow"
               required={!isEdit}
               currentUrl={slide?.media.url}
               hint={`JPEG, PNG or WebP · up to ${maxMb} MB`}

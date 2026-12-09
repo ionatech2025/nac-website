@@ -2,6 +2,7 @@ import { z } from "zod";
 import { richText } from "../../../lib/rich-text";
 import { prisma } from "@repo/database";
 import { slugify } from "../../../lib/slugify";
+import { uploadSourcesFromForm } from "../../../lib/client-blob-form";
 import { savePdfUpload } from "../../../lib/save-pdf-upload";
 import { OPPORTUNITY_TYPE_OTHER } from "./opportunity-type-constants";
 
@@ -79,20 +80,20 @@ export async function attachOpportunityPdfs(
   opportunityId: string,
   formData: FormData,
 ) {
-  const files = formData
-    .getAll("attachments")
-    .filter((f): f is File => f instanceof File && f.size > 0);
+  const sources = uploadSourcesFromForm(formData, "attachments");
   let sortOrder = await prisma.opportunityAttachment.count({
     where: { opportunityId },
   });
-  for (const file of files) {
-    const upload = await savePdfUpload(file, "opportunity-attachments");
+  for (const source of sources) {
+    const upload = await savePdfUpload(source, "opportunity-attachments");
     if (!upload.ok) return upload.error;
+    const title =
+      source instanceof File ? source.name : source.fileName;
     await prisma.opportunityAttachment.create({
       data: {
         opportunityId,
         mediaId: upload.mediaId,
-        title: file.name,
+        title,
         sortOrder,
       },
     });

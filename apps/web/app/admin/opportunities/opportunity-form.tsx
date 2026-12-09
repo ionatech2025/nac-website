@@ -3,7 +3,7 @@ import {
   deriveOpportunityStatus,
   labelDerivedOpportunityStatus,
 } from "@repo/database";
-import { MAX_UPLOAD_BYTES } from "../../../lib/media-limits";
+import { MAX_PDF_UPLOAD_BYTES } from "../../../lib/media-limits";
 import { RICH_TEXT_HINT } from "../../../lib/rich-text";
 import {
   pdfUploadErrorMessage,
@@ -62,7 +62,7 @@ export function OpportunityForm({
   const action = isEdit
     ? updateOpportunity.bind(null, opp!.id)
     : createOpportunity;
-  const maxMb = MAX_UPLOAD_BYTES / (1024 * 1024);
+  const maxMb = MAX_PDF_UPLOAD_BYTES / (1024 * 1024);
   const derived = opp
     ? labelDerivedOpportunityStatus(deriveOpportunityStatus(opp))
     : "—";
@@ -153,6 +153,7 @@ export function OpportunityForm({
               name="attachments"
               accept="application/pdf,.pdf"
               kind="pdf"
+              folder="opportunity-attachments"
               multiple
               hint={`PDF only · up to ${maxMb} MB each`}
             />

@@ -7,6 +7,7 @@ import { optionalRichText } from "../../../lib/rich-text";
 import { prisma } from "@repo/database";
 import { assertAdminSession } from "../../../lib/require-admin";
 import type { ContentStatusValue } from "../../../lib/content-status";
+import { uploadSourceFromForm } from "../../../lib/client-blob-form";
 import { saveImageUpload } from "../../../lib/save-image-upload";
 
 const teamFields = z.object({
@@ -18,11 +19,6 @@ const teamFields = z.object({
 
 function formString(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "");
-}
-
-function photoField(formData: FormData): File | null {
-  const value = formData.get("photo");
-  return value instanceof File ? value : null;
 }
 
 async function setStatus(id: string, status: ContentStatusValue) {
@@ -44,9 +40,11 @@ export async function createTeamMember(formData: FormData) {
     redirect("/admin/team/new?error=validation");
   }
 
-  const upload = await saveImageUpload(photoField(formData), "team", {
-    required: true,
-  });
+  const upload = await saveImageUpload(
+    uploadSourceFromForm(formData, "photo"),
+    "team",
+    { required: true },
+  );
   if (!upload.ok) {
     redirect(`/admin/team/new?error=photo-${upload.error}`);
   }
@@ -78,10 +76,10 @@ export async function updateTeamMember(id: string, formData: FormData) {
     redirect(`/admin/team/${id}?error=validation`);
   }
 
-  const file = photoField(formData);
+  const source = uploadSourceFromForm(formData, "photo");
   let photoId: string | undefined;
-  if (file && file.size > 0) {
-    const upload = await saveImageUpload(file, "team");
+  if (source) {
+    const upload = await saveImageUpload(source, "team");
     if (!upload.ok) {
       redirect(`/admin/team/${id}?error=photo-${upload.error}`);
     }

@@ -8,6 +8,7 @@ import { prisma } from "@repo/database";
 import { assertAdminSession } from "../../../lib/require-admin";
 import type { ContentStatusValue } from "../../../lib/content-status";
 import { parseOptionalHref } from "../../../lib/cms-link";
+import { uploadSourceFromForm } from "../../../lib/client-blob-form";
 import { saveImageUpload } from "../../../lib/save-image-upload";
 
 const fields = z.object({
@@ -18,11 +19,6 @@ const fields = z.object({
 
 function s(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "");
-}
-
-function imageField(formData: FormData): File | null {
-  const value = formData.get("image");
-  return value instanceof File ? value : null;
 }
 
 function revalidate(id?: string) {
@@ -49,9 +45,9 @@ export async function createFeatured(formData: FormData) {
   }
 
   let imageId: string | null = null;
-  const file = imageField(formData);
-  if (file && file.size > 0) {
-    const upload = await saveImageUpload(file, "featured");
+  const source = uploadSourceFromForm(formData, "image");
+  if (source) {
+    const upload = await saveImageUpload(source, "featured");
     if (!upload.ok) {
       redirect(`/admin/featured/new?error=image-${upload.error}`);
     }
@@ -98,9 +94,9 @@ export async function updateFeatured(id: string, formData: FormData) {
     sortOrder: parsed.data.sortOrder,
   };
 
-  const file = imageField(formData);
-  if (file && file.size > 0) {
-    const upload = await saveImageUpload(file, "featured");
+  const source = uploadSourceFromForm(formData, "image");
+  if (source) {
+    const upload = await saveImageUpload(source, "featured");
     if (!upload.ok) {
       redirect(`/admin/featured/${id}?error=image-${upload.error}`);
     }

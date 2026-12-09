@@ -8,6 +8,7 @@ import {
   labelDerivedOpportunityStatus,
   listPublicOpportunityTypes,
   listPublishedOpportunities,
+  resolveMediaUrl,
 } from "@repo/database";
 
 export type DerivedStatus = "UPCOMING" | "OPEN" | "CLOSED";
@@ -70,7 +71,10 @@ function toItem(row: Awaited<
     attachments: row.attachments.map((attachment) => ({
       id: attachment.id,
       title: attachment.title?.trim() || attachment.media.fileName,
-      href: attachment.media.url,
+      href: resolveMediaUrl(
+        attachment.media.url,
+        attachment.media.storageKey,
+      ),
       fileName: attachment.media.fileName,
       byteSize: attachment.media.byteSize ?? undefined,
     })),

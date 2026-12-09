@@ -7,6 +7,7 @@ import { prisma } from "@repo/database";
 import { assertAdminSession } from "../../../lib/require-admin";
 import type { ContentStatusValue } from "../../../lib/content-status";
 import { parseOptionalHref } from "../../../lib/cms-link";
+import { uploadSourceFromForm } from "../../../lib/client-blob-form";
 import { saveImageUpload } from "../../../lib/save-image-upload";
 
 const fields = z.object({
@@ -16,11 +17,6 @@ const fields = z.object({
 
 function s(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "");
-}
-
-function logoField(formData: FormData): File | null {
-  const value = formData.get("logo");
-  return value instanceof File ? value : null;
 }
 
 function revalidate(id?: string) {
@@ -45,9 +41,11 @@ export async function createPartner(formData: FormData) {
     redirect("/admin/partners/new?error=validation");
   }
 
-  const upload = await saveImageUpload(logoField(formData), "partners", {
-    required: true,
-  });
+  const upload = await saveImageUpload(
+    uploadSourceFromForm(formData, "logo"),
+    "partners",
+    { required: true },
+  );
   if (!upload.ok) {
     redirect(`/admin/partners/new?error=logo-${upload.error}`);
   }
@@ -88,9 +86,9 @@ export async function updatePartner(id: string, formData: FormData) {
     sortOrder: parsed.data.sortOrder,
   };
 
-  const file = logoField(formData);
-  if (file && file.size > 0) {
-    const upload = await saveImageUpload(file, "partners");
+  const source = uploadSourceFromForm(formData, "logo");
+  if (source) {
+    const upload = await saveImageUpload(source, "partners");
     if (!upload.ok) {
       redirect(`/admin/partners/${id}?error=logo-${upload.error}`);
     }

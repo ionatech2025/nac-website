@@ -9,6 +9,7 @@ import { assertAdminSession } from "../../../lib/require-admin";
 import type { ContentStatusValue } from "../../../lib/content-status";
 import { slugify } from "../../../lib/slugify";
 import { deleteMediaIfUnused } from "../../../lib/media-cleanup";
+import { uploadSourceFromForm } from "../../../lib/client-blob-form";
 import { savePdfUpload } from "../../../lib/save-pdf-upload";
 
 const docFields = z.object({
@@ -20,11 +21,6 @@ const docFields = z.object({
 
 function formString(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "");
-}
-
-function fileField(formData: FormData): File | null {
-  const value = formData.get("file");
-  return value instanceof File ? value : null;
 }
 
 async function resolveCategoryId(
@@ -70,7 +66,7 @@ export async function createDocument(formData: FormData) {
     redirect("/admin/documents/new?error=validation");
   }
 
-  const upload = await savePdfUpload(fileField(formData));
+  const upload = await savePdfUpload(uploadSourceFromForm(formData, "file"));
   if (!upload.ok) {
     redirect(`/admin/documents/new?error=pdf-${upload.error}`);
   }
@@ -129,9 +125,9 @@ export async function updateDocument(id: string, formData: FormData) {
   };
 
   let replacedMediaId: string | null = null;
-  const file = fileField(formData);
-  if (file && file.size > 0) {
-    const upload = await savePdfUpload(file);
+  const source = uploadSourceFromForm(formData, "file");
+  if (source) {
+    const upload = await savePdfUpload(source);
     if (!upload.ok) {
       redirect(`/admin/documents/${id}?error=pdf-${upload.error}`);
     }

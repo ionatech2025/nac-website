@@ -59,10 +59,10 @@ export async function createYouthSpace(formData: FormData) {
     redirect("/admin/youth-spaces/new?error=org-duplicate");
   }
 
-  const file = imageField(formData);
+  const source = imageField(formData);
   let imageId: string | undefined;
-  if (file && file.size > 0) {
-    const upload = await saveImageUpload(file, "youth-spaces");
+  if (source) {
+    const upload = await saveImageUpload(source, "youth-spaces");
     if (!upload.ok) redirect(`/admin/youth-spaces/new?error=image-${upload.error}`);
     imageId = upload.mediaId;
     if (data.imageAlt) {
@@ -115,9 +115,9 @@ export async function updateYouthSpace(id: string, formData: FormData) {
   if (!before) redirect("/admin/youth-spaces");
 
   let imageId: string | undefined;
-  const file = imageField(formData);
-  if (file && file.size > 0) {
-    const upload = await saveImageUpload(file, "youth-spaces");
+  const source = imageField(formData);
+  if (source) {
+    const upload = await saveImageUpload(source, "youth-spaces");
     if (!upload.ok) redirect(`/admin/youth-spaces/${id}?error=image-${upload.error}`);
     imageId = upload.mediaId;
   }

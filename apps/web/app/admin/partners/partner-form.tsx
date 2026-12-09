@@ -124,6 +124,7 @@ export function PartnerForm({ partner, error, saved }: Props) {
             <FileDrop
               name="logo"
               accept="image/jpeg,image/png,image/webp"
+              folder="partners"
               required={!isEdit}
               currentUrl={partner?.logo?.url}
               hint={`JPEG, PNG or WebP · up to ${maxMb} MB`}
