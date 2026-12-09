@@ -6,6 +6,7 @@ import { z } from "zod";
 import { prisma } from "@repo/database";
 import { deleteMediaIfUnused } from "../../../lib/media-cleanup";
 import { assertAdminSession } from "../../../lib/require-admin";
+import { uploadSourcesFromForm } from "../../../lib/client-blob-form";
 import { saveImageUpload } from "../../../lib/save-image-upload";
 
 const metaSchema = z.object({
@@ -21,11 +22,9 @@ function revalidate(albumId: string) {
 
 export async function addAlbumImages(albumId: string, formData: FormData) {
   await assertAdminSession();
-  const files = formData
-    .getAll("images")
-    .filter((v): v is File => v instanceof File && v.size > 0);
+  const sources = uploadSourcesFromForm(formData, "images");
 
-  if (files.length === 0) {
+  if (sources.length === 0) {
     redirect(`/admin/albums/${albumId}?error=images-missing`);
   }
 
@@ -33,8 +32,8 @@ export async function addAlbumImages(albumId: string, formData: FormData) {
   let order = existing;
   const createdMediaIds: string[] = [];
 
-  for (const file of files) {
-    const upload = await saveImageUpload(file, "albums");
+  for (const source of sources) {
+    const upload = await saveImageUpload(source, "albums");
     if (!upload.ok) {
       redirect(`/admin/albums/${albumId}?error=image-${upload.error}`);
     }

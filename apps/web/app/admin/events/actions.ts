@@ -11,6 +11,7 @@ import {
   parseKampalaDateTimeLocal,
 } from "../../../lib/kampala-datetime";
 import { slugify } from "../../../lib/slugify";
+import { uploadSourceFromForm } from "../../../lib/client-blob-form";
 import { saveImageUpload } from "../../../lib/save-image-upload";
 
 const fields = z.object({
@@ -26,11 +27,6 @@ const fields = z.object({
 
 function s(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "");
-}
-
-function fileField(formData: FormData): File | null {
-  const value = formData.get("image");
-  return value instanceof File ? value : null;
 }
 
 function parseFields(formData: FormData) {
@@ -67,9 +63,9 @@ export async function createEvent(formData: FormData) {
   }
 
   let imageId: string | null = null;
-  const file = fileField(formData);
-  if (file && file.size > 0) {
-    const upload = await saveImageUpload(file, "events");
+  const source = uploadSourceFromForm(formData, "image");
+  if (source) {
+    const upload = await saveImageUpload(source, "events");
     if (!upload.ok) {
       redirect(`/admin/events/new?error=image-${upload.error}`);
     }
@@ -130,9 +126,9 @@ export async function updateEvent(id: string, formData: FormData) {
     contact: parsed.data.contact || null,
   };
 
-  const file = fileField(formData);
-  if (file && file.size > 0) {
-    const upload = await saveImageUpload(file, "events");
+  const source = uploadSourceFromForm(formData, "image");
+  if (source) {
+    const upload = await saveImageUpload(source, "events");
     if (!upload.ok) {
       redirect(`/admin/events/${id}?error=image-${upload.error}`);
     }

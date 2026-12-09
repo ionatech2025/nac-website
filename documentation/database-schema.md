@@ -16,7 +16,7 @@
 | Publishing          | Most public content uses `ContentStatus`: `DRAFT` | `PUBLISHED` | `ARCHIVED`                                                        |
 | Public reads        | Only `PUBLISHED` (and not archived). Draft/archived never leave the data-access layer to public pages                               |
 | Slugs               | Unique per content type where used; immutable after publish preferred (redirect if changed)                                         |
-| Media               | Files live in object storage. DB stores metadata + public URL (`MediaAsset` or typed attachment rows). **PDF and images max 2.5 MB** |
+| Media               | Files live in object storage (Cloudflare R2 via provider facade). DB stores metadata + URL/key (`MediaAsset`). **Images max 10 MB; PDFs max 5 MB** (presigned client upload) |
 | Soft delete         | Prefer `ARCHIVED` (or inbox archive flags) over hard delete; confirm before hard delete in admin                                    |
 | No revision history | Do not add version tables in v1                                                                                                     |
 | Complaints          | **No** IP, user agent, referrer, cookies, geo, or visitor identifiers — ever                                                        |
@@ -185,7 +185,7 @@ v1: single row. Keep `role` for future multi-user without redesign.
 | storageKey | text | private key/path |
 | fileName | text | |
 | mimeType | text | validate by content on upload |
-| byteSize | int | enforce ≤ 2_621_440 (2.5 MB) for PDFs and images in the upload layer |
+| byteSize | int | enforce ≤ 10 MB images / 5 MB PDFs in the upload layer (`media-limits.ts`) |
 | width, height | int? | images (filled at upload) |
 | altText | text? | |
 | thumbUrl, thumbKey | text? | 480px WebP variant for cards/grids (images only) |
@@ -401,7 +401,7 @@ Reusable for covers, logos, gallery images, PDFs. Public pages use `mediaVariant
 | --- | --- | --- |
 | id | uuid PK | |
 | opportunityId | uuid FK | |
-| mediaId | uuid FK → MediaAsset | PDF only, ≤ 2.5 MB |
+| mediaId | uuid FK → MediaAsset | PDF only, ≤ 5 MB |
 | title | text? | |
 | sortOrder | int | |
 
@@ -585,7 +585,7 @@ Never write analytics for `/admin/*` or complaint routes.
 | Q6 Structure / Reports / Comments   | **Decided — out of v1**                       | No nav-editing or extra report tables                                        |
 | Q7 Password recovery                | **Decided — email**                           | No schema change; Auth.js (or equivalent) email reset                        |
 | Q8 Social                           | **Decided — WhatsApp buttons**                | No feed tables; share/contact is UI + settings URLs                          |
-| Q10 File size cap                   | **Decided — 2.5 MB**                          | Enforced in upload layer via `MediaAsset.byteSize`                           |
+| Q10 File size cap                   | **Updated — images 10 MB, PDFs 5 MB**         | Presigned R2 upload + `media-limits.ts`; originals kept                      |
 | Q11 Opportunity types               | **Partial — Volunteer**                       | Seed `OpportunityType`; document categories still TBD                        |
 
 ---

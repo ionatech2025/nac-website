@@ -8,9 +8,12 @@
     "build": "next build",
     "start": "dotenv -e ../../.env -- next start",
     "lint": "eslint --max-warnings 0",
-    "check-types": "next typegen && tsc --noEmit"
+    "check-types": "next typegen && tsc --noEmit",
+    "migrate:blob-to-r2": "dotenv -e ../../.env -- node ./scripts/migrate-blob-to-r2.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1186.0",
+    "@aws-sdk/s3-request-presigner": "^3.1186.0",
     "@repo/database": "*",
     "@repo/ui": "*",
     "@vercel/blob": "^2.9.0",

@@ -135,6 +135,7 @@ export function FeaturedForm({ concept, error, saved }: Props) {
             <FileDrop
               name="image"
               accept="image/jpeg,image/png,image/webp"
+              folder="featured"
               currentUrl={concept?.image?.url}
               hint={`JPEG, PNG or WebP · up to ${maxMb} MB`}
             />

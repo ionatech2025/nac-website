@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@repo/database";
+import { prisma, resolveMediaUrl } from "@repo/database";
 import { isLikelyBot } from "../../../lib/analytics/should-track";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -20,7 +20,7 @@ export async function GET(
 
   const doc = await prisma.document.findFirst({
     where: { id, status: "PUBLISHED" },
-    select: { media: { select: { url: true } } },
+    select: { media: { select: { url: true, storageKey: true } } },
   });
   if (!doc) {
     return new NextResponse("Not found", { status: 404 });
@@ -33,7 +33,8 @@ export async function GET(
       .catch(() => undefined);
   }
 
-  const target = new URL(doc.media.url, request.url);
+  const href = resolveMediaUrl(doc.media.url, doc.media.storageKey);
+  const target = new URL(href, request.url);
   const response = NextResponse.redirect(target, 302);
   response.headers.set("Cache-Control", "no-store");
   return response;

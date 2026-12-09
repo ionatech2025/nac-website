@@ -1,6 +1,6 @@
 # B7 — Media and file uploads
 
-## AD-B7-01 PDF upload with 2.5 MB cap
+## AD-B7-01 PDF upload with 5 MB cap
 
 | | |
 | --- | --- |
@@ -8,14 +8,14 @@
 | **Requirements** | B7-01, E11-04 |
 
 **As the** Site Admin,  
-**I want** PDF uploads rejected above 2.5 MB on client and server with a clear message,  
-**so that** Hobby request limits are respected and visitors get workable files.
+**I want** PDF uploads rejected above 5 MB on client and server with a clear message,  
+**so that** documents stay usable without hitting Vercel’s request body limit.
 
 ### Acceptance criteria
 
-- [x] Client and server both enforce max **2.5 MB** (`2_621_440` bytes) for PDFs. *(input `accept` + `savePdfUpload`)*
+- [x] Client and server both enforce max **5 MB** for PDFs. *(`MAX_PDF_UPLOAD_BYTES` + `savePdfUpload`)*
 - [x] Clear error when limit exceeded. *(redirect `?error=pdf-size`)*
-- [x] Prefer direct-to-storage upload if body size risk remains. *(Vercel Blob when token set; else local `public/uploads`)*
+- [x] Prefer direct-to-storage upload if body size risk remains. *(browser → presigned PUT via `/api/admin/storage/upload-url` + `FileDrop`; multipart Server Action fallback for `STORAGE_PROVIDER=local`)*
 
 ---
 
@@ -25,17 +25,17 @@
 | --- | --- |
 | **Priority** | P1 |
 | **Requirements** | B7-02, B7-03 |
-| **Note** | Q10 decided: **2.5 MB** for images as well as PDFs.
+| **Note** | Images **10 MB**, PDFs **5 MB**. Presigned client uploads bypass the 4.5 MB function body limit.
 
 **As the** Site Admin,  
-**I want** to upload JPEG/PNG/WebP images with type validation, a 2.5 MB cap, and compression/resize,  
-**so that** galleries and cards stay sharp without huge payloads.
+**I want** to upload JPEG/PNG/WebP images with type validation, a 10 MB cap, and card/gallery variants,  
+**so that** galleries stay sharp without crushing the original.
 
 ### Acceptance criteria
 
-- [x] Allowed image types only; validate by content, not extension alone. *(team photo via `save-image-upload.ts` magic-byte sniff)*
-- [x] Large images resized/compressed before or during upload. *(during: sharp renders 480px `thumb` + 1280px `medium` WebP variants; the original is kept as the master — see AD-B7-03)*
-- [x] Enforce max **2.5 MB** for images (same as PDFs). *(shared `MAX_UPLOAD_BYTES`)*
+- [x] Allowed image types only; validate by content, not extension alone. *(`image-sniff.ts` + `save-image-upload.ts`)*
+- [x] Large images get thumb/medium WebP variants; the **original bytes are kept** as the master.
+- [x] Enforce max **10 MB** for images. *(`MAX_IMAGE_UPLOAD_BYTES`)*
 
 ---
 
@@ -52,14 +52,16 @@
 
 ### Acceptance criteria
 
-- [x] Files in object storage; DB holds metadata + URL only. *(`lib/storage.ts`: Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set, `public/uploads` in local dev; `MediaAsset` stores url, key, name, type, size, dimensions)*
-- [x] Replacing a document keeps the public URL working (P2). *(`/downloads/<documentId>` redirects to the current file and counts human downloads; the old PDF is deleted on replace; admin form shows the link)*
-- [x] Thumbnails/variants generated for gallery and cards (P2). *(`thumbUrl` / `mediumUrl` on `MediaAsset`; `mediaVariantUrl()` + `PUBLIC_IMAGE_SELECT` in `@repo/database` for Dev A; admin album grids use thumbs)*
-- [x] Storage accounts are NAC-owned, administered by iONA. *(no separate account: the Blob store is created inside the same Vercel Hobby project as the site and database, so it is owned by whoever owns that project. Free on Hobby — 1 GB storage, 10 GB transfer, 2,000 writes/month — and Hobby never bills; over the limit, Blob pauses until the 30-day window resets)*
+- [x] Provider-agnostic storage facade in `apps/web/lib/storage/` (`ObjectStorage` + `STORAGE_PROVIDER=r2|local`).
+- [x] Cloudflare R2 via S3 API; public delivery from `STORAGE_PUBLIC_URL` (dev `*.r2.dev`, later `media.nacuganda.org`).
+- [x] Admin uploads use **presigned PUT** when R2 is configured; Server Action creates `MediaAsset` (+ image variants).
+- [x] Replacing a document keeps the public URL working. *(`/downloads/<documentId>` redirects via `resolveMediaUrl`)*
+- [x] Thumbnails/variants for gallery and cards. *(`mediaVariantUrl` rebuilds R2 URLs from keys + `STORAGE_PUBLIC_URL`)*
+- [x] Legacy Vercel Blob URLs in Neon keep working until copied; optional script `apps/web/scripts/migrate-blob-to-r2.mjs`.
 
 ### Implementation notes
 
-- Unused media is cleaned up two ways: immediately when a document PDF, album photo or opportunity attachment is replaced/removed, and by a daily cron (`/api/cron/media-cleanup`, 24 h grace) that sweeps anything no row references — e.g. a replaced team photo.
-- Deletion always re-checks every `MediaAsset` relation first, because optional relations default to `SET NULL` and would silently blank an image elsewhere.
-- Assets uploaded before this change have no variants; `mediaVariantUrl()` falls back to the original.
-- Hobby budget: each image upload is 3 writes (original + 2 variants), each PDF 1 write — roughly 600 image uploads a month within the free 2,000 writes. Deletes are free. Uploads are capped at 2.5 MB, so 1 GB holds several hundred photos with their variants.
+- Unused media cleanup: immediate on replace/remove + daily cron (`/api/cron/media-cleanup`).
+- Deletion re-checks every `MediaAsset` relation first.
+- Hobby/R2: originals + two variants per image when variants are server-written.
+- Migrate existing Blob objects: `dotenv -e .env -- node apps/web/scripts/migrate-blob-to-r2.mjs [--dry-run]` then, after verification, disconnect/delete the Vercel Blob store manually.

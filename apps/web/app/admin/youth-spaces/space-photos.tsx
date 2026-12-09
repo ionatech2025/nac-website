@@ -27,6 +27,7 @@ export function SpacePhotosPanel({ spaceId, images }: { spaceId: string; images:
           <FileDrop
             name="images"
             accept="image/jpeg,image/png,image/webp"
+            folder="youth-spaces"
             multiple
             required
             hint={`JPEG, PNG or WebP · up to ${maxMb} MB each · ${remaining} more allowed`}

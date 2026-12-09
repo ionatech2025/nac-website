@@ -1,18 +1,27 @@
 import { randomUUID } from "node:crypto";
 import { prisma } from "@repo/database";
+import type { ClientObjectRef } from "./client-object-form";
+import { sniffImageMime } from "./image-sniff";
 import { processImage } from "./image-variants";
 import {
   ALLOWED_IMAGE_MIME,
   isAllowedImageMime,
-  MAX_UPLOAD_BYTES,
+  MAX_IMAGE_UPLOAD_BYTES,
 } from "./media-limits";
-import { putObject } from "./storage";
+import { getObjectStorage, putObject } from "./storage";
 
-export type ImageUploadError = "missing" | "type" | "size" | "invalid" | "storage";
+export type ImageUploadError =
+  | "missing"
+  | "type"
+  | "size"
+  | "invalid"
+  | "storage";
 
 export type ImageUploadResult =
   | { ok: true; mediaId: string; url: string }
   | { ok: false; error: ImageUploadError };
+
+export type ImageUploadSource = File | ClientObjectRef;
 
 function extensionFor(mime: string): string {
   if (mime === "image/png") return "png";
@@ -20,85 +29,119 @@ function extensionFor(mime: string): string {
   return "jpg";
 }
 
-async function sniffImageMime(
-  bytes: Uint8Array,
-  declared: string,
-): Promise<string | null> {
-  if (
-    bytes.length >= 3 &&
-    bytes[0] === 0xff &&
-    bytes[1] === 0xd8 &&
-    bytes[2] === 0xff
-  ) {
-    return "image/jpeg";
+function isClientRef(value: ImageUploadSource): value is ClientObjectRef {
+  return !(value instanceof File) && typeof value.url === "string";
+}
+
+async function loadBytes(
+  source: ImageUploadSource,
+): Promise<{
+  bytes: Buffer;
+  fileName: string;
+  declaredType: string;
+  size: number;
+  originalUrl?: string;
+  storageKey?: string;
+}> {
+  if (isClientRef(source)) {
+    const key = source.key.replace(/^\//, "");
+    const storage = getObjectStorage();
+    let bytes: Buffer;
+    if (storage.getObject) {
+      bytes = await storage.getObject(key);
+    } else {
+      const res = await fetch(source.url);
+      if (!res.ok) throw new Error(`object fetch ${res.status}`);
+      bytes = Buffer.from(await res.arrayBuffer());
+    }
+    return {
+      bytes,
+      fileName: source.fileName,
+      declaredType: source.contentType,
+      size: source.size || bytes.byteLength,
+      originalUrl: source.url || storage.publicUrl(key),
+      storageKey: key,
+    };
   }
-  if (
-    bytes.length >= 8 &&
-    bytes[0] === 0x89 &&
-    bytes[1] === 0x50 &&
-    bytes[2] === 0x4e &&
-    bytes[3] === 0x47
-  ) {
-    return "image/png";
-  }
-  if (
-    bytes.length >= 12 &&
-    bytes[0] === 0x52 &&
-    bytes[1] === 0x49 &&
-    bytes[2] === 0x46 &&
-    bytes[3] === 0x46 &&
-    bytes[8] === 0x57 &&
-    bytes[9] === 0x45 &&
-    bytes[10] === 0x42 &&
-    bytes[11] === 0x50
-  ) {
-    return "image/webp";
-  }
-  return isAllowedImageMime(declared) ? declared : null;
+  const bytes = Buffer.from(await source.arrayBuffer());
+  return {
+    bytes,
+    fileName: source.name || "upload.jpg",
+    declaredType: source.type,
+    size: source.size,
+  };
 }
 
 /**
- * Validates and stores an image plus thumb/medium WebP variants; returns a
- * MediaAsset id. Storage backend is chosen in ./storage (Blob or public/uploads).
+ * Validates and stores an image plus thumb/medium WebP variants.
+ * Accepts a multipart File (local) or a ClientObjectRef (presigned upload).
  */
 export async function saveImageUpload(
-  file: File | null,
+  source: ImageUploadSource | null,
   folder: string,
-  options?: { required?: boolean },
+  _options?: { required?: boolean },
 ): Promise<ImageUploadResult> {
-  if (!file || file.size === 0) {
-    return options?.required
-      ? { ok: false, error: "missing" }
-      : { ok: false, error: "missing" };
+  if (!source || (source instanceof File && source.size === 0)) {
+    return { ok: false, error: "missing" };
   }
 
-  if (file.size > MAX_UPLOAD_BYTES) {
+  const size = source instanceof File ? source.size : source.size || 0;
+  if (size > MAX_IMAGE_UPLOAD_BYTES) {
     return { ok: false, error: "size" };
   }
 
-  const bytes = Buffer.from(await file.arrayBuffer());
-  const mime = await sniffImageMime(bytes, file.type);
+  let loaded: Awaited<ReturnType<typeof loadBytes>>;
+  try {
+    loaded = await loadBytes(source);
+  } catch (err) {
+    console.error("[save-image-upload] load", err);
+    return { ok: false, error: "storage" };
+  }
+
+  if (loaded.bytes.byteLength > MAX_IMAGE_UPLOAD_BYTES) {
+    return { ok: false, error: "size" };
+  }
+
+  const mime = sniffImageMime(loaded.bytes, loaded.declaredType);
   if (!mime || !isAllowedImageMime(mime)) {
     return { ok: false, error: "type" };
   }
 
-  const processed = await processImage(bytes);
+  const processed = await processImage(loaded.bytes);
   if (!processed) {
     return { ok: false, error: "invalid" };
   }
 
   const id = randomUUID();
   const ext = extensionFor(mime);
-  const fileName = file.name || `upload.${ext}`;
+  const fileName = loaded.fileName || `upload.${ext}`;
 
-  let original: Awaited<ReturnType<typeof putObject>>;
+  let originalUrl = loaded.originalUrl;
+  let originalKey = loaded.storageKey;
   let thumb: Awaited<ReturnType<typeof putObject>>;
   let medium: Awaited<ReturnType<typeof putObject>>;
+
   try {
-    [original, thumb, medium] = await Promise.all([
-      putObject(`${folder}/${id}.${ext}`, bytes, mime),
-      putObject(`${folder}/${id}-thumb.webp`, processed.variants.thumb, "image/webp"),
-      putObject(`${folder}/${id}-medium.webp`, processed.variants.medium, "image/webp"),
+    if (!originalUrl || !originalKey) {
+      const original = await putObject(
+        `${folder}/${id}.${ext}`,
+        loaded.bytes,
+        mime,
+      );
+      originalUrl = original.url;
+      originalKey = original.key;
+    }
+    [thumb, medium] = await Promise.all([
+      putObject(
+        `${folder}/${id}-thumb.webp`,
+        processed.variants.thumb,
+        "image/webp",
+      ),
+      putObject(
+        `${folder}/${id}-medium.webp`,
+        processed.variants.medium,
+        "image/webp",
+      ),
     ]);
   } catch (err) {
     console.error("[save-image-upload]", err);
@@ -107,11 +150,11 @@ export async function saveImageUpload(
 
   const media = await prisma.mediaAsset.create({
     data: {
-      url: original.url,
-      storageKey: original.key,
+      url: originalUrl,
+      storageKey: originalKey,
       fileName,
       mimeType: mime,
-      byteSize: bytes.byteLength,
+      byteSize: loaded.bytes.byteLength,
       width: processed.width,
       height: processed.height,
       thumbUrl: thumb.url,
@@ -130,13 +173,13 @@ export function imageUploadErrorMessage(error: ImageUploadError): string {
     case "missing":
       return "A profile image is required.";
     case "size":
-      return `Image must be ${MAX_UPLOAD_BYTES / (1024 * 1024)} MB or smaller.`;
+      return `Image must be ${MAX_IMAGE_UPLOAD_BYTES / (1024 * 1024)} MB or smaller.`;
     case "type":
       return `Use JPEG, PNG, or WebP only (${ALLOWED_IMAGE_MIME.join(", ")}).`;
     case "invalid":
       return "That image file looks damaged and could not be read.";
     case "storage":
-      return "File storage is not configured on this server. An admin needs to connect Vercel Blob (BLOB_READ_WRITE_TOKEN), then try again.";
+      return "File storage is not configured. Set STORAGE_PROVIDER=r2 with R2 credentials and STORAGE_PUBLIC_URL, then try again.";
     default:
       return "Could not upload the image.";
   }

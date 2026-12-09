@@ -35,6 +35,7 @@ export function AlbumImagesPanel({
         <FileDrop
           name="images"
           accept="image/jpeg,image/png,image/webp"
+          folder="albums"
           multiple
           required
           hint={`JPEG, PNG or WebP · up to ${maxMb} MB each`}

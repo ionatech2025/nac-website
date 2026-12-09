@@ -19,7 +19,16 @@ export async function listPublishedOpportunities(limit = 100) {
       type: true,
       attachments: {
         orderBy: { sortOrder: "asc" },
-        include: { media: { select: { url: true, fileName: true, byteSize: true } } },
+        include: {
+          media: {
+            select: {
+              url: true,
+              storageKey: true,
+              fileName: true,
+              byteSize: true,
+            },
+          },
+        },
       },
     },
   });
@@ -39,7 +48,16 @@ export async function getPublishedOpportunityBySlug(slug: string) {
       type: true,
       attachments: {
         orderBy: { sortOrder: "asc" },
-        include: { media: { select: { url: true, fileName: true, byteSize: true } } },
+        include: {
+          media: {
+            select: {
+              url: true,
+              storageKey: true,
+              fileName: true,
+              byteSize: true,
+            },
+          },
+        },
       },
     },
   });

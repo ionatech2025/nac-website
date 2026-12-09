@@ -9,10 +9,8 @@ const COMPLAINT_HEADERS = [
 ];
 
 /**
- * Exact Vercel Blob store host for next/image.
- * Prefer BLOB_STORE_ID (injected when Blob is connected on Vercel).
- * Else parse BLOB_READ_WRITE_TOKEN (`vercel_blob_rw_<STORE>_…`).
- * Do not use `*.public.blob…` — pin the store hostname.
+ * Exact Vercel Blob store host for next/image (legacy assets still in Neon).
+ * Prefer BLOB_STORE_ID; else parse BLOB_READ_WRITE_TOKEN.
  */
 function blobStoreHostname() {
   const fromEnv = process.env.BLOB_STORE_ID?.trim();
@@ -23,11 +21,23 @@ function blobStoreHostname() {
   return storeId ? `${storeId}.public.blob.vercel-storage.com` : null;
 }
 
-/** Production store hostname (public; not a secret). Kept so builds without env still optimize. */
+function storagePublicHostname() {
+  const raw = process.env.STORAGE_PUBLIC_URL?.trim();
+  if (!raw) return null;
+  try {
+    return new URL(raw).hostname;
+  } catch {
+    return null;
+  }
+}
+
+/** Production Blob hostname kept so builds without env still allow legacy images. */
 const KNOWN_BLOB_HOST = "zigpe2yytjh8hrnm.public.blob.vercel-storage.com";
 
-const blobHosts = new Set(
-  [KNOWN_BLOB_HOST, blobStoreHostname()].filter(Boolean),
+const remoteHosts = new Set(
+  [KNOWN_BLOB_HOST, blobStoreHostname(), storagePublicHostname()].filter(
+    Boolean,
+  ),
 );
 
 /** @type {import('next').NextConfig} */
@@ -44,25 +54,23 @@ const nextConfig = {
         hostname: "nacuganda.org",
         pathname: "/sites/default/files/**",
       },
-      ...[...blobHosts].map((hostname) => ({
+      ...[...remoteHosts].map((hostname) => ({
         protocol: "https",
         hostname,
         pathname: "/**",
       })),
     ],
   },
-  // bodySizeLimit stays under experimental even though Server Actions are stable (Next 16).
   experimental: {
     serverActions: {
-      bodySizeLimit: "3mb", // ≥ MAX_UPLOAD_BYTES (2.5 MB) + multipart overhead (ISSUE-003)
+      // Fallback for local multipart when presigned R2 upload is unavailable.
+      bodySizeLimit: "3mb",
     },
   },
   async redirects() {
     return LEGACY_REDIRECTS;
   },
   async headers() {
-    // Later rules win for the same header, so the stricter complaint
-    // Referrer-Policy overrides the site-wide one.
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
       { source: "/:path(.*complaint.*)", headers: COMPLAINT_HEADERS },

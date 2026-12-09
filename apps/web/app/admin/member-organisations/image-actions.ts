@@ -6,6 +6,7 @@ import { z } from "zod";
 import { prisma } from "@repo/database";
 import { deleteMediaIfUnused } from "../../../lib/media-cleanup";
 import { assertAdminSession } from "../../../lib/require-admin";
+import { uploadSourcesFromForm } from "../../../lib/client-blob-form";
 import { saveImageUpload } from "../../../lib/save-image-upload";
 import { MAX_ORG_PHOTOS } from "./limits";
 
@@ -27,23 +28,21 @@ async function done(organisationId: string, query = "saved=1"): Promise<never> {
 
 export async function addOrganisationPhotos(organisationId: string, formData: FormData) {
   await assertAdminSession();
-  const files = formData
-    .getAll("images")
-    .filter((v): v is File => v instanceof File && v.size > 0);
-  if (files.length === 0) {
+  const sources = uploadSourcesFromForm(formData, "images");
+  if (sources.length === 0) {
     redirect(`/admin/member-organisations/${organisationId}?error=images-missing`);
   }
 
   const existing = await prisma.memberOrganisationImage.count({
     where: { organisationId },
   });
-  if (existing + files.length > MAX_ORG_PHOTOS) {
+  if (existing + sources.length > MAX_ORG_PHOTOS) {
     redirect(`/admin/member-organisations/${organisationId}?error=photos-max`);
   }
 
   let order = existing;
-  for (const file of files) {
-    const upload = await saveImageUpload(file, "member-organisations");
+  for (const source of sources) {
+    const upload = await saveImageUpload(source, "member-organisations");
     if (!upload.ok) {
       redirect(`/admin/member-organisations/${organisationId}?error=image-${upload.error}`);
     }

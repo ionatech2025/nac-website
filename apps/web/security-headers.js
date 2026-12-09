@@ -4,21 +4,48 @@
  * The CSP allows 'unsafe-inline' scripts because Next.js injects inline
  * hydration scripts; moving to nonces would force every page to render
  * dynamically. Everything else is locked to our own origin plus the few
- * hosts we actually use (Vercel Blob for uploads, YouTube/Vimeo embeds,
- * Google Maps embeds).
+ * hosts we actually use (object storage, legacy Vercel Blob, YouTube/Vimeo,
+ * Google Maps).
  */
 const isDev = process.env.NODE_ENV !== "production";
 
 const BLOB = "https://*.public.blob.vercel-storage.com";
 
+function originOf(raw) {
+  const trimmed = raw?.trim();
+  if (!trimmed) return null;
+  try {
+    return new URL(trimmed).origin;
+  } catch {
+    return null;
+  }
+}
+
+function r2UploadOrigin() {
+  const endpoint = process.env.R2_ENDPOINT?.trim();
+  if (endpoint && !endpoint.includes(".r2.dev")) {
+    return originOf(endpoint);
+  }
+  const accountId = process.env.R2_ACCOUNT_ID?.trim();
+  return accountId ? `https://${accountId}.r2.cloudflarestorage.com` : null;
+}
+
+const storagePublicOrigin = originOf(process.env.STORAGE_PUBLIC_URL);
+const uploadOrigin = r2UploadOrigin();
+
+const mediaHosts = [BLOB, storagePublicOrigin].filter(Boolean).join(" ");
+const connectHosts = ["'self'", uploadOrigin, isDev ? "ws: wss:" : null]
+  .filter(Boolean)
+  .join(" ");
+
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${BLOB} https://i.ytimg.com https://img.youtube.com https://i.vimeocdn.com`,
+  `img-src 'self' data: blob: ${mediaHosts} https://i.ytimg.com https://img.youtube.com https://i.vimeocdn.com`,
   "font-src 'self' data:",
-  `media-src 'self' ${BLOB}`,
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  `media-src 'self' ${mediaHosts}`,
+  `connect-src ${connectHosts}`,
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://www.google.com https://maps.google.com",
   "frame-ancestors 'none'",
   "form-action 'self'",

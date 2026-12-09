@@ -123,6 +123,7 @@ export function TeamForm({ member, error, saved }: Props) {
             <FileDrop
               name="photo"
               accept="image/jpeg,image/png,image/webp"
+              folder="team"
               required={!isEdit}
               currentUrl={member?.photo?.url}
               hint={`JPEG, PNG or WebP · up to ${maxMb} MB`}

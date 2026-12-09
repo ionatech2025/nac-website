@@ -8,6 +8,7 @@ import { prisma } from "@repo/database";
 import { assertAdminSession } from "../../../lib/require-admin";
 import type { ContentStatusValue } from "../../../lib/content-status";
 import { slugify } from "../../../lib/slugify";
+import { uploadSourceFromForm } from "../../../lib/client-blob-form";
 import { saveImageUpload } from "../../../lib/save-image-upload";
 
 const articleFields = z.object({
@@ -22,11 +23,6 @@ const articleFields = z.object({
 
 function formString(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "");
-}
-
-function fileField(formData: FormData, key: string): File | null {
-  const value = formData.get(key);
-  return value instanceof File ? value : null;
 }
 
 function parseFields(formData: FormData) {
@@ -63,17 +59,19 @@ export async function createArticle(formData: FormData) {
     redirect("/admin/articles/new?error=validation");
   }
 
-  const cover = await saveImageUpload(fileField(formData, "coverImage"), "articles", {
-    required: true,
-  });
+  const cover = await saveImageUpload(
+    uploadSourceFromForm(formData, "coverImage"),
+    "articles",
+    { required: true },
+  );
   if (!cover.ok) {
     redirect(`/admin/articles/new?error=cover-${cover.error}`);
   }
 
   let ogImageId: string | undefined;
-  const ogFile = fileField(formData, "ogImage");
-  if (ogFile && ogFile.size > 0) {
-    const og = await saveImageUpload(ogFile, "articles-og");
+  const ogSource = uploadSourceFromForm(formData, "ogImage");
+  if (ogSource) {
+    const og = await saveImageUpload(ogSource, "articles-og");
     if (!og.ok) {
       redirect(`/admin/articles/new?error=og-${og.error}`);
     }
@@ -126,18 +124,18 @@ export async function updateArticle(id: string, formData: FormData) {
     seoDescription: parsed.data.seoDescription || null,
   };
 
-  const coverFile = fileField(formData, "coverImage");
-  if (coverFile && coverFile.size > 0) {
-    const cover = await saveImageUpload(coverFile, "articles");
+  const coverSource = uploadSourceFromForm(formData, "coverImage");
+  if (coverSource) {
+    const cover = await saveImageUpload(coverSource, "articles");
     if (!cover.ok) {
       redirect(`/admin/articles/${id}?error=cover-${cover.error}`);
     }
     data.coverImageId = cover.mediaId;
   }
 
-  const ogFile = fileField(formData, "ogImage");
-  if (ogFile && ogFile.size > 0) {
-    const og = await saveImageUpload(ogFile, "articles-og");
+  const ogSource = uploadSourceFromForm(formData, "ogImage");
+  if (ogSource) {
+    const og = await saveImageUpload(ogSource, "articles-og");
     if (!og.ok) {
       redirect(`/admin/articles/${id}?error=og-${og.error}`);
     }

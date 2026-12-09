@@ -139,6 +139,7 @@ export function ArticleForm({ article, error, saved }: Props) {
             <FileDrop
               name="coverImage"
               accept={IMAGE_TYPES}
+              folder="articles"
               required={!isEdit}
               currentUrl={article?.coverImage?.url}
               hint={hint}
@@ -169,6 +170,7 @@ export function ArticleForm({ article, error, saved }: Props) {
             <FileDrop
               name="ogImage"
               accept={IMAGE_TYPES}
+              folder="articles-og"
               currentUrl={article?.ogImage?.url}
               hint={`${hint} · 1200×630 recommended`}
             />

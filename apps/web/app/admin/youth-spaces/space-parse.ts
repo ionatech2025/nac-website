@@ -1,7 +1,9 @@
 import { z } from "zod";
+import { uploadSourceFromForm } from "../../../lib/client-blob-form";
 import { parseOptionalHref } from "../../../lib/cms-link";
 import { richText } from "../../../lib/rich-text";
 import { slugify } from "../../../lib/slugify";
+import type { ImageUploadSource } from "../../../lib/save-image-upload";
 
 export const spaceFields = z.object({
   name: z.string().trim().min(1).max(160),
@@ -55,7 +57,6 @@ export function parseSpace(formData: FormData) {
   };
 }
 
-export function imageField(formData: FormData): File | null {
-  const value = formData.get("image");
-  return value instanceof File ? value : null;
+export function imageField(formData: FormData): ImageUploadSource | null {
+  return uploadSourceFromForm(formData, "image");
 }

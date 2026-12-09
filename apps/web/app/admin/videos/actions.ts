@@ -7,6 +7,7 @@ import { prisma } from "@repo/database";
 import type { ContentStatusValue } from "../../../lib/content-status";
 import { optionalRichText } from "../../../lib/rich-text";
 import { assertAdminSession } from "../../../lib/require-admin";
+import { uploadSourceFromForm } from "../../../lib/client-blob-form";
 import { saveImageUpload } from "../../../lib/save-image-upload";
 import { parseVideoUrl } from "../../../lib/video-provider";
 
@@ -19,11 +20,6 @@ const fields = z.object({
 
 function s(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "");
-}
-
-function fileField(formData: FormData): File | null {
-  const value = formData.get("thumbnail");
-  return value instanceof File ? value : null;
 }
 
 async function hubSlug(hubId: string | null | undefined): Promise<string | null> {
@@ -81,9 +77,9 @@ export async function createVideo(formData: FormData) {
   }
 
   let thumbnailMediaId: string | null = null;
-  const file = fileField(formData);
-  if (file && file.size > 0) {
-    const upload = await saveImageUpload(file, "videos");
+  const source = uploadSourceFromForm(formData, "thumbnail");
+  if (source) {
+    const upload = await saveImageUpload(source, "videos");
     if (!upload.ok) redirect(`/admin/videos/new?error=image-${upload.error}`);
     thumbnailMediaId = upload.mediaId;
   }
@@ -140,9 +136,9 @@ export async function updateVideo(id: string, formData: FormData) {
     hubId: data.hubId,
   };
 
-  const file = fileField(formData);
-  if (file && file.size > 0) {
-    const upload = await saveImageUpload(file, "videos");
+  const source = uploadSourceFromForm(formData, "thumbnail");
+  if (source) {
+    const upload = await saveImageUpload(source, "videos");
     if (!upload.ok) redirect(`/admin/videos/${id}?error=image-${upload.error}`);
     update.thumbnailMediaId = upload.mediaId;
   }

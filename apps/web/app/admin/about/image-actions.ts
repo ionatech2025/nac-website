@@ -6,6 +6,7 @@ import { z } from "zod";
 import { ensureAboutPage, prisma } from "@repo/database";
 import { deleteMediaIfUnused } from "../../../lib/media-cleanup";
 import { assertAdminSession } from "../../../lib/require-admin";
+import { uploadSourcesFromForm } from "../../../lib/client-blob-form";
 import { saveImageUpload } from "../../../lib/save-image-upload";
 import { MAX_ABOUT_PHOTOS } from "./limits";
 
@@ -25,19 +26,17 @@ async function done(query = "saved=1"): Promise<never> {
 export async function addAboutPhotos(formData: FormData) {
   await assertAdminSession();
   await ensureAboutPage();
-  const files = formData
-    .getAll("images")
-    .filter((v): v is File => v instanceof File && v.size > 0);
-  if (files.length === 0) redirect("/admin/about?error=images-missing");
+  const sources = uploadSourcesFromForm(formData, "images");
+  if (sources.length === 0) redirect("/admin/about?error=images-missing");
 
   const existing = await prisma.aboutPageImage.count({ where: { aboutPageId: ABOUT_ID } });
-  if (existing + files.length > MAX_ABOUT_PHOTOS) {
+  if (existing + sources.length > MAX_ABOUT_PHOTOS) {
     redirect("/admin/about?error=photos-max");
   }
 
   let order = existing;
-  for (const file of files) {
-    const upload = await saveImageUpload(file, "about");
+  for (const source of sources) {
+    const upload = await saveImageUpload(source, "about");
     if (!upload.ok) redirect(`/admin/about?error=image-${upload.error}`);
     await prisma.aboutPageImage.create({
       data: { aboutPageId: ABOUT_ID, mediaId: upload.mediaId, sortOrder: order },

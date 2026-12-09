@@ -1,6 +1,6 @@
-import { MAX_UPLOAD_BYTES } from "../../../lib/media-limits";
-
-const MB = MAX_UPLOAD_BYTES / (1024 * 1024);
+import {
+  maxUploadMbLabel,
+} from "../../../lib/media-limits";
 
 export const SUPPORT_CONTACTS = [
   { label: "iONA support", email: "support@ionatec.com" },
@@ -34,8 +34,9 @@ export const HELP_TOPICS: HelpTopic[] = [
     id: "images",
     title: "Images and PDFs",
     points: [
-      `Images: JPEG, PNG or WebP, up to ${MB} MB each. Smaller versions for cards and galleries are made automatically.`,
-      `PDFs: up to ${MB} MB. Compress large reports before uploading.`,
+      `Images: JPEG, PNG or WebP, up to ${maxUploadMbLabel("image")} MB each. The original is kept; smaller card/gallery versions are made automatically.`,
+      `PDFs: up to ${maxUploadMbLabel("pdf")} MB. Compress larger reports before uploading.`,
+      "Files upload straight to cloud storage from your browser (Cloudflare R2 when configured).",
       "Always fill in alt text on photos — describe what the photo shows for visitors using screen readers.",
       "Replacing a download keeps its public link working, so links you already shared don't break.",
     ],

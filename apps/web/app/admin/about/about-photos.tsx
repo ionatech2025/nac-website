@@ -27,6 +27,7 @@ export function AboutPhotosPanel({ images }: { images: AboutPhoto[] }) {
           <FileDrop
             name="images"
             accept="image/jpeg,image/png,image/webp"
+            folder="about"
             multiple
             required
             hint={`JPEG, PNG or WebP · up to ${maxMb} MB each · ${remaining} more allowed`}
