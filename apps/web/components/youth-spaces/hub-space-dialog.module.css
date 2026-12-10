@@ -13,8 +13,8 @@
 
 .card {
   position: relative;
-  width: min(52rem, 100%);
-  max-height: min(88vh, 42rem);
+  width: min(64rem, 100%);
+  max-height: min(90vh, 46rem);
   overflow: auto;
   background: #fff;
   border: 1px solid rgb(232 111 18 / 0.14);
@@ -99,16 +99,21 @@
 }
 
 .media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
   background: var(--nac-surface);
-  aspect-ratio: 4 / 5;
+  padding: 0.75rem;
   border-radius: 1.35rem 1.35rem 0 0;
 }
 
 .image {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  max-height: min(52vh, 26rem);
+  object-fit: contain;
+  border-radius: 0.75rem;
   display: block;
 }
 
@@ -194,13 +199,17 @@
 
 @media (min-width: 800px) {
   .grid {
-    grid-template-columns: minmax(13rem, 0.9fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(22rem, 1.3fr) minmax(0, 1fr);
   }
 
   .media {
-    aspect-ratio: auto;
     min-height: 100%;
+    padding: 1rem;
     border-radius: 1.35rem 0 0 1.35rem;
+  }
+
+  .image {
+    max-height: min(82vh, 42rem);
   }
 
   .copy {

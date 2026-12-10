@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@repo/database";
@@ -21,6 +22,7 @@ function s(formData: FormData, key: string): string {
 
 function revalidate(id?: string) {
   revalidatePath("/admin/partners");
+  revalidateSite();
   if (id) revalidatePath(`/admin/partners/${id}`);
 }
 

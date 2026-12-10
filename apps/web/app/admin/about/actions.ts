@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { ensureAboutPage, prisma } from "@repo/database";
@@ -51,6 +52,7 @@ export async function saveAboutPage(formData: FormData) {
   });
 
   revalidatePath("/admin/about");
+  revalidateSite();
   revalidatePath("/about");
   redirect("/admin/about?saved=1");
 }

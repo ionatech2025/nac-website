@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@repo/database";
@@ -21,6 +22,7 @@ async function done(organisationId: string, query = "saved=1"): Promise<never> {
     select: { slug: true },
   });
   revalidatePath(`/admin/member-organisations/${organisationId}`);
+  revalidateSite();
   revalidatePath("/member-organisations");
   if (org) revalidatePath(`/member-organisations/${org.slug}`);
   redirect(`/admin/member-organisations/${organisationId}?${query}`);

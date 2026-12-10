@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { loadStarterYouthSpaces, prisma } from "@repo/database";
 import { deleteMediaIfUnused } from "../../../lib/media-cleanup";
@@ -19,6 +20,7 @@ function isUniqueViolation(err: unknown): boolean {
 
 async function revalidateSpace(id: string, hubSlug?: string | null) {
   revalidatePath("/admin/youth-spaces");
+  revalidateSite();
   revalidatePath(`/admin/youth-spaces/${id}`);
   revalidatePath("/youth-spaces");
   if (hubSlug) revalidatePath(`/youth-spaces/${hubSlug}`);
@@ -168,5 +170,6 @@ export async function loadStarterSpaces() {
   await assertAdminSession();
   const result = await loadStarterYouthSpaces(prisma);
   revalidatePath("/admin/youth-spaces");
+  revalidateSite();
   redirect(`/admin/youth-spaces?done=starter-${result.spaces}`);
 }

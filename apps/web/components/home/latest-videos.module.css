@@ -1,7 +1,21 @@
+.headerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.row {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+
 .list {
   display: grid;
   gap: 1.75rem;
   list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .item {
@@ -39,7 +53,37 @@
   line-height: 1.5;
 }
 
+.moreArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--nac-green-deep);
+  background: #fff;
+  color: var(--nac-green-deep);
+  text-decoration: none;
+  box-shadow: 0 8px 20px -12px rgb(0 0 0 / 0.25);
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.moreArrow:hover,
+.moreArrow:focus-visible {
+  background: var(--nac-green-deep);
+  color: #fff;
+  transform: translateX(3px);
+}
+
 @media (min-width: 900px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
   .list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

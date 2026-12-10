@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@repo/database";
@@ -38,7 +39,7 @@ async function revalidateVideo(
 ) {
   revalidatePath("/admin/videos");
   if (id) revalidatePath(`/admin/videos/${id}`);
-  revalidatePath("/videos");
+  revalidatePath("/galleries/videos");
   if (hubSlugNow) revalidatePath(`/youth-spaces/${hubSlugNow}`);
   if (previousHubSlug && previousHubSlug !== hubSlugNow) {
     revalidatePath(`/youth-spaces/${previousHubSlug}`);

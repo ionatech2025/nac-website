@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@repo/database";
@@ -17,6 +18,7 @@ const metaSchema = z.object({
 
 function revalidate(albumId: string) {
   revalidatePath("/admin/albums");
+  revalidateSite();
   revalidatePath(`/admin/albums/${albumId}`);
 }
 
