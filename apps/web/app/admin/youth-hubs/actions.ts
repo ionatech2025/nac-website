@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { loadStarterYouthHubs, prisma } from "@repo/database";
@@ -27,6 +28,7 @@ function isUniqueViolation(err: unknown): boolean {
 
 function revalidate(id?: string, slug?: string | null, previousSlug?: string | null) {
   revalidatePath("/admin/youth-hubs");
+  revalidateSite();
   if (id) revalidatePath(`/admin/youth-hubs/${id}`);
   revalidatePath("/youth-spaces");
   if (slug) revalidatePath(`/youth-spaces/${slug}`);

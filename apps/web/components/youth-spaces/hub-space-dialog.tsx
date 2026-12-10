@@ -63,10 +63,10 @@ export function HubSpaceDialog({
               <Image
                 src={image.url}
                 alt={image.altText}
-                width={720}
-                height={900}
+                width={1080}
+                height={1080}
                 className={styles.image}
-                sizes="(max-width: 800px) 100vw, 280px"
+                sizes="(max-width: 800px) 100vw, 560px"
                 priority
               />
             </div>

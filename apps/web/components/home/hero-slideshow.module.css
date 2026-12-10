@@ -36,11 +36,11 @@
   background:
     linear-gradient(
       180deg,
-      rgb(8 28 20 / 0.25) 0%,
-      rgb(8 28 20 / 0.45) 45%,
-      rgb(8 28 20 / 0.82) 100%
+      rgb(8 28 20 / 0.04) 0%,
+      rgb(8 28 20 / 0.14) 50%,
+      rgb(8 28 20 / 0.58) 100%
     ),
-    linear-gradient(90deg, rgb(8 28 20 / 0.55), transparent 55%);
+    linear-gradient(90deg, rgb(8 28 20 / 0.34), transparent 48%);
   pointer-events: none;
 }
 
@@ -62,7 +62,8 @@
   font-weight: 750;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.9;
+  opacity: 0.94;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.45);
 }
 
 .brand {
@@ -74,7 +75,7 @@
   letter-spacing: -0.04em;
   line-height: 0.95;
   text-wrap: balance;
-  text-shadow: 0 10px 40px rgb(0 0 0 / 0.28);
+  text-shadow: 0 4px 28px rgb(0 0 0 / 0.45);
 }
 
 .support {
@@ -82,7 +83,8 @@
   max-width: 34rem;
   font-size: clamp(1.05rem, 2.2vw, 1.28rem);
   line-height: 1.55;
-  opacity: 0.95;
+  opacity: 0.96;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 0.45);
 }
 
 .ctas {

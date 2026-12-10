@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { optionalRichText } from "../../../lib/rich-text";
@@ -25,6 +26,7 @@ async function setStatus(id: string, status: ContentStatusValue) {
   await assertAdminSession();
   await prisma.teamMember.update({ where: { id }, data: { status } });
   revalidatePath("/admin/team");
+  revalidateSite();
   revalidatePath(`/admin/team/${id}`);
 }
 
@@ -61,6 +63,7 @@ export async function createTeamMember(formData: FormData) {
   });
 
   revalidatePath("/admin/team");
+  revalidateSite();
   redirect(`/admin/team/${member.id}`);
 }
 
@@ -98,6 +101,7 @@ export async function updateTeamMember(id: string, formData: FormData) {
   });
 
   revalidatePath("/admin/team");
+  revalidateSite();
   revalidatePath(`/admin/team/${id}`);
   redirect(`/admin/team/${id}?saved=1`);
 }

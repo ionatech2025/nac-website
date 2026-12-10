@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { richText } from "../../../lib/rich-text";
@@ -89,6 +90,7 @@ export async function createEvent(formData: FormData) {
   });
 
   revalidatePath("/admin/events");
+  revalidateSite();
   redirect(`/admin/events/${event.id}`);
 }
 
@@ -137,6 +139,7 @@ export async function updateEvent(id: string, formData: FormData) {
 
   await prisma.event.update({ where: { id }, data });
   revalidatePath("/admin/events");
+  revalidateSite();
   revalidatePath(`/admin/events/${id}`);
   redirect(`/admin/events/${id}?saved=1`);
 }
@@ -145,6 +148,7 @@ export async function publishEvent(id: string) {
   await assertAdminSession();
   await prisma.event.update({ where: { id }, data: { status: "PUBLISHED" } });
   revalidatePath("/admin/events");
+  revalidateSite();
   redirect(`/admin/events/${id}?saved=1`);
 }
 
@@ -152,6 +156,7 @@ export async function unpublishEvent(id: string) {
   await assertAdminSession();
   await prisma.event.update({ where: { id }, data: { status: "DRAFT" } });
   revalidatePath("/admin/events");
+  revalidateSite();
   redirect(`/admin/events/${id}?saved=1`);
 }
 
@@ -159,6 +164,7 @@ export async function cancelEvent(id: string) {
   await assertAdminSession();
   await prisma.event.update({ where: { id }, data: { status: "CANCELLED" } });
   revalidatePath("/admin/events");
+  revalidateSite();
   redirect(`/admin/events/${id}?saved=1`);
 }
 
@@ -166,5 +172,6 @@ export async function archiveEvent(id: string) {
   await assertAdminSession();
   await prisma.event.update({ where: { id }, data: { status: "ARCHIVED" } });
   revalidatePath("/admin/events");
+  revalidateSite();
   redirect("/admin/events");
 }

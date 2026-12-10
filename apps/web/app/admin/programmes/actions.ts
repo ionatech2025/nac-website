@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { richText, sanitizeRichText } from "../../../lib/rich-text";
@@ -36,6 +37,7 @@ function parseStrategies(formData: FormData) {
 
 async function revalidateProgrammePublic(id: string) {
   revalidatePath("/admin/programmes");
+  revalidateSite();
   revalidatePath(`/admin/programmes/${id}`);
   revalidatePath("/programmes");
   const programme = await prisma.programme.findUnique({

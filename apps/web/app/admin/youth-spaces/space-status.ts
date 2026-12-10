@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { prisma } from "@repo/database";
 import type { ContentStatusValue } from "../../../lib/content-status";
@@ -8,6 +9,7 @@ import { assertAdminSession } from "../../../lib/require-admin";
 
 async function revalidateSpace(id: string, hubSlug?: string | null) {
   revalidatePath("/admin/youth-spaces");
+  revalidateSite();
   revalidatePath(`/admin/youth-spaces/${id}`);
   revalidatePath("/youth-spaces");
   if (hubSlug) revalidatePath(`/youth-spaces/${hubSlug}`);

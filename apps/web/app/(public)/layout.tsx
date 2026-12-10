@@ -5,6 +5,11 @@ import { getPrimaryNav } from "@/lib/navigation";
 import { getSiteSettings } from "@/lib/site-settings";
 import styles from "./public.module.css";
 
+// Safety net: even if an admin write misses an on-demand purge, public pages
+// regenerate at most once a minute. On-demand purges (revalidateSite) make
+// normal changes visible immediately.
+export const revalidate = 60;
+
 export default async function PublicLayout({
   children,
 }: {

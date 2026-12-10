@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@repo/database";
@@ -30,6 +31,7 @@ function parseFields(formData: FormData) {
 
 function revalidateAlbum(id?: string) {
   revalidatePath("/admin/albums");
+  revalidateSite();
   if (id) revalidatePath(`/admin/albums/${id}`);
 }
 

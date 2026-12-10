@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@repo/database";
@@ -21,6 +22,7 @@ async function done(spaceId: string, query = "saved=1"): Promise<never> {
     select: { slug: true },
   });
   revalidatePath(`/admin/youth-spaces/${spaceId}`);
+  revalidateSite();
   revalidatePath("/youth-spaces");
   if (space) revalidatePath(`/youth-spaces/${space.slug}`);
   redirect(`/admin/youth-spaces/${spaceId}?${query}`);

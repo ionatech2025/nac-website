@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { optionalRichText } from "../../../lib/rich-text";
@@ -51,6 +52,7 @@ async function setStatus(id: string, status: ContentStatusValue) {
     },
   });
   revalidatePath("/admin/documents");
+  revalidateSite();
   revalidatePath(`/admin/documents/${id}`);
 }
 
@@ -90,6 +92,7 @@ export async function createDocument(formData: FormData) {
   });
 
   revalidatePath("/admin/documents");
+  revalidateSite();
   redirect(`/admin/documents/${doc.id}`);
 }
 
@@ -144,6 +147,7 @@ export async function updateDocument(id: string, formData: FormData) {
   await prisma.document.update({ where: { id }, data });
   await deleteMediaIfUnused([replacedMediaId]);
   revalidatePath("/admin/documents");
+  revalidateSite();
   revalidatePath(`/admin/documents/${id}`);
   redirect(`/admin/documents/${id}?saved=1`);
 }
@@ -160,6 +164,7 @@ export async function unpublishDocument(id: string) {
     data: { status: "DRAFT" },
   });
   revalidatePath("/admin/documents");
+  revalidateSite();
   revalidatePath(`/admin/documents/${id}`);
   redirect(`/admin/documents/${id}?saved=1`);
 }

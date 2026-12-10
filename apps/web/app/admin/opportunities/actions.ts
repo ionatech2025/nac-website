@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { prisma } from "@repo/database";
 import { deleteMediaIfUnused } from "../../../lib/media-cleanup";
@@ -45,6 +46,7 @@ export async function createOpportunity(formData: FormData) {
     redirect(`/admin/opportunities/${opp.id}?error=pdf-${attachError}`);
   }
   revalidatePath("/admin/opportunities");
+  revalidateSite();
   revalidatePath("/opportunities");
   redirect(`/admin/opportunities/${opp.id}`);
 }
@@ -81,6 +83,7 @@ export async function updateOpportunity(id: string, formData: FormData) {
     redirect(`/admin/opportunities/${id}?error=pdf-${attachError}`);
   }
   revalidatePath("/admin/opportunities");
+  revalidateSite();
   revalidatePath(`/admin/opportunities/${id}`);
   revalidatePath("/opportunities");
   redirect(`/admin/opportunities/${id}?saved=1`);
@@ -93,6 +96,7 @@ export async function publishOpportunity(id: string) {
     data: { status: "PUBLISHED" },
   });
   revalidatePath("/admin/opportunities");
+  revalidateSite();
   revalidatePath("/opportunities");
   redirect(`/admin/opportunities/${id}?saved=1`);
 }
@@ -104,6 +108,7 @@ export async function unpublishOpportunity(id: string) {
     data: { status: "DRAFT" },
   });
   revalidatePath("/admin/opportunities");
+  revalidateSite();
   redirect(`/admin/opportunities/${id}?saved=1`);
 }
 
@@ -114,6 +119,7 @@ export async function closeOpportunityEarly(id: string) {
     data: { manualStatus: "CLOSED" },
   });
   revalidatePath("/admin/opportunities");
+  revalidateSite();
   redirect(`/admin/opportunities/${id}?saved=1`);
 }
 
@@ -124,6 +130,7 @@ export async function reopenOpportunity(id: string) {
     data: { manualStatus: "NONE" },
   });
   revalidatePath("/admin/opportunities");
+  revalidateSite();
   redirect(`/admin/opportunities/${id}?saved=1`);
 }
 
@@ -134,6 +141,7 @@ export async function archiveOpportunity(id: string) {
     data: { status: "ARCHIVED", manualStatus: "ARCHIVED" },
   });
   revalidatePath("/admin/opportunities");
+  revalidateSite();
   redirect("/admin/opportunities");
 }
 

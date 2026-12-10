@@ -121,7 +121,7 @@ export async function getHomePageData(): Promise<HomePageData> {
     },
     slides: slides.map((slide) => ({
       id: slide.id,
-      imageUrl: mediaVariantUrl(slide.media, "medium"),
+      imageUrl: mediaVariantUrl(slide.media, "original"),
       altText: slide.altText?.trim() || slide.media.altText || "Slideshow image",
       caption: slide.caption?.trim() || undefined,
       destinationUrl: slide.destinationUrl?.trim() || undefined,

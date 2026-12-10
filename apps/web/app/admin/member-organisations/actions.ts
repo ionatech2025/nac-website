@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@repo/database";
@@ -27,6 +28,7 @@ function isUniqueViolation(err: unknown): boolean {
 
 function revalidate(id?: string, slug?: string) {
   revalidatePath("/admin/member-organisations");
+  revalidateSite();
   if (id) revalidatePath(`/admin/member-organisations/${id}`);
   revalidatePath("/member-organisations");
   if (slug) revalidatePath(`/member-organisations/${slug}`);

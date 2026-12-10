@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { optionalRichText } from "../../../lib/rich-text";
@@ -23,6 +24,7 @@ function s(formData: FormData, key: string): string {
 
 function revalidate(id?: string) {
   revalidatePath("/admin/featured");
+  revalidateSite();
   if (id) revalidatePath(`/admin/featured/${id}`);
 }
 

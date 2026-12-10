@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { optionalRichText, richText } from "../../../lib/rich-text";
@@ -49,6 +50,7 @@ async function setStatus(id: string, status: ContentStatusValue) {
     },
   });
   revalidatePath("/admin/articles");
+  revalidateSite();
   revalidatePath(`/admin/articles/${id}`);
 }
 
@@ -94,6 +96,7 @@ export async function createArticle(formData: FormData) {
   });
 
   revalidatePath("/admin/articles");
+  revalidateSite();
   redirect(`/admin/articles/${article.id}`);
 }
 
@@ -144,6 +147,7 @@ export async function updateArticle(id: string, formData: FormData) {
 
   await prisma.article.update({ where: { id }, data });
   revalidatePath("/admin/articles");
+  revalidateSite();
   revalidatePath(`/admin/articles/${id}`);
   redirect(`/admin/articles/${id}?saved=1`);
 }
@@ -160,6 +164,7 @@ export async function unpublishArticle(id: string) {
     data: { status: "DRAFT" },
   });
   revalidatePath("/admin/articles");
+  revalidateSite();
   revalidatePath(`/admin/articles/${id}`);
   redirect(`/admin/articles/${id}?saved=1`);
 }
