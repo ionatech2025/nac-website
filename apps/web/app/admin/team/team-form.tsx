@@ -141,7 +141,7 @@ export function TeamForm({ member, error, saved }: Props) {
           <Field label="Profile photo" group>
             <FileDrop
               name="photo"
-              accept="image/jpeg,image/png,image/webp"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
               folder="team"
               required={!isEdit}
               currentUrl={member?.photo?.url}

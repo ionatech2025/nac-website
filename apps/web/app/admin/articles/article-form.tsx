@@ -34,7 +34,8 @@ type Props = {
   saved?: boolean;
 };
 
-const IMAGE_TYPES = "image/jpeg,image/png,image/webp";
+const IMAGE_TYPES =
+  "image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif";
 
 function errorCopy(error?: string): string | null {
   if (!error) return null;

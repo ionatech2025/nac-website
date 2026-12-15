@@ -59,7 +59,7 @@ function toImage(
   return {
     id: image.id,
     caption: image.caption,
-    url: mediaVariantUrl(image.media, "original"),
+    url: mediaVariantUrl(image.media, "medium"),
     altText:
       image.media.altText?.trim() || image.caption?.trim() || orgName,
   };

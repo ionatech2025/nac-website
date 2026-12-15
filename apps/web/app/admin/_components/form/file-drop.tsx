@@ -59,7 +59,7 @@ export function FileDrop({
   const sendAsFile = !useClient && !uploading && files.length > 0;
   const defaultHint =
     hint ??
-    `${kind === "pdf" ? "PDF" : "JPEG, PNG or WebP"} · up to ${maxUploadMbLabel(kind)} MB`;
+    `${kind === "pdf" ? "PDF" : "JPEG, PNG, WebP or HEIC"} · up to ${maxUploadMbLabel(kind)} MB`;
 
   async function onPick(list: File[]) {
     setError(null);

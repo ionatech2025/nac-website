@@ -32,7 +32,7 @@ export function OrganisationPhotosPanel({
         <form action={addOrganisationPhotos.bind(null, organisationId)} className={styles.upload}>
           <FileDrop
             name="images"
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
             folder="member-organisations"
             multiple
             required

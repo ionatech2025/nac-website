@@ -1,14 +1,18 @@
 import { randomUUID } from "node:crypto";
 import { prisma } from "@repo/database";
-import type { ClientObjectRef } from "./client-object-form";
 import { sniffImageMime } from "./image-sniff";
-import { processImage } from "./image-variants";
+import {
+  loadImageBytes,
+  type ImageUploadSource,
+} from "./image-upload-load";
+import { heicToJpeg, processImage } from "./image-variants";
 import {
   ALLOWED_IMAGE_MIME,
   isAllowedImageMime,
+  isHeicMime,
   MAX_IMAGE_UPLOAD_BYTES,
 } from "./media-limits";
-import { getObjectStorage, putObject } from "./storage";
+import { deleteObjects, putObject } from "./storage";
 
 export type ImageUploadError =
   | "missing"
@@ -21,7 +25,7 @@ export type ImageUploadResult =
   | { ok: true; mediaId: string; url: string }
   | { ok: false; error: ImageUploadError };
 
-export type ImageUploadSource = File | ClientObjectRef;
+export type { ImageUploadSource };
 
 function extensionFor(mime: string): string {
   if (mime === "image/png") return "png";
@@ -29,53 +33,7 @@ function extensionFor(mime: string): string {
   return "jpg";
 }
 
-function isClientRef(value: ImageUploadSource): value is ClientObjectRef {
-  return !(value instanceof File) && typeof value.url === "string";
-}
-
-async function loadBytes(
-  source: ImageUploadSource,
-): Promise<{
-  bytes: Buffer;
-  fileName: string;
-  declaredType: string;
-  size: number;
-  originalUrl?: string;
-  storageKey?: string;
-}> {
-  if (isClientRef(source)) {
-    const key = source.key.replace(/^\//, "");
-    const storage = getObjectStorage();
-    let bytes: Buffer;
-    if (storage.getObject) {
-      bytes = await storage.getObject(key);
-    } else {
-      const res = await fetch(source.url);
-      if (!res.ok) throw new Error(`object fetch ${res.status}`);
-      bytes = Buffer.from(await res.arrayBuffer());
-    }
-    return {
-      bytes,
-      fileName: source.fileName,
-      declaredType: source.contentType,
-      size: source.size || bytes.byteLength,
-      originalUrl: source.url || storage.publicUrl(key),
-      storageKey: key,
-    };
-  }
-  const bytes = Buffer.from(await source.arrayBuffer());
-  return {
-    bytes,
-    fileName: source.name || "upload.jpg",
-    declaredType: source.type,
-    size: source.size,
-  };
-}
-
-/**
- * Validates and stores an image plus thumb/medium WebP variants.
- * Accepts a multipart File (local) or a ClientObjectRef (presigned upload).
- */
+/** Stores an image + WebP variants. HEIC becomes JPEG for the public master. */
 export async function saveImageUpload(
   source: ImageUploadSource | null,
   folder: string,
@@ -90,9 +48,9 @@ export async function saveImageUpload(
     return { ok: false, error: "size" };
   }
 
-  let loaded: Awaited<ReturnType<typeof loadBytes>>;
+  let loaded: Awaited<ReturnType<typeof loadImageBytes>>;
   try {
-    loaded = await loadBytes(source);
+    loaded = await loadImageBytes(source);
   } catch (err) {
     console.error("[save-image-upload] load", err);
     return { ok: false, error: "storage" };
@@ -102,22 +60,34 @@ export async function saveImageUpload(
     return { ok: false, error: "size" };
   }
 
-  const mime = sniffImageMime(loaded.bytes, loaded.declaredType);
-  if (!mime || !isAllowedImageMime(mime)) {
+  const sniffed = sniffImageMime(loaded.bytes, loaded.declaredType);
+  if (!sniffed || !isAllowedImageMime(sniffed)) {
     return { ok: false, error: "type" };
   }
 
   const processed = await processImage(loaded.bytes);
-  if (!processed) {
-    return { ok: false, error: "invalid" };
+  if (!processed) return { ok: false, error: "invalid" };
+
+  let storeBytes = loaded.bytes;
+  let storeMime = sniffed;
+  const heicKey = isHeicMime(sniffed) ? loaded.storageKey : null;
+  const heicUrl = isHeicMime(sniffed) ? loaded.originalUrl : null;
+
+  if (isHeicMime(sniffed)) {
+    const jpeg = await heicToJpeg(loaded.bytes);
+    if (!jpeg) return { ok: false, error: "invalid" };
+    storeBytes = jpeg;
+    storeMime = "image/jpeg";
   }
 
   const id = randomUUID();
-  const ext = extensionFor(mime);
-  const fileName = loaded.fileName || `upload.${ext}`;
+  const ext = extensionFor(storeMime);
+  const fileName = isHeicMime(sniffed)
+    ? `${loaded.fileName.replace(/\.(heic|heif)$/i, "") || "upload"}.jpg`
+    : loaded.fileName || `upload.${ext}`;
 
-  let originalUrl = loaded.originalUrl;
-  let originalKey = loaded.storageKey;
+  let originalUrl = isHeicMime(sniffed) ? undefined : loaded.originalUrl;
+  let originalKey = isHeicMime(sniffed) ? undefined : loaded.storageKey;
   let thumb: Awaited<ReturnType<typeof putObject>>;
   let medium: Awaited<ReturnType<typeof putObject>>;
 
@@ -125,8 +95,8 @@ export async function saveImageUpload(
     if (!originalUrl || !originalKey) {
       const original = await putObject(
         `${folder}/${id}.${ext}`,
-        loaded.bytes,
-        mime,
+        storeBytes,
+        storeMime,
       );
       originalUrl = original.url;
       originalKey = original.key;
@@ -148,13 +118,19 @@ export async function saveImageUpload(
     return { ok: false, error: "storage" };
   }
 
+  if (heicKey && heicKey !== originalKey) {
+    void deleteObjects([{ url: heicUrl ?? "", key: heicKey }]).catch((err) =>
+      console.warn("[save-image-upload] heic cleanup", err),
+    );
+  }
+
   const media = await prisma.mediaAsset.create({
     data: {
       url: originalUrl,
       storageKey: originalKey,
       fileName,
-      mimeType: mime,
-      byteSize: loaded.bytes.byteLength,
+      mimeType: storeMime,
+      byteSize: storeBytes.byteLength,
       width: processed.width,
       height: processed.height,
       thumbUrl: thumb.url,
@@ -175,7 +151,7 @@ export function imageUploadErrorMessage(error: ImageUploadError): string {
     case "size":
       return `Image must be ${MAX_IMAGE_UPLOAD_BYTES / (1024 * 1024)} MB or smaller.`;
     case "type":
-      return `Use JPEG, PNG, or WebP only (${ALLOWED_IMAGE_MIME.join(", ")}).`;
+      return `Use JPEG, PNG, WebP, or HEIC (${ALLOWED_IMAGE_MIME.join(", ")}).`;
     case "invalid":
       return "That image file looks damaged and could not be read.";
     case "storage":

@@ -93,7 +93,7 @@ export function SlideForm({ slide, error, saved }: Props) {
           <Field label="Slide image" group>
             <FileDrop
               name="image"
-              accept="image/jpeg,image/png,image/webp"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
               folder="slideshow"
               required={!isEdit}
               currentUrl={slide?.media.url}

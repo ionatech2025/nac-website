@@ -49,3 +49,18 @@ export async function processImage(bytes: Buffer): Promise<ProcessedImage | null
     return null;
   }
 }
+
+/**
+ * HEIC/HEIF is not safe to serve on the public web (Android/Chrome/Firefox).
+ * Re-encode to high-quality JPEG for the stored master; variants stay WebP.
+ */
+export async function heicToJpeg(bytes: Buffer): Promise<Buffer | null> {
+  try {
+    return await sharp(bytes)
+      .rotate()
+      .jpeg({ quality: 92, mozjpeg: true })
+      .toBuffer();
+  } catch {
+    return null;
+  }
+}

@@ -73,7 +73,7 @@ export async function listStaffByGroup(): Promise<StaffByGroup> {
 
 export function staffPhotoSrc(photo: StaffPhoto | null): string | null {
   if (!photo) return null;
-  return mediaVariantUrl(photo, "original");
+  return mediaVariantUrl(photo, "medium");
 }
 
 export function staffInitials(name: string): string {

@@ -49,7 +49,7 @@ function toImage(
 ): ArticleImage | null {
   if (!media) return null;
   return {
-    url: mediaVariantUrl(media, "original"),
+    url: mediaVariantUrl(media, "medium"),
     altText: media.altText?.trim() || fallbackAlt,
   };
 }

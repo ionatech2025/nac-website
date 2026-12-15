@@ -111,7 +111,7 @@ export async function listYouthHubs(): Promise<YouthHubCard[]> {
       excerpt: contextExcerpt(hub.context),
       // Use original — list cards are large; thumb (≤480–640px) looks soft when stretched.
       image: first
-        ? toImage(first, `${hub.name} photo`, "original")
+        ? toImage(first, `${hub.name} photo`, "medium")
         : null,
     };
   });
@@ -129,7 +129,7 @@ export async function getYouthHubBySlug(
     slug: hub.slug,
     context: hub.context,
     images: hub.images.map((image) =>
-      toImage(image, `${hub.name} photo`, "original"),
+      toImage(image, `${hub.name} photo`, "medium"),
     ),
     spaces: hub.spaces.map((space) => ({
       id: space.id,
@@ -142,7 +142,7 @@ export async function getYouthHubBySlug(
         ? {
             id: `${space.id}-image`,
             caption: null,
-            url: mediaVariantUrl(space.image, "original"),
+            url: mediaVariantUrl(space.image, "medium"),
             altText: mediaAlt(space.image, null, `${space.name} photo`),
           }
         : null,

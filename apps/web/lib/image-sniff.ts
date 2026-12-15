@@ -1,6 +1,16 @@
-import { isAllowedImageMime } from "./media-limits";
+import { isAllowedImageMime, isHeicMime } from "./media-limits";
 
-/** Detect JPEG/PNG/WebP from magic bytes; fall back to a declared allowed MIME. */
+const HEIC_BRANDS = new Set([
+  "heic",
+  "heif",
+  "mif1",
+  "msf1",
+  "heix",
+  "hevc",
+  "hevx",
+]);
+
+/** Detect JPEG/PNG/WebP/HEIC from magic bytes; fall back to a declared allowed MIME. */
 export function sniffImageMime(
   bytes: Uint8Array,
   declared: string,
@@ -34,6 +44,24 @@ export function sniffImageMime(
     bytes[11] === 0x50
   ) {
     return "image/webp";
+  }
+  // ISO BMFF: ....ftypXXXX — HEIC/HEIF brands (iPhone Photos).
+  if (
+    bytes.length >= 12 &&
+    bytes[4] === 0x66 &&
+    bytes[5] === 0x74 &&
+    bytes[6] === 0x79 &&
+    bytes[7] === 0x70
+  ) {
+    const brand = String.fromCharCode(
+      bytes[8]!,
+      bytes[9]!,
+      bytes[10]!,
+      bytes[11]!,
+    );
+    if (HEIC_BRANDS.has(brand)) {
+      return isHeicMime(declared) ? declared : "image/heic";
+    }
   }
   return isAllowedImageMime(declared) ? declared : null;
 }

@@ -26,7 +26,7 @@ export function SpacePhotosPanel({ spaceId, images }: { spaceId: string; images:
         <form action={addSpacePhotos.bind(null, spaceId)} className={styles.upload}>
           <FileDrop
             name="images"
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
             folder="youth-spaces"
             multiple
             required

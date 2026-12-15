@@ -2,7 +2,7 @@
 
 import type { ClientObjectRef } from "./client-object-form";
 import type { UploadFolder } from "./upload-folders";
-import { maxUploadBytesFor } from "./media-limits";
+import { maxUploadBytesFor, resolveImageContentType } from "./media-limits";
 
 const PRESIGN_URL = "/api/admin/storage/upload-url";
 
@@ -27,8 +27,9 @@ export async function uploadFileViaStorage(
   }
 
   const contentType =
-    file.type ||
-    (kind === "pdf" ? "application/pdf" : "application/octet-stream");
+    kind === "pdf"
+      ? file.type || "application/pdf"
+      : resolveImageContentType(file);
 
   const presignRes = await fetch(PRESIGN_URL, {
     method: "POST",
