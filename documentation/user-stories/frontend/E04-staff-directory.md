@@ -8,8 +8,10 @@ When CMS reads are wired, swap seed helpers in `apps/web/lib/staff-data.ts` for:
 import { listPublishedTeamMembers } from "@repo/database";
 
 const members = await listPublishedTeamMembers();
-// { id, name, roleTitle, biography, photo }
+// { id, name, roleTitle, biography, group: "BOARD" | "SECRETARIAT", photo }
 ```
+
+Public UI splits into **Board members** and **Secretariat** sections (omit empty). Sort order is per list (admin `sortOrder` within the overall published query).
 
 **Dev A (this epic):** public Staff UI uses seed/fallback data only — no Prisma / `DATABASE_URL`.
 
@@ -33,6 +35,7 @@ const members = await listPublishedTeamMembers();
 - [x] Shows name, role and photo when available.
 - [x] Order matches admin sort order.
 - [x] Empty/loading/error states exist.
+- [x] Splits Board members and Secretariat (tabs when both exist; omit empty).
 
 ---
 

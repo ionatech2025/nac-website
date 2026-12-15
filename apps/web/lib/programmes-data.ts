@@ -73,7 +73,7 @@ function toCover(
   return {
     id: image.id,
     caption: image.caption,
-    url: mediaVariantUrl(image.media, "medium"),
+    url: mediaVariantUrl(image.media, "original"),
     altText: image.media.altText?.trim() || image.caption?.trim() || title,
   };
 }
@@ -98,7 +98,7 @@ export async function getProgrammeBySlug(
   const images = programme.images.map((image) => ({
     id: image.id,
     caption: image.caption,
-    url: mediaVariantUrl(image.media, "medium"),
+    url: mediaVariantUrl(image.media, "original"),
     altText:
       image.media.altText?.trim() ||
       image.caption?.trim() ||

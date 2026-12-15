@@ -20,7 +20,7 @@
   position: relative;
   overflow: hidden;
   background: var(--nac-surface);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
 }
 
 .image {

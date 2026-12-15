@@ -132,7 +132,7 @@ export async function getHomePageData(): Promise<HomePageData> {
       slug: article.slug,
       excerpt: article.excerpt?.trim() || "",
       imageUrl: article.coverImage
-        ? mediaVariantUrl(article.coverImage, "medium")
+        ? mediaVariantUrl(article.coverImage, "original")
         : undefined,
       imageAlt: article.coverImage?.altText || undefined,
     })),

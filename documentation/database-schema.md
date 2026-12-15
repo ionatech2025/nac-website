@@ -46,6 +46,7 @@
 | `MembershipCategory` | `FULL`, `ASSOCIATE`, `YOUTH` | `MembershipApplication` |
 | `MembershipApplicationStatus` | `NEW`, `READ`, `ARCHIVED` | `MembershipApplication` |
 | `DeviceClass` | `MOBILE`, `TABLET`, `DESKTOP`, `UNKNOWN` | Analytics |
+| `TeamMemberGroup` | `BOARD`, `SECRETARIAT` | `TeamMember.group` — public Team page sections |
 
 **Do not** persist a denormalised “Open/Closed” opportunity status column as source of truth. Compute on read.
 
@@ -311,7 +312,8 @@ Reusable for covers, logos, gallery images, PDFs. Public pages use `mediaVariant
 | roleTitle | text | avoid SQL keyword `role` clash with AdminRole semantics |
 | photoId | uuid? FK → MediaAsset | |
 | biography | text? | only if NAC supplies |
-| sortOrder | int | |
+| group | TeamMemberGroup | `BOARD` or `SECRETARIAT` (default `SECRETARIAT`) |
+| sortOrder | int | within the group |
 | status | ContentStatus | |
 | createdAt, updatedAt | timestamptz | |
 

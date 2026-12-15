@@ -5,6 +5,7 @@
 import {
   listPublishedTeamMembers,
   mediaVariantUrl,
+  type TeamMemberGroup,
 } from "@repo/database";
 
 export type StaffPhoto = {
@@ -21,16 +22,29 @@ export type StaffMember = {
   name: string;
   roleTitle: string;
   biography: string | null;
+  group: TeamMemberGroup;
   photo: StaffPhoto | null;
 };
 
-export async function listStaffMembers(): Promise<StaffMember[]> {
-  const rows = await listPublishedTeamMembers();
-  return rows.map((member) => ({
+export type StaffByGroup = {
+  board: StaffMember[];
+  secretariat: StaffMember[];
+};
+
+function toMember(member: {
+  id: string;
+  name: string;
+  roleTitle: string;
+  biography: string | null;
+  group: TeamMemberGroup;
+  photo: StaffPhoto | null;
+}): StaffMember {
+  return {
     id: member.id,
     name: member.name,
     roleTitle: member.roleTitle,
     biography: member.biography?.trim() || null,
+    group: member.group,
     photo: member.photo
       ? {
           url: member.photo.url,
@@ -41,12 +55,25 @@ export async function listStaffMembers(): Promise<StaffMember[]> {
           height: member.photo.height,
         }
       : null,
-  }));
+  };
+}
+
+export async function listStaffMembers(): Promise<StaffMember[]> {
+  const rows = await listPublishedTeamMembers();
+  return rows.map(toMember);
+}
+
+export async function listStaffByGroup(): Promise<StaffByGroup> {
+  const members = await listStaffMembers();
+  return {
+    board: members.filter((m) => m.group === "BOARD"),
+    secretariat: members.filter((m) => m.group === "SECRETARIAT"),
+  };
 }
 
 export function staffPhotoSrc(photo: StaffPhoto | null): string | null {
   if (!photo) return null;
-  return mediaVariantUrl(photo, "medium");
+  return mediaVariantUrl(photo, "original");
 }
 
 export function staffInitials(name: string): string {

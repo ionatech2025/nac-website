@@ -91,5 +91,5 @@ export async function getAboutProgrammes(): Promise<AboutProgramme[]> {
 }
 
 export function aboutImageSrc(media: AboutMedia): string {
-  return mediaVariantUrl(media, "medium");
+  return mediaVariantUrl(media, "original");
 }

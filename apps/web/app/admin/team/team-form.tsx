@@ -76,10 +76,15 @@ export function TeamForm({ member, error, saved }: Props) {
             ) : null}
           </StatusCard>
           {member ? (
-            <PreviewPanel
+              <PreviewPanel
               title={member.name}
               lines={[
                 { label: "Role", value: member.roleTitle },
+                {
+                  label: "Group",
+                  value:
+                    member.group === "BOARD" ? "Board member" : "Secretariat",
+                },
                 { label: "Photo", value: member.photo ? "Uploaded" : "None" },
                 { label: "Sort order", value: String(member.sortOrder) },
               ]}
@@ -108,6 +113,20 @@ export function TeamForm({ member, error, saved }: Props) {
               placeholder="e.g. Programme Officer"
               defaultValue={member?.roleTitle ?? ""}
             />
+          </Field>
+          <Field
+            label="Team group"
+            full
+            hint="Shown in separate sections on the public Team page."
+          >
+            <select
+              name="group"
+              required
+              defaultValue={member?.group ?? "SECRETARIAT"}
+            >
+              <option value="SECRETARIAT">Secretariat</option>
+              <option value="BOARD">Board member</option>
+            </select>
           </Field>
           <Field label="Biography" optional full hint={RICH_TEXT_HINT}>
             <textarea

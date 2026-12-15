@@ -40,7 +40,7 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
       href: "/about",
       children: [
         { label: "About NAC", href: "/about" },
-        { label: "Our Staff", href: "/staff" },
+        { label: "Our Team", href: "/staff" },
         { label: "Member organisations", href: "/member-organisations" },
       ],
     },

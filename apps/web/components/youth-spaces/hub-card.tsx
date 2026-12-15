@@ -19,8 +19,8 @@ export function HubCard({ hub }: Props) {
               <Image
                 src={hub.image.url}
                 alt={hub.image.altText}
-                width={640}
-                height={400}
+                width={960}
+                height={960}
                 className={styles.image}
                 sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
               />

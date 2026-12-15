@@ -15,6 +15,7 @@ const teamFields = z.object({
   name: z.string().trim().min(1).max(120),
   roleTitle: z.string().trim().min(1).max(120),
   biography: optionalRichText(5000),
+  group: z.enum(["BOARD", "SECRETARIAT"]),
   sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
 });
 
@@ -36,6 +37,7 @@ export async function createTeamMember(formData: FormData) {
     name: formString(formData, "name"),
     roleTitle: formString(formData, "roleTitle"),
     biography: formString(formData, "biography") || undefined,
+    group: formString(formData, "group") || "SECRETARIAT",
     sortOrder: formString(formData, "sortOrder") || "0",
   });
   if (!parsed.success) {
@@ -56,6 +58,7 @@ export async function createTeamMember(formData: FormData) {
       name: parsed.data.name,
       roleTitle: parsed.data.roleTitle,
       biography: parsed.data.biography || null,
+      group: parsed.data.group,
       sortOrder: parsed.data.sortOrder,
       status: "DRAFT",
       photoId: upload.mediaId,
@@ -73,6 +76,7 @@ export async function updateTeamMember(id: string, formData: FormData) {
     name: formString(formData, "name"),
     roleTitle: formString(formData, "roleTitle"),
     biography: formString(formData, "biography") || undefined,
+    group: formString(formData, "group") || "SECRETARIAT",
     sortOrder: formString(formData, "sortOrder") || "0",
   });
   if (!parsed.success) {
@@ -95,6 +99,7 @@ export async function updateTeamMember(id: string, formData: FormData) {
       name: parsed.data.name,
       roleTitle: parsed.data.roleTitle,
       biography: parsed.data.biography || null,
+      group: parsed.data.group,
       sortOrder: parsed.data.sortOrder,
       ...(photoId ? { photoId } : {}),
     },

@@ -60,7 +60,7 @@ export async function listAlbumsPage(request: {
       title: album.title,
       slug: album.slug,
       coverUrl: album.coverMedia
-        ? mediaVariantUrl(album.coverMedia, "medium")
+        ? mediaVariantUrl(album.coverMedia, "original")
         : null,
       coverAlt: album.coverMedia?.altText?.trim() || album.title,
       imageCount: album._count.images,
@@ -78,7 +78,7 @@ export async function getAlbumBySlug(slug: string): Promise<AlbumDetail | null> 
 
   const images = album.images.map((image, index) => ({
     id: image.id,
-    url: mediaVariantUrl(image.media, "medium"),
+    url: mediaVariantUrl(image.media, "original"),
     altText: imageAlt(
       image.altText ?? image.media.altText,
       image.caption,
@@ -88,7 +88,7 @@ export async function getAlbumBySlug(slug: string): Promise<AlbumDetail | null> 
   }));
 
   const coverUrl = album.coverMedia
-    ? mediaVariantUrl(album.coverMedia, "medium")
+    ? mediaVariantUrl(album.coverMedia, "original")
     : images[0]?.url ?? null;
 
   return {

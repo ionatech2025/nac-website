@@ -90,7 +90,7 @@ function toImage(
     };
   },
   fallback: string,
-  variant: "thumb" | "medium",
+  variant: "thumb" | "medium" | "original",
 ): YouthImage {
   return {
     id: row.id,
@@ -109,8 +109,9 @@ export async function listYouthHubs(): Promise<YouthHubCard[]> {
       name: hub.name,
       slug: hub.slug,
       excerpt: contextExcerpt(hub.context),
+      // Use original — list cards are large; thumb (≤480–640px) looks soft when stretched.
       image: first
-        ? toImage(first, `${hub.name} photo`, "thumb")
+        ? toImage(first, `${hub.name} photo`, "original")
         : null,
     };
   });
@@ -128,7 +129,7 @@ export async function getYouthHubBySlug(
     slug: hub.slug,
     context: hub.context,
     images: hub.images.map((image) =>
-      toImage(image, `${hub.name} photo`, "medium"),
+      toImage(image, `${hub.name} photo`, "original"),
     ),
     spaces: hub.spaces.map((space) => ({
       id: space.id,
@@ -141,7 +142,7 @@ export async function getYouthHubBySlug(
         ? {
             id: `${space.id}-image`,
             caption: null,
-            url: mediaVariantUrl(space.image, "medium"),
+            url: mediaVariantUrl(space.image, "original"),
             altText: mediaAlt(space.image, null, `${space.name} photo`),
           }
         : null,

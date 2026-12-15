@@ -65,7 +65,7 @@ function toPublic(row: {
     location: row.location,
     image: row.image
       ? {
-          url: mediaVariantUrl(row.image, "medium"),
+          url: mediaVariantUrl(row.image, "original"),
           altText: row.image.altText?.trim() || row.title,
         }
       : null,

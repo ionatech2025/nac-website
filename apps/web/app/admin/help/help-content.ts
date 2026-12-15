@@ -34,7 +34,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     id: "images",
     title: "Images and PDFs",
     points: [
-      `Images: JPEG, PNG or WebP, up to ${maxUploadMbLabel("image")} MB each. The original is kept; smaller card/gallery versions are made automatically.`,
+      `Images: JPEG, PNG or WebP, up to ${maxUploadMbLabel("image")} MB each. The original is kept and used on the public site; smaller admin/preview versions are made automatically.`,
       `PDFs: up to ${maxUploadMbLabel("pdf")} MB. Compress larger reports before uploading.`,
       "Files upload straight to cloud storage from your browser (Cloudflare R2 when configured).",
       "Always fill in alt text on photos — describe what the photo shows for visitors using screen readers.",
