@@ -123,7 +123,7 @@ export function PartnerForm({ partner, error, saved }: Props) {
           <Field label="Logo image" group>
             <FileDrop
               name="logo"
-              accept="image/jpeg,image/png,image/webp"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
               folder="partners"
               required={!isEdit}
               currentUrl={partner?.logo?.url}

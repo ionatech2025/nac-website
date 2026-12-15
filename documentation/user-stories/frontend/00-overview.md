@@ -47,7 +47,7 @@ Import everything from `@repo/database` in **server components only**. Every hel
 | --- | --- |
 | Home (E02) | `listPublishedSlideshowImages`, `listPublishedFeaturedConcepts`, `listPublishedPartners`, `listPublishedArticles(3)`, `listPublishedVideos`, `listPublishedDocuments(4)`, `listKeyFigures` |
 | About (E03) | `getPublishedAboutPage()` (title, **intro**, mission, vision, whatWeDo, why — all required on save; images 1–2 for hero/carousel) [ISSUE-004], `listKeyFigures` |
-| Staff (E04) | `listPublishedTeamMembers` |
+| Staff / Our Team (E04) | `listPublishedTeamMembers` (includes `group`: `BOARD` \| `SECRETARIAT`) |
 | Member organisations / membership (E16, ISSUE-009) | Directory: `listPublishedMemberOrganisations`, `getPublishedMemberOrganisationBySlug`. Static Why Join + categories from `MEMBERSHIP_CATEGORIES`. Apply: `submitMembershipAction` (honeypot `website`, rate limit) → `MembershipApplication` |
 | Programmes (E05) | `listPublishedProgrammes` (first gallery image as cover), `getPublishedProgrammeBySlug` (ordered `strategies` + up to 3 `images`) |
 | Youth spaces (E06) | **Hub model (AD-B11-10):** `listPublishedYouthHubs`, `getPublishedYouthHubBySlug` — see [E06](E06-youth-spaces.md). Legacy region helpers remain until FE-E6-05+ ships; do not build new UI on them |
@@ -60,7 +60,7 @@ Import everything from `@repo/database` in **server components only**. Every hel
 | Digital Tools (E14 / ISSUE-007) | `listPublishedDigitalTools()` — `/digital-tools`, footer, home partner promo, GAP programme links |
 
 - **Paging:** `…Page()` helpers take `{ page, pageSize }` (1-based, default 12; junk input falls back to page 1) and return `Page<T> = { items, page, pageSize, total, pageCount }`. Pass `searchParams.page` straight in.
-- **Images:** use `mediaVariantUrl(media, "thumb" | "medium")` for cards and grids; it falls back to the original.
+- **Images:** use `mediaVariantUrl(media, "medium")` for public cards/grids (sharp enough on retina, safe on phones); `thumb` for admin previews only; `original` sparingly (e.g. hero). Falls back to the original when variants are missing.
 - **Long text** (article body, descriptions, biographies, About body): render with `<RichText text={…} />` from `apps/web/lib/rich-text-view.tsx`. Never use `dangerouslySetInnerHTML`. The text is plain, with blank-line paragraphs, `- ` bullets, `## ` headings, `**bold**`, and https links that become clickable.
 - **CSP:** images may only load from this site, the Vercel Blob store and YouTube/Vimeo thumbnails, and iframes only from YouTube, Vimeo and Google Maps (`apps/web/security-headers.js`). Add a host there before embedding anything new.
 

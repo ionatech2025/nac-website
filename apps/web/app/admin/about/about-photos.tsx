@@ -26,7 +26,7 @@ export function AboutPhotosPanel({ images }: { images: AboutPhoto[] }) {
         <form action={addAboutPhotos} className={styles.upload}>
           <FileDrop
             name="images"
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
             folder="about"
             multiple
             required

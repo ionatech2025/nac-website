@@ -145,7 +145,7 @@ export function SpaceForm({ space, hubs, regions, error, saved }: Props) {
           <Field label="Space photo" group>
             <FileDrop
               name="image"
-              accept="image/jpeg,image/png,image/webp"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
               folder="youth-spaces"
               currentUrl={space?.image?.url}
               hint={`JPEG, PNG or WebP · up to ${maxMb} MB`}

@@ -1,9 +1,13 @@
 import sharp from "sharp";
 
-/** Card/gallery thumbnails and a lightbox/hero size (AD-B7-03). */
+/**
+ * Card/gallery thumbnails and a large public size (AD-B7-03).
+ * Thumb is for admin grids only. Medium must stay sharp on retina
+ * cards (~600–900 CSS px). Original upload is always kept separately.
+ */
 export const IMAGE_VARIANTS = {
-  thumb: { width: 480, quality: 72 },
-  medium: { width: 1280, quality: 80 },
+  thumb: { width: 640, quality: 78 },
+  medium: { width: 1920, quality: 88 },
 } as const;
 
 export type ImageVariantName = keyof typeof IMAGE_VARIANTS;
@@ -41,6 +45,21 @@ export async function processImage(bytes: Buffer): Promise<ProcessedImage | null
       height: swap ? meta.width : meta.height,
       variants: { thumb, medium },
     };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * HEIC/HEIF is not safe to serve on the public web (Android/Chrome/Firefox).
+ * Re-encode to high-quality JPEG for the stored master; variants stay WebP.
+ */
+export async function heicToJpeg(bytes: Buffer): Promise<Buffer | null> {
+  try {
+    return await sharp(bytes)
+      .rotate()
+      .jpeg({ quality: 92, mozjpeg: true })
+      .toBuffer();
   } catch {
     return null;
   }

@@ -28,14 +28,15 @@
 | **Note** | Images **10 MB**, PDFs **5 MB**. Presigned client uploads bypass the 4.5 MB function body limit.
 
 **As the** Site Admin,  
-**I want** to upload JPEG/PNG/WebP images with type validation, a 10 MB cap, and card/gallery variants,  
+**I want** to upload JPEG/PNG/WebP/HEIC images with type validation, a 10 MB cap, and card/gallery variants,  
 **so that** galleries stay sharp without crushing the original.
 
 ### Acceptance criteria
 
-- [x] Allowed image types only; validate by content, not extension alone. *(`image-sniff.ts` + `save-image-upload.ts`)*
-- [x] Large images get thumb/medium WebP variants; the **original bytes are kept** as the master.
+- [x] Allowed image types only; validate by content, not extension alone. *(`image-sniff.ts` + `save-image-upload.ts`; HEIC/HEIF from iPhone Photos)*
+- [x] Large images get thumb/medium WebP variants; JPEG/PNG/WebP originals are kept as the master; **HEIC is re-encoded to JPEG** so browsers can display it.
 - [x] Enforce max **10 MB** for images. *(`MAX_IMAGE_UPLOAD_BYTES`)*
+- [x] Public pages use **medium** (≈1920px WebP) for grids/cards so phones are not overloaded; hero slideshow may still use original.
 
 ---
 

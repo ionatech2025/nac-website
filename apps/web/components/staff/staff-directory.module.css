@@ -1,0 +1,108 @@
+.directory {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0.35rem;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgb(232 111 18 / 0.18);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.72);
+}
+
+.tab,
+.tabActive {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nac-muted);
+  background: transparent;
+  transition:
+    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab:hover,
+.tab:focus-visible {
+  color: var(--nac-ink);
+  outline: none;
+}
+
+.tabActive {
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--nac-orange),
+    var(--nac-orange-deep)
+  );
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgb(16 18 22 / 0.08);
+  color: inherit;
+}
+
+.tabActive .count {
+  background: rgb(255 255 255 / 0.22);
+}
+
+.section {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.sectionHead {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 38rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid var(--nac-orange);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--nac-ink);
+}
+
+.sectionIntro {
+  margin: 0;
+  color: var(--nac-muted);
+  line-height: 1.55;
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .tabActive {
+    transition: none;
+  }
+}

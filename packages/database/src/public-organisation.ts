@@ -24,6 +24,7 @@ export async function listPublishedTeamMembers(limit = 100) {
       name: true,
       roleTitle: true,
       biography: true,
+      group: true,
       photo: { select: PUBLIC_IMAGE_SELECT },
     },
   });

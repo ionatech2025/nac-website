@@ -90,7 +90,7 @@ function toImage(
     };
   },
   fallback: string,
-  variant: "thumb" | "medium",
+  variant: "thumb" | "medium" | "original",
 ): YouthImage {
   return {
     id: row.id,
@@ -109,8 +109,9 @@ export async function listYouthHubs(): Promise<YouthHubCard[]> {
       name: hub.name,
       slug: hub.slug,
       excerpt: contextExcerpt(hub.context),
+      // Use original — list cards are large; thumb (≤480–640px) looks soft when stretched.
       image: first
-        ? toImage(first, `${hub.name} photo`, "thumb")
+        ? toImage(first, `${hub.name} photo`, "medium")
         : null,
     };
   });

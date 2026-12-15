@@ -26,7 +26,7 @@ export function HubPhotosPanel({ hubId, images }: { hubId: string; images: HubPh
         <form action={addHubPhotos.bind(null, hubId)} className={styles.upload}>
           <FileDrop
             name="images"
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
             folder="youth-hubs"
             multiple
             required

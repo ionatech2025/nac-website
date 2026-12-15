@@ -16,7 +16,7 @@ function Avatar({
   className,
   photoClassName,
   initialsClassName,
-  size = 160,
+  size = 180,
 }: {
   member: StaffMemberType;
   className?: string;

@@ -32,7 +32,7 @@ export function ProgrammePhotosPanel({
         <form action={addProgrammePhotos.bind(null, programmeId)} className={styles.upload}>
           <FileDrop
             name="images"
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
             folder="programmes"
             multiple
             required

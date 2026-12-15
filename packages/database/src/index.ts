@@ -133,6 +133,7 @@ export type {
   Prisma,
   SlideshowImage,
   TeamMember,
+  TeamMemberGroup,
   VideoLink,
   YouthHub,
   YouthHubImage,
