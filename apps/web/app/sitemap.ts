@@ -24,6 +24,7 @@ const STATIC_PATHS = [
   "/galleries",
   "/galleries/photos",
   "/galleries/videos",
+  "/galleries/newsic",
   "/downloads",
   "/contact",
   "/privacy",

@@ -81,6 +81,7 @@ export default async function VideosListPage({
                 <th>Thumb</th>
                 <th>Title</th>
                 <th>Hub</th>
+                <th>Newsic TV</th>
                 <th>Provider</th>
                 <th>Status</th>
                 <th>Order</th>
@@ -106,6 +107,7 @@ export default async function VideosListPage({
                     <Link href={`/admin/videos/${v.id}`}>{v.title}</Link>
                   </td>
                   <td>{v.hub?.name ?? "—"}</td>
+                  <td>{v.isNewsic ? "Yes" : "No"}</td>
                   <td>{v.provider}</td>
                   <td>
                     <StatusBadge status={v.status} />

@@ -39,6 +39,7 @@ function errorCopy(error?: string): string | null {
   if (!error) return null;
   if (error === "validation") return "Check the required fields and try again.";
   if (error === "hub") return "That hub could not be found. Choose another or None.";
+  if (error === "newsic") return "Newsic TV videos must be YouTube links.";
   if (error.startsWith("url-")) {
     return videoProviderErrorMessage(error.replace("url-", ""));
   }
@@ -60,7 +61,7 @@ export function VideoForm({ video, hubs, error, saved }: Props) {
       backHref="/admin/videos"
       backLabel="Videos"
       title={isEdit ? "Edit video" : "New video"}
-      description="YouTube or Vimeo links for the Videos page. Optionally tag a hub so the video also appears on that hub page."
+      description="YouTube or Vimeo links for Videos, or YouTube links marked as Newsic TV. Optionally tag a hub."
       status={video?.status}
       error={errorCopy(error)}
       saved={saved}
@@ -82,6 +83,7 @@ export function VideoForm({ video, hubs, error, saved }: Props) {
               lines={[
                 { label: "Provider", value: String(video.provider) },
                 { label: "Hub", value: video.hub?.name ?? "None" },
+                { label: "Newsic TV", value: video.isNewsic ? "Yes" : "No" },
                 { label: "URL", value: video.url },
                 {
                   label: "Thumbnail",
@@ -111,9 +113,19 @@ export function VideoForm({ video, hubs, error, saved }: Props) {
             />
           </Field>
           <Field
+            label="Newsic TV"
+            hint="Newsic TV videos appear on the Newsic TV page, not the Videos gallery. YouTube only."
+          >
+            <input
+              name="isNewsic"
+              type="checkbox"
+              defaultChecked={video?.isNewsic ?? false}
+            />
+          </Field>
+          <Field
             label="Hub"
             optional
-            hint="Shown on that hub’s public page as well as the main Videos gallery."
+            hint="Shown on that hub’s public page. Newsic TV videos stay on Newsic TV only."
           >
             <select name="hubId" defaultValue={video?.hubId ?? ""}>
               <option value="">None</option>

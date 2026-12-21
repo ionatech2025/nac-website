@@ -102,8 +102,8 @@ export async function getAlbumBySlug(slug: string): Promise<AlbumDetail | null> 
   };
 }
 
-export async function listVideos(): Promise<GalleryVideo[]> {
-  const videos = await listPublishedVideos();
+export async function listVideos(newsic = false): Promise<GalleryVideo[]> {
+  const videos = await listPublishedVideos(50, newsic);
   return videos.map((video) => ({
     id: video.id,
     title: video.title,
