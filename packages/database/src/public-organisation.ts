@@ -166,16 +166,16 @@ export async function listKeyFigures() {
       label: "Programmes",
       value: String(programmes),
     },
-    {
-      id: "membership-requests",
-      label: "Membership Requests",
-      value: String(membershipRequests),
-    },
-    {
-      id: "inquiries",
-      label: "Inquiries",
-      value: String(inquiries),
-    },
+    // {
+    //   id: "membership-requests",
+    //   label: "Membership Requests",
+    //   value: String(membershipRequests),
+    // },
+    // {
+    //   id: "inquiries",
+    //   label: "Inquiries",
+    //   value: String(inquiries),
+    // },
   ];
 }
 
