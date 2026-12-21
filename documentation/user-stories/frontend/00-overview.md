@@ -54,7 +54,7 @@ Import everything from `@repo/database` in **server components only**. Every hel
 | News (E07) | `listPublishedArticlesPage({ page })`, `getPublishedArticleBySlug` |
 | Opportunities (E08) | `listPublishedOpportunities`, `getPublishedOpportunityBySlug`, `listPublicOpportunityTypes` (Type filter), `listOpportunityTypesInUse` (optional chips), `deriveOpportunityStatus` |
 | Events (E09) | `listPublishedUpcomingEvents`, `listPublishedPastEventsPage({ page })`, `getPublishedEventBySlug` |
-| Galleries (E10) | `listPublishedAlbumsPage({ page })`, `getPublishedAlbumBySlug`, `listPublishedVideos`, `getPublishedVideoById` |
+| Galleries (E10) | `listPublishedAlbumsPage({ page })`, `getPublishedAlbumBySlug`, `listPublishedVideos(limit, newsic?)`, `getPublishedVideoById` |
 | Downloads (E11) | `listPublishedDocumentsPage({ page, categorySlug })`, `listDocumentCategoriesInUse`; link to each row's `downloadPath` |
 | Footer / Contact / Social (E01, E12, E14) | `getPublicSiteSettings()` → `{ contact, social }` (empty string = hide); Digital Tools via `listPublishedDigitalTools()` (ISSUE-011) |
 | Digital Tools (E14 / ISSUE-007) | `listPublishedDigitalTools()` — `/digital-tools`, footer, home partner promo, GAP programme links |

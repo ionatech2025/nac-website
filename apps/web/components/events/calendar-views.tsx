@@ -1,16 +1,24 @@
-import Link from "next/link";
+import { spansForWeek } from "@/lib/calendar-spans";
 import { monthGrid, toDateKey } from "@/lib/events-calendar";
 import type { PublicEvent } from "@/lib/events-data";
 import styles from "./events-calendar.module.css";
 
 type DayMap = Map<string, PublicEvent[]>;
 
+function weeksOf(days: Date[]): Date[][] {
+  const rows: Date[][] = [];
+  for (let i = 0; i < days.length; i += 7) rows.push(days.slice(i, i + 7));
+  return rows;
+}
+
 export function MonthView({
   focus,
-  byDay,
+  events,
+  onOpen,
 }: {
   focus: Date;
-  byDay: DayMap;
+  events: PublicEvent[];
+  onOpen: (event: PublicEvent) => void;
 }) {
   const days = monthGrid(focus);
   const month = focus.getMonth();
@@ -24,37 +32,66 @@ export function MonthView({
           </div>
         ))}
       </div>
-      <div className={styles.monthGrid}>
-        {days.map((day) => {
-          const key = toDateKey(day);
-          const items = byDay.get(key) ?? [];
-          const outside = day.getMonth() !== month;
-          return (
-            <div
-              key={key}
-              className={outside ? styles.dayOutside : styles.day}
-              role="gridcell"
-            >
-              <span className={styles.dayNum}>{day.getDate()}</span>
-              <ul className={styles.dayEvents}>
-                {items.slice(0, 3).map((event) => (
-                  <li key={event.id}>
-                    <Link href={`/events/${event.slug}`}>
-                      {event.cancelled ? "Cancelled: " : ""}
-                      {event.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+      {weeksOf(days).map((week) => {
+        const spans = spansForWeek(week, events);
+        const lanes = spans.reduce((max, span) => Math.max(max, span.lane), -1) + 1;
+        const weekKey = toDateKey(week[0] ?? focus);
+        return (
+          <div key={weekKey} className={styles.week}>
+            <div className={styles.weekNums}>
+              {week.map((day) => {
+                const outside = day.getMonth() !== month;
+                return (
+                  <div
+                    key={toDateKey(day)}
+                    className={outside ? styles.dayOutside : styles.day}
+                    role="gridcell"
+                  >
+                    <span className={styles.dayNum}>{day.getDate()}</span>
+                  </div>
+                );
+              })}
             </div>
-          );
-        })}
-      </div>
+            {Array.from({ length: lanes }, (_, lane) => (
+              <div key={lane} className={styles.lane}>
+                {spans
+                  .filter((span) => span.lane === lane)
+                  .map((span) => (
+                    <button
+                      key={span.event.id}
+                      type="button"
+                      className={
+                        span.event.cancelled ? styles.barCancelled : styles.bar
+                      }
+                      style={{
+                        gridColumn: `${span.colStart + 1} / ${span.colEnd + 2}`,
+                      }}
+                      onClick={() => onOpen(span.event)}
+                    >
+                      {span.continuesBefore ? "← " : ""}
+                      {span.event.cancelled ? "Cancelled · " : ""}
+                      {span.event.title}
+                      {span.continuesAfter ? " →" : ""}
+                    </button>
+                  ))}
+              </div>
+            ))}
+          </div>
+        );
+      })}
     </div>
   );
 }
 
-export function RangeView({ days, byDay }: { days: Date[]; byDay: DayMap }) {
+export function RangeView({
+  days,
+  byDay,
+  onOpen,
+}: {
+  days: Date[];
+  byDay: DayMap;
+  onOpen: (event: PublicEvent) => void;
+}) {
   return (
     <ul className={styles.range}>
       {days.map((day) => {
@@ -74,12 +111,12 @@ export function RangeView({ days, byDay }: { days: Date[]; byDay: DayMap }) {
               <ul className={styles.rangeEvents}>
                 {items.map((event) => (
                   <li key={event.id}>
-                    <Link href={`/events/${event.slug}`}>
+                    <button type="button" onClick={() => onOpen(event)}>
                       {event.cancelled ? (
                         <span className={styles.cancelled}>Cancelled</span>
                       ) : null}
                       {event.title}
-                    </Link>
+                    </button>
                   </li>
                 ))}
               </ul>

@@ -75,6 +75,7 @@ export async function getPrimaryNav(): Promise<NavItem[]> {
       children: [
         { label: "Photos", href: "/galleries/photos" },
         { label: "Videos", href: "/galleries/videos" },
+        { label: "Newsic TV", href: "/galleries/newsic" },
         { label: "Downloads", href: "/downloads" },
         { label: "Blogs & News", href: "/news" },
         { label: "Digital Tools", href: "/digital-tools" },

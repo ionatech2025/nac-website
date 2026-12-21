@@ -8,13 +8,17 @@ export type AboutFigure = {
 
 type Props = {
   figures: AboutFigure[];
+  className?: string;
 };
 
-export function AboutKeyFigures({ figures }: Props) {
+export function AboutKeyFigures({ figures, className }: Props) {
   if (figures.length === 0) return null;
 
   return (
-    <section className={styles.section} aria-labelledby="about-figures-heading">
+    <section
+      className={className ? `${styles.section} ${className}` : styles.section}
+      aria-labelledby="about-figures-heading"
+    >
       <h2 id="about-figures-heading" className={styles.heading}>
         NAC in numbers
       </h2>

@@ -6,16 +6,17 @@ import styles from "./video-gallery.module.css";
 
 type Props = {
   videos: GalleryVideo[];
+  emptyTitle?: string;
+  emptyMessage?: string;
 };
 
-export function VideoGallery({ videos }: Props) {
+export function VideoGallery({
+  videos,
+  emptyTitle = "No videos published yet",
+  emptyMessage = "Published video links will embed here when available.",
+}: Props) {
   if (videos.length === 0) {
-    return (
-      <EmptyState
-        title="No videos published yet"
-        message="Published video links will embed here when available."
-      />
-    );
+    return <EmptyState title={emptyTitle} message={emptyMessage} />;
   }
 
   return (

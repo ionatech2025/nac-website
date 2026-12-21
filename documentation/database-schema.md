@@ -434,7 +434,7 @@ Past vs upcoming = query on `endAt` / `startAt`, not a separate table.
 
 `PhotoImage` — albumId, mediaId, caption, altText, sortOrder  
 
-`VideoLink` — title, description, provider (`VideoProvider`), url, thumbnailMediaId?, hubId? (→ YouthHub; AD-B3-08), sortOrder, status  
+`VideoLink` — title, description, provider (`VideoProvider`), url, thumbnailMediaId?, hubId? (→ YouthHub; AD-B3-08), `isNewsic` (Newsic TV vs Videos), sortOrder, status  
 
 `DocumentCategory` — name, slug, sortOrder  
 

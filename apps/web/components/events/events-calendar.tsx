@@ -1,11 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
-  eventDateKey,
+  eachDateKey,
+  eventIsPast,
   formatFocusLabel,
-  parseFocusDate,
-  parseView,
   shiftFocus,
   toDateKey,
   weekDays,
@@ -17,8 +16,11 @@ import styles from "./events-calendar.module.css";
 
 type Props = {
   events: PublicEvent[];
-  initialView?: string;
-  initialDate?: string;
+  view: CalendarView;
+  focus: Date;
+  onViewChange: (view: CalendarView) => void;
+  onFocusChange: (date: Date) => void;
+  onOpen: (event: PublicEvent) => void;
 };
 
 const VIEWS: { id: CalendarView; label: string }[] = [
@@ -28,26 +30,33 @@ const VIEWS: { id: CalendarView; label: string }[] = [
   { id: "year", label: "Year" },
 ];
 
-export function EventsCalendar({ events, initialView, initialDate }: Props) {
-  const [view, setView] = useState<CalendarView>(parseView(initialView));
-  const [focus, setFocus] = useState(() => parseFocusDate(initialDate));
+export function EventsCalendar({
+  events,
+  view,
+  focus,
+  onViewChange,
+  onFocusChange,
+  onOpen,
+}: Props) {
+  const active = useMemo(
+    () => events.filter((event) => !eventIsPast(event.endAt)),
+    [events],
+  );
 
   const byDay = useMemo(() => {
     const map = new Map<string, PublicEvent[]>();
-    for (const event of events) {
-      const key = eventDateKey(event.startAt, event.timezone);
-      const list = map.get(key) ?? [];
-      list.push(event);
-      map.set(key, list);
+    for (const event of active) {
+      for (const key of eachDateKey(event.startAt, event.endAt, event.timezone)) {
+        const list = map.get(key) ?? [];
+        list.push(event);
+        map.set(key, list);
+      }
     }
     return map;
-  }, [events]);
-
-  const label = formatFocusLabel(view, focus);
-  const focusKey = toDateKey(focus);
+  }, [active]);
 
   function go(direction: -1 | 1) {
-    setFocus((current) => shiftFocus(view, current, direction));
+    onFocusChange(shiftFocus(view, focus, direction));
   }
 
   return (
@@ -61,7 +70,7 @@ export function EventsCalendar({ events, initialView, initialDate }: Props) {
               role="tab"
               aria-selected={view === item.id}
               className={view === item.id ? styles.viewActive : styles.view}
-              onClick={() => setView(item.id)}
+              onClick={() => onViewChange(item.id)}
             >
               {item.label}
             </button>
@@ -71,30 +80,33 @@ export function EventsCalendar({ events, initialView, initialDate }: Props) {
           <button type="button" className={styles.navBtn} onClick={() => go(-1)}>
             Previous
           </button>
-          <p className={styles.focusLabel} aria-live="polite">
-            {label}
-          </p>
+          <p className={styles.focusLabel}>{formatFocusLabel(view, focus)}</p>
           <button type="button" className={styles.navBtn} onClick={() => go(1)}>
             Next
           </button>
         </div>
       </div>
 
-      {view === "month" ? <MonthView focus={focus} byDay={byDay} /> : null}
-      {view === "week" ? <RangeView days={weekDays(focus)} byDay={byDay} /> : null}
-      {view === "day" ? <RangeView days={[focus]} byDay={byDay} /> : null}
+      {view === "month" ? (
+        <MonthView focus={focus} events={active} onOpen={onOpen} />
+      ) : null}
+      {view === "week" ? (
+        <RangeView days={weekDays(focus)} byDay={byDay} onOpen={onOpen} />
+      ) : null}
+      {view === "day" ? (
+        <RangeView days={[focus]} byDay={byDay} onOpen={onOpen} />
+      ) : null}
       {view === "year" ? (
         <YearView
           year={focus.getFullYear()}
           byDay={byDay}
           onSelectMonth={(date) => {
-            setFocus(date);
-            setView("month");
+            onFocusChange(date);
+            onViewChange("month");
           }}
         />
       ) : null}
-
-      <p className={styles.hint}>Focus day: {focusKey}</p>
+      <p className={styles.hint}>Showing events that have not ended. Focus: {toDateKey(focus)}</p>
     </section>
   );
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { EventsCalendar } from "@/components/events/events-calendar";
-import { UpcomingEvents } from "@/components/events/upcoming-events";
+import { EventsBoard } from "@/components/events/events-board";
 import {
   listAllPublicEvents,
+  listPastEvents,
   listUpcomingEvents,
 } from "@/lib/events-data";
 import { publicPageMetadata } from "@/lib/page-metadata";
@@ -21,8 +21,9 @@ type Props = {
 
 export default async function EventsPage({ searchParams }: Props) {
   const params = await searchParams;
-  const [upcoming, all] = await Promise.all([
-    listUpcomingEvents(),
+  const [upcoming, past, all] = await Promise.all([
+    listUpcomingEvents(12),
+    listPastEvents(8),
     listAllPublicEvents(),
   ]);
 
@@ -36,12 +37,13 @@ export default async function EventsPage({ searchParams }: Props) {
         Calendar views for upcoming activity across the network. Times are shown
         in Africa/Kampala unless noted otherwise.
       </p>
-      <EventsCalendar
+      <EventsBoard
         events={all}
+        upcoming={upcoming}
+        past={past}
         initialView={params.view}
         initialDate={params.date}
       />
-      <UpcomingEvents events={upcoming} />
     </section>
   );
 }

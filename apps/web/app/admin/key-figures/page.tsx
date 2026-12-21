@@ -19,7 +19,7 @@ export default async function KeyFiguresPage() {
       <div className={formClass}>
         <FormSection
           title="Live figures"
-          description="Youth Spaces, Member Organizations, Programmes, Membership Requests, and Inquiries update automatically from live data."
+          description="Youth Spaces, Member Organizations, and Programmes update from live data. Membership Requests and Inquiries are hidden on the public site until those inboxes are in use."
           single
         >
           {figures.length === 0 ? (

@@ -55,3 +55,5 @@
 - [x] Unsupported providers fail gracefully.
 
 Hub-tagged videos (AD-B3-08) stay in this gallery. The hub page is FE-E6-08; do not filter them out of `/videos` here.
+
+Newsic TV videos (`isNewsic`) are listed at `/galleries/newsic` via `listPublishedVideos(limit, true)` and are excluded from `/galleries/videos`, the homepage videos block, and hub video lists.

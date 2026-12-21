@@ -82,6 +82,29 @@ export function weekDays(focus: Date): Date[] {
   return Array.from({ length: 7 }, (_, i) => addDays(start, i));
 }
 
+export function eventIsPast(endAt: string, now = Date.now()): boolean {
+  return new Date(endAt).getTime() < now;
+}
+
+/** Inclusive calendar days from start through end, in the event timezone. */
+export function eachDateKey(
+  startIso: string,
+  endIso: string,
+  timezone: string,
+): string[] {
+  const start = eventDateKey(startIso, timezone);
+  const end = eventDateKey(endIso, timezone);
+  const keys: string[] = [];
+  let cursor = parseFocusDate(start);
+  for (let i = 0; i < 62; i += 1) {
+    const key = toDateKey(cursor);
+    keys.push(key);
+    if (key >= end) break;
+    cursor = addDays(cursor, 1);
+  }
+  return keys;
+}
+
 export function eventDateKey(iso: string, timezone: string): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: timezone,

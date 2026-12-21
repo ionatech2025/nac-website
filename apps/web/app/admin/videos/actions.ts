@@ -17,6 +17,7 @@ const fields = z.object({
   description: optionalRichText(5000),
   sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
   hubId: z.uuid().optional(),
+  isNewsic: z.boolean(),
 });
 
 function s(formData: FormData, key: string): string {
@@ -40,6 +41,8 @@ async function revalidateVideo(
   revalidatePath("/admin/videos");
   if (id) revalidatePath(`/admin/videos/${id}`);
   revalidatePath("/galleries/videos");
+  revalidatePath("/galleries/newsic");
+  revalidateSite();
   if (hubSlugNow) revalidatePath(`/youth-spaces/${hubSlugNow}`);
   if (previousHubSlug && previousHubSlug !== hubSlugNow) {
     revalidatePath(`/youth-spaces/${previousHubSlug}`);
@@ -53,10 +56,14 @@ function parseFields(formData: FormData, errorPath: string) {
     description: s(formData, "description") || undefined,
     sortOrder: s(formData, "sortOrder") || "0",
     hubId: hubRaw || undefined,
+    isNewsic: s(formData, "isNewsic") === "on",
   });
   const video = parseVideoUrl(s(formData, "url"));
   if (!parsed.success) redirect(`${errorPath}?error=validation`);
   if (!video.ok) redirect(`${errorPath}?error=url-${video.error}`);
+  if (parsed.data.isNewsic && video.provider !== "YOUTUBE") {
+    redirect(`${errorPath}?error=newsic`);
+  }
   return {
     ...parsed.data,
     hubId: parsed.data.hubId ?? null,
@@ -93,6 +100,7 @@ export async function createVideo(formData: FormData) {
       url: data.url,
       sortOrder: data.sortOrder,
       hubId: data.hubId,
+      isNewsic: data.isNewsic,
       thumbnailMediaId,
       status: "DRAFT",
     },
@@ -127,6 +135,7 @@ export async function updateVideo(id: string, formData: FormData) {
     url: string;
     sortOrder: number;
     hubId: string | null;
+    isNewsic: boolean;
     thumbnailMediaId?: string;
   } = {
     title: data.title,
@@ -135,6 +144,7 @@ export async function updateVideo(id: string, formData: FormData) {
     url: data.url,
     sortOrder: data.sortOrder,
     hubId: data.hubId,
+    isNewsic: data.isNewsic,
   };
 
   const source = uploadSourceFromForm(formData, "thumbnail");

@@ -7,7 +7,7 @@ import styles from "./galleries.module.css";
 export const metadata: Metadata = publicPageMetadata({
   title: "Media Center",
   description:
-    "Explore NAC photos, videos, and documents from programmes, youth spaces, and network events.",
+    "Explore NAC photos, videos, Newsic TV, and documents from programmes, youth spaces, and network events.",
   path: "/galleries",
 });
 
@@ -21,7 +21,7 @@ export default function GalleriesPage() {
             Media Center
           </h1>
           <p className={styles.lead}>
-            Explore our gallery of photos, videos, and documents from NAC
+            Explore our gallery of photos, videos, Newsic TV, and documents from NAC
             programmes, youth spaces, and network events.
           </p>
         </div>
@@ -44,6 +44,14 @@ export default function GalleriesPage() {
               <span className={styles.cardTitle}>Videos</span>
               <span className={styles.cardCopy}>
                 Embedded stories and programme films from YouTube and Vimeo.
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link className={styles.card} href="/galleries/newsic">
+              <span className={styles.cardTitle}>Newsic TV</span>
+              <span className={styles.cardCopy}>
+                Newsic TV programmes from NAC, played from YouTube.
               </span>
             </Link>
           </li>

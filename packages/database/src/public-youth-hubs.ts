@@ -78,7 +78,7 @@ export async function getPublishedYouthHubBySlug(slug: string) {
         },
       },
       videos: {
-        where: { status: "PUBLISHED" },
+        where: { status: "PUBLISHED", isNewsic: false },
         orderBy: VIDEO_ORDER,
         select: {
           id: true,
