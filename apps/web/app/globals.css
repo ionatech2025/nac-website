@@ -16,7 +16,7 @@
   --nac-green: var(--nac-orange);
   --nac-green-deep: var(--nac-orange-deep);
   --nac-green-soft: var(--nac-orange-soft);
-  --nac-accent: var(--nac-blue);
+  --nac-accent: var(--nac-orange);
   --nac-accent-deep: var(--nac-blue-deep);
   --nac-max: 72rem;
   --nac-gutter: clamp(1rem, 3.5vw, 1.75rem);

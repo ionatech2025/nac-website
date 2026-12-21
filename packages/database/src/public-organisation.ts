@@ -136,18 +136,13 @@ export async function ensureAboutPage() {
  * Live counts — published content plus public form submission totals.
  */
 export async function listKeyFigures() {
-  const [
-    youthSpaces,
-    memberOrganisations,
-    programmes,
-    membershipRequests,
-    inquiries,
-  ] = await Promise.all([
+  const [youthSpaces, memberOrganisations, programmes] = await Promise.all([
     prisma.youthSpace.count({ where: { status: "PUBLISHED" } }),
     prisma.memberOrganisation.count({ where: { status: "PUBLISHED" } }),
     prisma.programme.count({ where: { status: "PUBLISHED" } }),
-    prisma.membershipApplication.count(),
-    prisma.inquiry.count(),
+    // Restore with the figures below when public totals should show again:
+    // prisma.membershipApplication.count(),
+    // prisma.inquiry.count(),
   ]);
 
   return [
@@ -166,16 +161,9 @@ export async function listKeyFigures() {
       label: "Programmes",
       value: String(programmes),
     },
-    // {
-    //   id: "membership-requests",
-    //   label: "Membership Requests",
-    //   value: String(membershipRequests),
-    // },
-    // {
-    //   id: "inquiries",
-    //   label: "Inquiries",
-    //   value: String(inquiries),
-    // },
+    // Restore when the platform starts receiving these:
+    // { id: "membership-requests", label: "Membership Requests", value: String(membershipRequests) },
+    // { id: "inquiries", label: "Inquiries", value: String(inquiries) },
   ];
 }
 

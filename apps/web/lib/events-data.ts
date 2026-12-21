@@ -129,6 +129,11 @@ export async function listUpcomingEvents(limit = 50): Promise<PublicEvent[]> {
   return rows.map(toPublic);
 }
 
+export async function listPastEvents(limit = 8): Promise<PublicEvent[]> {
+  const rows = await listPublishedPastEvents(limit);
+  return rows.map(toPublic);
+}
+
 export async function listPastEventsPage(request: {
   page?: number;
   pageSize?: number;
