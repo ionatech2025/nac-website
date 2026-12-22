@@ -27,7 +27,7 @@ export function ProgrammeDetailView({
       <div className={styles.body}>
         <div className={styles.layout}>
           <div className={styles.main}>
-            {programme.summary ? (
+            {/* {programme.summary ? (
               <section
                 className={styles.summaryCard}
                 aria-labelledby="summary-heading"
@@ -37,7 +37,7 @@ export function ProgrammeDetailView({
                 </h2>
                 <p className={styles.summaryCopy}>{programme.summary}</p>
               </section>
-            ) : null}
+            ) : null} */}
 
             {programme.body ? (
               <section aria-labelledby="about-heading">
