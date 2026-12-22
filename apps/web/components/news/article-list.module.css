@@ -1,11 +1,23 @@
 .wrap {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   display: grid;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .list {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.1rem;
   list-style: none;
+}
+
+@media (min-width: 720px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

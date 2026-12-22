@@ -1,27 +1,45 @@
 .page {
   max-width: var(--nac-max);
   margin: 0 auto;
-  padding: 1.75rem 1.25rem 3.5rem;
+  padding: 1.75rem var(--nac-gutter) 3.5rem;
 }
 
-.eyebrow {
-  font-size: 0.85rem;
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.88rem;
   font-weight: 650;
+  color: var(--nac-muted);
 }
 
-.eyebrow a {
+.crumbs a {
   color: var(--nac-green-deep);
   text-decoration: none;
 }
 
-.eyebrow a:hover,
-.eyebrow a:focus-visible {
+.crumbs a:hover,
+.crumbs a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
+.pill {
+  display: inline-flex;
+  margin-top: 0.9rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(232 111 18 / 0.12);
+  color: var(--nac-orange-deep);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
 .title {
   margin-top: 0.75rem;
+  max-width: 18ch;
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 650;
@@ -30,25 +48,40 @@
   color: var(--nac-ink);
 }
 
-.meta {
+.byline {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  margin-top: 0.85rem;
-  color: var(--nac-muted);
-  font-size: 0.95rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--nac-orange);
+  color: #fff;
+  font-weight: 750;
+  font-size: 0.85rem;
 }
 
 .author {
-  font-weight: 650;
+  font-weight: 700;
   color: var(--nac-ink);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  color: var(--nac-muted);
+  font-size: 0.92rem;
 }
 
 .hero {
   margin-top: 1.5rem;
-  overflow: hidden;
-  border-radius: 1rem;
-  background: var(--nac-surface);
 }
 
 .heroImage {
@@ -56,28 +89,42 @@
   height: auto;
   display: block;
   object-fit: cover;
+  border-radius: 1rem;
+  background: var(--nac-surface);
 }
 
-.body {
-  margin-top: 1.75rem;
-  max-width: 42rem;
-  color: var(--nac-ink);
-  font-size: 1.05rem;
-  line-height: 1.65;
+.cta {
+  margin-top: 2.25rem;
+  padding: 1.4rem 1.3rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, var(--nac-orange), var(--nac-orange-deep));
+  color: #fff;
 }
 
-.body :global(p + p),
-.body :global(ul),
-.body :global(h2),
-.body :global(h3) {
-  margin-top: 0.95rem;
+.cta h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.6rem;
 }
 
-.body :global(ul) {
-  padding-left: 1.15rem;
+.cta p {
+  margin-top: 0.45rem;
+  max-width: 36rem;
+  line-height: 1.5;
 }
 
-.body :global(a) {
-  color: var(--nac-green-deep);
-  font-weight: 650;
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.ctaActions a {
+  display: inline-flex;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--nac-orange-deep);
+  font-weight: 700;
+  text-decoration: none;
 }

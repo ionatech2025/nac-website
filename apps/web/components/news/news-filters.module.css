@@ -1,0 +1,33 @@
+.nav {
+  margin-top: 1.35rem;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.pill,
+.active {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.pill {
+  background: #fff;
+  border: 1px solid var(--nac-line);
+  color: var(--nac-ink);
+}
+
+.active {
+  background: var(--nac-orange);
+  color: #fff;
+}

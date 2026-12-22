@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { ExternalLink } from "@/components/external-link";
 import { EmptyState } from "@/components/content-states";
 import { publicPageMetadata } from "@/lib/page-metadata";
@@ -19,6 +20,7 @@ export default async function DigitalToolsPage() {
     <div className={styles.page}>
       <header className={styles.hero}>
         <div className={styles.heroInner}>
+          <PageBreadcrumbs tone="onDark" items={[{ label: "Digital Tools" }]} />
           <p className={styles.eyebrow}>Resources</p>
           <h1 className={styles.title}>Digital Tools</h1>
           <p className={styles.lead}>

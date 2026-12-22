@@ -8,9 +8,17 @@ type Props = {
   articles: ArticleListItem[];
   page: number;
   pageCount: number;
+  programme?: string;
+  badges?: Record<string, string>;
 };
 
-export function ArticleList({ articles, page, pageCount }: Props) {
+export function ArticleList({
+  articles,
+  page,
+  pageCount,
+  programme,
+  badges = {},
+}: Props) {
   if (articles.length === 0) {
     return (
       <EmptyState
@@ -24,10 +32,14 @@ export function ArticleList({ articles, page, pageCount }: Props) {
     <div className={styles.wrap}>
       <ul className={styles.list}>
         {articles.map((article) => (
-          <ArticleCard key={article.id} article={article} />
+          <ArticleCard
+            key={article.id}
+            article={article}
+            badge={badges[article.slug] ?? null}
+          />
         ))}
       </ul>
-      <NewsPagination page={page} pageCount={pageCount} />
+      <NewsPagination page={page} pageCount={pageCount} programme={programme} />
     </div>
   );
 }

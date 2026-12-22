@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ExternalLink } from "@/components/external-link";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { ShareLinks } from "@/components/share-links";
 import { formatEventWhen, type PublicEvent } from "@/lib/events-data";
 import { RichText } from "@/lib/rich-text-view";
@@ -13,9 +13,12 @@ type Props = {
 export function EventDetailView({ event }: Props) {
   return (
     <article className={styles.page}>
-      <p className={styles.eyebrow}>
-        <Link href="/events">Events</Link>
-      </p>
+      <PageBreadcrumbs
+        items={[
+          { href: "/events", label: "Events" },
+          { label: event.title },
+        ]}
+      />
       {event.cancelled ? (
         <p className={styles.cancelled}>Cancelled</p>
       ) : null}

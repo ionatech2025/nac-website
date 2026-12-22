@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { getPrivacyPageContent } from "@/lib/privacy-data";
 import { publicPageMetadata } from "@/lib/page-metadata";
 import { RichText } from "@/lib/rich-text-view";
@@ -16,6 +17,7 @@ export default async function PrivacyPage() {
 
   return (
     <article className={styles.page}>
+      <PageBreadcrumbs items={[{ label: page.title }]} />
       <p className={styles.eyebrow}>Network for Active Citizens</p>
       <h1 className={styles.title}>{page.title}</h1>
       <RichText text={page.body} className={styles.body} />

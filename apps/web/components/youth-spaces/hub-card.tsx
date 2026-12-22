@@ -19,10 +19,10 @@ export function HubCard({ hub }: Props) {
               <Image
                 src={hub.image.url}
                 alt={hub.image.altText}
-                width={960}
-                height={960}
+                width={640}
+                height={480}
                 className={styles.image}
-                sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                sizes="(max-width: 720px) 100vw, 50vw"
               />
             ) : (
               <div className={styles.placeholder} aria-hidden="true" />

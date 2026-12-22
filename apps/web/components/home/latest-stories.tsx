@@ -2,12 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { EmptyState } from "@/components/content-states";
 import type { HomeStory } from "@/lib/home-data";
+import { formatArticleDate } from "@/lib/news-data";
 import { SectionShell } from "./section-shell";
 import styles from "./latest-stories.module.css";
 
 type Props = {
   stories: HomeStory[];
 };
+
+function StoryMeta({ publishedAt }: { publishedAt: string | null }) {
+  const dateLabel = formatArticleDate(publishedAt);
+  if (!dateLabel) return null;
+  return <p className={styles.meta}>{dateLabel}</p>;
+}
 
 export function LatestStories({ stories }: Props) {
   const [featured, ...rest] = stories;
@@ -42,10 +49,13 @@ export function LatestStories({ stories }: Props) {
                 </div>
               ) : null}
               <div className={styles.copy}>
+                <StoryMeta publishedAt={featured.publishedAt} />
                 <h3 className={styles.title}>
                   <Link href={`/news/${featured.slug}`}>{featured.title}</Link>
                 </h3>
-                <p className={styles.excerpt}>{featured.excerpt}</p>
+                {featured.excerpt ? (
+                  <p className={styles.excerpt}>{featured.excerpt}</p>
+                ) : null}
                 <Link className={styles.more} href={`/news/${featured.slug}`}>
                   Read story
                 </Link>
@@ -56,23 +66,36 @@ export function LatestStories({ stories }: Props) {
           {rest.length > 0 ? (
             <ul className={styles.list}>
               {rest.map((story) => (
-                <li key={story.id} className={styles.item}>
+                <li
+                  key={story.id}
+                  className={
+                    story.imageUrl
+                      ? `${styles.item} ${styles.itemWithMedia}`
+                      : styles.item
+                  }
+                >
                   {story.imageUrl ? (
-                    <div className={styles.media}>
+                    <Link
+                      href={`/news/${story.slug}`}
+                      className={styles.media}
+                    >
                       <Image
                         src={story.imageUrl}
                         alt={story.imageAlt ?? ""}
                         fill
-                        sizes="(max-width: 700px) 100vw, 280px"
+                        sizes="(max-width: 700px) 100vw, 160px"
                         className={styles.image}
                       />
-                    </div>
+                    </Link>
                   ) : null}
                   <div className={styles.copy}>
+                    <StoryMeta publishedAt={story.publishedAt} />
                     <h3 className={styles.smallTitle}>
                       <Link href={`/news/${story.slug}`}>{story.title}</Link>
                     </h3>
-                    <p className={styles.excerpt}>{story.excerpt}</p>
+                    {story.excerpt ? (
+                      <p className={styles.excerpt}>{story.excerpt}</p>
+                    ) : null}
                   </div>
                 </li>
               ))}

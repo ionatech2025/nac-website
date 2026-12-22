@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { DocumentFilters } from "@/components/downloads/document-filters";
 import { DocumentList } from "@/components/downloads/document-list";
 import { MediaTabs } from "@/components/galleries/media-tabs";
@@ -35,6 +36,13 @@ export default async function DownloadsPage({ searchParams }: Props) {
     <section className={styles.page} aria-labelledby="downloads-heading">
       <header className={styles.hero}>
         <div className={styles.heroInner}>
+          <PageBreadcrumbs
+            tone="onDark"
+            items={[
+              { href: "/galleries", label: "Media Center" },
+              { label: "Downloads" },
+            ]}
+          />
           <p className={styles.eyebrow}>Media Center</p>
           <h1 id="downloads-heading" className={styles.title}>
             Documents

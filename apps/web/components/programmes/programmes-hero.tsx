@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import type { ProgrammeImage } from "@/lib/programmes-data";
 import styles from "./programmes-hero.module.css";
 
@@ -25,6 +26,7 @@ export function ProgrammesHero({ image }: Props) {
         <div className={styles.wash} aria-hidden="true" />
       </div>
       <div className={styles.content}>
+        <PageBreadcrumbs tone="onDark" items={[{ label: "Programmes" }]} />
         <h1 id="programmes-heading" className={styles.title}>
           All Programmes
         </h1>

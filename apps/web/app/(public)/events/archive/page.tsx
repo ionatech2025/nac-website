@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { PastEventsList } from "@/components/events/past-events-list";
 import { listPastEventsPage } from "@/lib/events-data";
 import { publicPageMetadata } from "@/lib/page-metadata";
@@ -21,6 +22,12 @@ export default async function PastEventsArchivePage({ searchParams }: Props) {
 
   return (
     <section className={styles.page} aria-labelledby="archive-heading">
+      <PageBreadcrumbs
+        items={[
+          { href: "/events", label: "Events" },
+          { label: "Past events" },
+        ]}
+      />
       <p className={styles.eyebrow}>Network for Active Citizens</p>
       <h1 id="archive-heading" className={styles.title}>
         Past events

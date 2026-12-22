@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import type { ProgrammeImage } from "@/lib/programmes-data";
 import styles from "./programme-detail-hero.module.css";
 
@@ -28,13 +28,13 @@ export function ProgrammeDetailHero({ title, image }: Props) {
       </div>
 
       <div className={styles.content}>
-        <nav className={styles.crumbs} aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">›</span>
-          <Link href="/programmes">Programmes</Link>
-          <span aria-hidden="true">›</span>
-          <span>{title}</span>
-        </nav>
+        <PageBreadcrumbs
+          tone="onDark"
+          items={[
+            { href: "/programmes", label: "Programmes" },
+            { label: title },
+          ]}
+        />
         <h1 className={styles.title}>{title}</h1>
       </div>
     </header>

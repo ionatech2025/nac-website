@@ -4,9 +4,15 @@
 
 import {
   getPublishedArticleBySlug,
+  listPublishedArticles,
   listPublishedArticlesPage,
   mediaVariantUrl,
 } from "@repo/database";
+import { articleReadMinutes } from "./article-structure";
+import {
+  articleMatchesTopic,
+  type ArticleTopic,
+} from "./article-topics";
 
 export type ArticleImage = {
   url: string;
@@ -20,6 +26,7 @@ export type ArticleListItem = {
   excerpt: string | null;
   publishedAt: string | null;
   coverImage: ArticleImage | null;
+  readMinutes: number;
 };
 
 export type ArticleDetail = ArticleListItem & {
@@ -38,6 +45,21 @@ export type ArticlesPage = {
   pageCount: number;
 };
 
+type ArticleRow = {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  body: string;
+  publishedAt: Date | null;
+  coverImage: {
+    url: string;
+    altText: string | null;
+    thumbUrl?: string | null;
+    mediumUrl?: string | null;
+  } | null;
+};
+
 function toImage(
   media: {
     url: string;
@@ -54,19 +76,7 @@ function toImage(
   };
 }
 
-function toListItem(article: {
-  id: string;
-  title: string;
-  slug: string;
-  excerpt: string | null;
-  publishedAt: Date | null;
-  coverImage: {
-    url: string;
-    altText: string | null;
-    thumbUrl?: string | null;
-    mediumUrl?: string | null;
-  } | null;
-}): ArticleListItem {
+function toListItem(article: ArticleRow): ArticleListItem {
   return {
     id: article.id,
     title: article.title,
@@ -74,6 +84,7 @@ function toListItem(article: {
     excerpt: article.excerpt?.trim() || null,
     publishedAt: article.publishedAt?.toISOString() ?? null,
     coverImage: toImage(article.coverImage, article.title),
+    readMinutes: articleReadMinutes(article.body),
   };
 }
 
@@ -90,6 +101,59 @@ export async function listArticlesPage(request: {
     total: page.total,
     pageCount: page.pageCount,
   };
+}
+
+/** Index listing with optional topic filter. */
+export async function listArticlesIndex(request: {
+  page?: number;
+  pageSize?: number;
+  topic?: ArticleTopic | null;
+} = {}): Promise<ArticlesPage & { featured: ArticleListItem | null }> {
+  const pageSize = request.pageSize ?? 12;
+  const page = Math.max(1, request.page ?? 1);
+  const rows = (await listPublishedArticles(100)).filter((article) =>
+    request.topic
+      ? articleMatchesTopic(
+          {
+            title: article.title,
+            excerpt: article.excerpt,
+            body: article.body,
+          },
+          request.topic,
+        )
+      : true,
+  );
+  const featuredRow = page === 1 ? rows[0] ?? null : null;
+  const rest = featuredRow ? rows.slice(1) : rows;
+  const start = (page - 1) * pageSize;
+  const items = rest.slice(start, start + pageSize).map(toListItem);
+  const total = rest.length;
+  return {
+    featured: featuredRow ? toListItem(featuredRow) : null,
+    items,
+    page,
+    pageSize,
+    total,
+    pageCount: Math.max(1, Math.ceil(total / pageSize) || 1),
+  };
+}
+
+export async function listRelatedArticles(
+  slug: string,
+  topic: ArticleTopic | null,
+  limit = 3,
+): Promise<ArticleListItem[]> {
+  const rows = await listPublishedArticles(50);
+  const related = rows.filter((article) => {
+    if (article.slug === slug) return false;
+    if (!topic) return true;
+    return articleMatchesTopic(
+      { title: article.title, excerpt: article.excerpt, body: article.body },
+      topic,
+    );
+  });
+  const pool = related.length > 0 ? related : rows.filter((article) => article.slug !== slug);
+  return pool.slice(0, limit).map(toListItem);
 }
 
 /** Detail (FE-E7-02): null unless published. */

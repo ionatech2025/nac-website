@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { ComplaintForm } from "@/components/complaints/complaint-form";
 import { ComplaintIntro } from "@/components/complaints/complaint-intro";
 import { ContactLocationBlock } from "@/components/contact/contact-location-block";
@@ -20,6 +21,12 @@ export default async function ComplaintsPage() {
 
   return (
     <section className={styles.page} aria-labelledby="complaints-heading">
+      <PageBreadcrumbs
+        items={[
+          { href: "/contact", label: "Contact Us" },
+          { label: "Complaints & feedback" },
+        ]}
+      />
       <p className={styles.eyebrow}>Network for Active Citizens</p>
       <h1 id="complaints-heading" className={styles.title}>
         Complaints &amp; feedback

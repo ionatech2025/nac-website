@@ -4,13 +4,18 @@ import styles from "./news-pagination.module.css";
 type Props = {
   page: number;
   pageCount: number;
+  programme?: string;
 };
 
-function hrefFor(page: number): string {
-  return page <= 1 ? "/news" : `/news?page=${page}`;
+function hrefFor(page: number, programme?: string): string {
+  const params = new URLSearchParams();
+  if (programme) params.set("programme", programme);
+  if (page > 1) params.set("page", String(page));
+  const query = params.toString();
+  return query ? `/news?${query}` : "/news";
 }
 
-export function NewsPagination({ page, pageCount }: Props) {
+export function NewsPagination({ page, pageCount, programme }: Props) {
   if (pageCount <= 1) return null;
 
   const prev = page > 1 ? page - 1 : null;
@@ -19,7 +24,7 @@ export function NewsPagination({ page, pageCount }: Props) {
   return (
     <nav className={styles.nav} aria-label="News pages">
       {prev ? (
-        <Link className={styles.link} href={hrefFor(prev)} rel="prev">
+        <Link className={styles.link} href={hrefFor(prev, programme)} rel="prev">
           Previous
         </Link>
       ) : (
@@ -29,7 +34,7 @@ export function NewsPagination({ page, pageCount }: Props) {
         Page {page} of {pageCount}
       </p>
       {next ? (
-        <Link className={styles.link} href={hrefFor(next)} rel="next">
+        <Link className={styles.link} href={hrefFor(next, programme)} rel="next">
           Next
         </Link>
       ) : (

@@ -1,0 +1,48 @@
+.body {
+  margin-top: 1.75rem;
+  max-width: 42rem;
+  color: var(--nac-ink);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.body :global(h2),
+.body :global(h3) {
+  margin-top: 1.6rem;
+  scroll-margin-top: 8.5rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.body :global(h2) {
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+}
+
+.body :global(h3) {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+}
+
+.body :global(p + p),
+.body :global(ul),
+.body :global(h2 + p),
+.body :global(h3 + p) {
+  margin-top: 0.95rem;
+}
+
+.body :global(ul) {
+  padding-left: 1.15rem;
+}
+
+.body :global(a) {
+  color: var(--nac-orange-deep);
+}
+
+.body :global(strong) {
+  font-weight: 750;
+}
+
+.body :global(em) {
+  font-style: italic;
+}

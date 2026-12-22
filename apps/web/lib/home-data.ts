@@ -34,6 +34,7 @@ export type HomeStory = {
   title: string;
   slug: string;
   excerpt: string;
+  publishedAt: string | null;
   imageUrl?: string;
   imageAlt?: string;
 };
@@ -105,7 +106,7 @@ export async function getHomePageData(): Promise<HomePageData> {
     getPublishedAboutPage(),
     listPublishedSlideshowImages(20),
     listPublishedArticles(3),
-    listPublishedVideos(6),
+    listPublishedVideos(2),
     listPublishedFeaturedConcepts(20),
     listPublishedPartners(50),
     listKeyFigures(),
@@ -131,6 +132,7 @@ export async function getHomePageData(): Promise<HomePageData> {
       title: article.title,
       slug: article.slug,
       excerpt: article.excerpt?.trim() || "",
+      publishedAt: article.publishedAt?.toISOString() ?? null,
       imageUrl: article.coverImage
         ? mediaVariantUrl(article.coverImage, "medium")
         : undefined,

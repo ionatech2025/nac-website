@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MEMBERSHIP_CATEGORIES } from "@repo/database";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { MemberOrgList } from "@/components/member-organisations/member-org-list";
 import { MembershipApplyForm } from "@/components/member-organisations/membership-apply-form";
 import { MembershipFloatCta } from "@/components/member-organisations/membership-float-cta";
@@ -33,6 +34,12 @@ export default async function MemberOrganisationsPage({ searchParams }: Props) {
 
   return (
     <div className={styles.page}>
+      <PageBreadcrumbs
+        items={[
+          { href: "/about", label: "About NAC" },
+          { label: "Member organisations" },
+        ]}
+      />
       <header className={styles.hero}>
         <MembershipWhyJoin />
         <div className={styles.heroForm}>
