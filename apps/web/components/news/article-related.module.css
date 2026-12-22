@@ -1,0 +1,21 @@
+.section {
+  margin-top: 2.4rem;
+}
+
+.section h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+@media (min-width: 800px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

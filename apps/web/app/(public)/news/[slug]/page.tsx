@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleDetailView } from "@/components/news/article-detail";
-import { getArticleBySlug } from "@/lib/news-data";
+import {
+  listArticleTopics,
+  resolveArticlePartners,
+  topicForArticle,
+} from "@/lib/article-page-data";
+import { structureArticleBody } from "@/lib/article-structure";
+import { getArticleBySlug, listRelatedArticles } from "@/lib/news-data";
 import { publicPageMetadata } from "@/lib/page-metadata";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -32,5 +38,20 @@ export default async function ArticleDetailPage({ params }: Props) {
   const article = await getArticleBySlug(slug);
   if (!article) notFound();
 
-  return <ArticleDetailView article={article} />;
+  const topics = await listArticleTopics();
+  const topic = topicForArticle(article, topics);
+  const structured = structureArticleBody(article.body);
+  const [partners, related] = await Promise.all([
+    resolveArticlePartners(structured.partners),
+    listRelatedArticles(article.slug, topic),
+  ]);
+
+  return (
+    <ArticleDetailView
+      article={article}
+      topic={topic}
+      partners={partners}
+      related={related}
+    />
+  );
 }
