@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { publicPageMetadata } from "@/lib/page-metadata";
 import styles from "./get-involved.module.css";
 
@@ -36,6 +37,7 @@ export default function GetInvolvedPage() {
     <div className={styles.page}>
       <header className={styles.hero}>
         <div className={styles.heroInner}>
+          <PageBreadcrumbs tone="onDark" items={[{ label: "Get Involved" }]} />
           <p className={styles.eyebrow}>Network for Active Citizens</p>
           <h1 className={styles.title}>Get Involved</h1>
           <p className={styles.lead}>

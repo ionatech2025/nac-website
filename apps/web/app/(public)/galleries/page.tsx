@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { MediaTabs } from "@/components/galleries/media-tabs";
 import { publicPageMetadata } from "@/lib/page-metadata";
 import styles from "./galleries.module.css";
@@ -16,6 +17,7 @@ export default function GalleriesPage() {
     <section className={styles.page} aria-labelledby="media-heading">
       <header className={styles.hero}>
         <div className={styles.heroInner}>
+          <PageBreadcrumbs tone="onDark" items={[{ label: "Media Center" }]} />
           <p className={styles.eyebrow}>Network for Active Citizens</p>
           <h1 id="media-heading" className={styles.title}>
             Media Center

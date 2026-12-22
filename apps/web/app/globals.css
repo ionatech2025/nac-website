@@ -76,6 +76,13 @@ a {
   color: inherit;
 }
 
+.rich-text a {
+  color: var(--nac-orange-deep);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 img,
 svg {
   display: block;

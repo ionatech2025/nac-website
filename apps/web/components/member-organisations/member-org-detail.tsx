@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ExternalLink } from "@/components/external-link";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import type { MemberOrganisationDetail } from "@/lib/member-organisations-data";
 import { memberExternalLinkLabel } from "@/lib/member-link-label";
 import { RichText } from "@/lib/rich-text-view";
@@ -16,9 +16,13 @@ export function MemberOrgDetailView({ organisation }: Props) {
 
   return (
     <article className={styles.page}>
-      <p className={styles.eyebrow}>
-        <Link href="/member-organisations">Member organisations</Link>
-      </p>
+      <PageBreadcrumbs
+        items={[
+          { href: "/about", label: "About NAC" },
+          { href: "/member-organisations", label: "Member organisations" },
+          { label: organisation.name },
+        ]}
+      />
       <h1 className={styles.title}>{organisation.name}</h1>
 
       <div className={primary ? styles.intro : styles.introSolo}>

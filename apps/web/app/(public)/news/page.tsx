@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { MediaTabs } from "@/components/galleries/media-tabs";
 import { ArticleList } from "@/components/news/article-list";
 import { NewsFeatured } from "@/components/news/news-featured";
@@ -37,6 +38,7 @@ export default async function NewsPage({ searchParams }: Props) {
 
   return (
     <section className={styles.page} aria-labelledby="news-heading">
+      <PageBreadcrumbs items={[{ label: "Blogs & News" }]} />
       <p className={styles.eyebrow}>Media Center</p>
       <h1 id="news-heading" className={styles.title}>
         Blogs & News

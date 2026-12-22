@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { MediaTabs } from "@/components/galleries/media-tabs";
 import { VideoGallery } from "@/components/galleries/video-gallery";
 import { listVideos } from "@/lib/galleries-data";
@@ -18,6 +19,13 @@ export default async function NewsicGalleryPage() {
     <section className={styles.page} aria-labelledby="newsic-heading">
       <header className={styles.hero}>
         <div className={styles.heroInner}>
+          <PageBreadcrumbs
+            tone="onDark"
+            items={[
+              { href: "/galleries", label: "Media Center" },
+              { label: "Newsic TV" },
+            ]}
+          />
           <p className={styles.eyebrow}>Media Center</p>
           <h1 id="newsic-heading" className={styles.title}>
             Newsic TV

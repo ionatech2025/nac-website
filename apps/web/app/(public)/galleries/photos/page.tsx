@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { AlbumList } from "@/components/galleries/album-list";
 import { MediaTabs } from "@/components/galleries/media-tabs";
 import { listAlbumsPage } from "@/lib/galleries-data";
@@ -23,6 +24,13 @@ export default async function PhotoGalleryPage({ searchParams }: Props) {
     <section className={styles.page} aria-labelledby="photos-heading">
       <header className={styles.hero}>
         <div className={styles.heroInner}>
+          <PageBreadcrumbs
+            tone="onDark"
+            items={[
+              { href: "/galleries", label: "Media Center" },
+              { label: "Photos" },
+            ]}
+          />
           <p className={styles.eyebrow}>Media Center</p>
           <h1 id="photos-heading" className={styles.title}>
             Photos

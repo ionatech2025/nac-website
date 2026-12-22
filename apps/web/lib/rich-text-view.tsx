@@ -1,11 +1,47 @@
+"use client";
+
+import Link from "next/link";
 import { Fragment } from "react";
+import { useEntityLinks } from "@/components/entity-links-provider";
+import { splitEntityLinks } from "./entity-links";
 import { parseRichText, type RichInline } from "./rich-text";
+
+function LinkedText({ text }: { text: string }) {
+  const links = useEntityLinks();
+  const parts = splitEntityLinks(text, links);
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.href ? (
+          <Link key={i} href={part.href}>
+            {part.text}
+          </Link>
+        ) : (
+          <Fragment key={i}>{part.text}</Fragment>
+        ),
+      )}
+    </>
+  );
+}
 
 function Inline({ parts }: { parts: RichInline[] }) {
   return (
     <>
       {parts.map((part, i) => {
-        if (part.type === "strong") return <strong key={i}>{part.text}</strong>;
+        if (part.type === "strong") {
+          return (
+            <strong key={i}>
+              <LinkedText text={part.text} />
+            </strong>
+          );
+        }
+        if (part.type === "em") {
+          return (
+            <em key={i}>
+              <LinkedText text={part.text} />
+            </em>
+          );
+        }
         if (part.type === "link") {
           return (
             <a key={i} href={part.href} target="_blank" rel="noopener noreferrer">
@@ -13,7 +49,7 @@ function Inline({ parts }: { parts: RichInline[] }) {
             </a>
           );
         }
-        return <Fragment key={i}>{part.text}</Fragment>;
+        return <LinkedText key={i} text={part.text} />;
       })}
     </>
   );
@@ -27,7 +63,7 @@ export function RichText({ text, className }: { text: string | null | undefined;
   const blocks = parseRichText(text);
   if (blocks.length === 0) return null;
   return (
-    <div className={className}>
+    <div className={className ? `${className} rich-text` : "rich-text"}>
       {blocks.map((block, i) => {
         if (block.type === "heading") {
           const Tag = block.level === 2 ? "h2" : "h3";

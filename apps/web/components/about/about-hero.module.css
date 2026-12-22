@@ -35,8 +35,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at center, rgb(16 18 22 / 0.34), rgb(16 18 22 / 0.68)),
-    linear-gradient(180deg, rgb(16 18 22 / 0.4), rgb(16 18 22 / 0.62));
+    radial-gradient(circle at center, rgb(16 18 22 / 0.16), rgb(16 18 22 / 0.4)),
+    linear-gradient(180deg, rgb(16 18 22 / 0.2), rgb(16 18 22 / 0.36));
   pointer-events: none;
 }
 

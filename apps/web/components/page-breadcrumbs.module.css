@@ -1,0 +1,53 @@
+.nav {
+  margin: 0 0 0.9rem;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--nac-muted);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-width: 100%;
+}
+
+.item a,
+.item span:not(.sep) {
+  overflow-wrap: anywhere;
+}
+
+.sep {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.list a {
+  color: var(--nac-orange-deep);
+  text-decoration: none;
+}
+
+.list a:hover,
+.list a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.onDark .list {
+  color: rgb(255 255 255 / 0.82);
+}
+
+.onDark .list a {
+  color: #fff;
+}

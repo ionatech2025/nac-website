@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { RichText } from "@/lib/rich-text-view";
 import type { YouthHubDetail } from "@/lib/youth-spaces-data";
 import { HubSpaces } from "./hub-spaces";
@@ -20,9 +20,12 @@ export function HubDetailView({ hub }: Props) {
     <article className={styles.page}>
       <header className={styles.hero}>
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>
-            <Link href="/youth-spaces">Youth Hubs</Link>
-          </p>
+          <PageBreadcrumbs
+            items={[
+              { href: "/youth-spaces", label: "Youth Hubs" },
+              { label: hub.name },
+            ]}
+          />
           <h1 className={styles.title}>{hub.name}</h1>
         </div>
         {heroImage ? (

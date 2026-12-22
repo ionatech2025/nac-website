@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { PhotoLightbox } from "@/components/galleries/photo-lightbox";
 import { getAlbumBySlug } from "@/lib/galleries-data";
 import { publicPageMetadata } from "@/lib/page-metadata";
@@ -28,9 +28,14 @@ export default async function AlbumDetailPage({ params }: Props) {
     <section className={styles.page} aria-labelledby="album-heading">
       <header className={styles.hero}>
         <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>
-            <Link href="/galleries/photos">Photos</Link>
-          </p>
+          <PageBreadcrumbs
+            tone="onDark"
+            items={[
+              { href: "/galleries", label: "Media Center" },
+              { href: "/galleries/photos", label: "Photos" },
+              { label: album.title },
+            ]}
+          />
           <h1 id="album-heading" className={styles.title}>
             {album.title}
           </h1>

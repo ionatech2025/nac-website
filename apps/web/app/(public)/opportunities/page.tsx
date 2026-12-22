@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { OpportunityFilters } from "@/components/opportunities/opportunity-filters";
 import { OpportunityList } from "@/components/opportunities/opportunity-list";
 import {
@@ -63,6 +64,12 @@ export default async function OpportunitiesPage({ searchParams }: Props) {
 
   return (
     <section className={styles.page} aria-labelledby="opportunities-heading">
+      <PageBreadcrumbs
+        items={[
+          { href: "/get-involved", label: "Get Involved" },
+          { label: "Opportunities" },
+        ]}
+      />
       <p className={styles.eyebrow}>Network for Active Citizens</p>
       <h1 id="opportunities-heading" className={styles.title}>
         Opportunities

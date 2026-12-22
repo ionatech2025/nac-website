@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { ShareLinks } from "@/components/share-links";
 import {
   applyMailto,
@@ -28,11 +28,13 @@ export function OpportunityDetailView({ opportunity }: Props) {
 
   return (
     <article className={styles.page}>
-      <nav className={styles.crumb} aria-label="Breadcrumb">
-        <Link href="/opportunities">Opportunities</Link>
-        <span aria-hidden="true">/</span>
-        <span>{opportunity.title}</span>
-      </nav>
+      <PageBreadcrumbs
+        items={[
+          { href: "/get-involved", label: "Get Involved" },
+          { href: "/opportunities", label: "Opportunities" },
+          { label: opportunity.title },
+        ]}
+      />
 
       <div className={styles.layout}>
         <div className={styles.main}>

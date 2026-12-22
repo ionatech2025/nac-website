@@ -10,12 +10,13 @@ import { z } from "zod";
  *   "- " / "* "     → bullet list item
  *   "## " / "### "  → heading
  *   **bold**        → strong
+ *   *italic*        → emphasis
  *   https://…       → link (http/https only)
  */
 
 /** Field hint for long-text inputs in admin forms. */
 export const RICH_TEXT_HINT =
-  "Blank line = new paragraph · start a line with “- ” for a list or “## ” for a heading · **bold** · web links become clickable.";
+  "Blank line = new paragraph · start a line with “- ” for a list or “## ” for a heading · **bold** · *italic* · web links become clickable.";
 
 const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 const SCRIPT_LIKE = /<(script|style|iframe|object|embed|template)\b[\s\S]*?<\/\1\s*>/gi;
@@ -49,6 +50,7 @@ export function optionalRichText(max: number) {
 export type RichInline =
   | { type: "text"; text: string }
   | { type: "strong"; text: string }
+  | { type: "em"; text: string }
   | { type: "link"; href: string; text: string };
 
 export type RichBlock =
@@ -56,7 +58,7 @@ export type RichBlock =
   | { type: "list"; items: RichInline[][] }
   | { type: "paragraph"; lines: RichInline[][] };
 
-const INLINE = /\*\*([^*\n]+)\*\*|(https?:\/\/[^\s<>"]+)/g;
+const INLINE = /\*\*([^*\n]+)\*\*|\*([^*\n]+)\*|(https?:\/\/[^\s<>"]+)/g;
 const TRAILING_PUNCTUATION = /[.,;:!?)\]]+$/;
 const BULLET = /^\s*[-*•]\s+/;
 
@@ -71,7 +73,12 @@ export function parseInline(line: string): RichInline[] {
       last = index + match[0].length;
       continue;
     }
-    const raw = match[2] ?? "";
+    if (match[2]) {
+      out.push({ type: "em", text: match[2] });
+      last = index + match[0].length;
+      continue;
+    }
+    const raw = match[3] ?? "";
     const trailing = raw.match(TRAILING_PUNCTUATION)?.[0] ?? "";
     const href = raw.slice(0, raw.length - trailing.length);
     out.push({ type: "link", href, text: href.replace(/^https?:\/\//, "") });

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { EventsBoard } from "@/components/events/events-board";
 import {
   listAllPublicEvents,
@@ -29,6 +30,7 @@ export default async function EventsPage({ searchParams }: Props) {
 
   return (
     <section className={styles.page} aria-labelledby="events-heading">
+      <PageBreadcrumbs items={[{ label: "Events" }]} />
       <p className={styles.eyebrow}>Network for Active Citizens</p>
       <h1 id="events-heading" className={styles.title}>
         Events

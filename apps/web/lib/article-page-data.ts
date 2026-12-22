@@ -1,8 +1,4 @@
-import {
-  listPublishedPartners,
-  listPublishedYouthHubs,
-  mediaVariantUrl,
-} from "@repo/database";
+import { listPublishedYouthHubs } from "@repo/database";
 import { listProgrammes } from "./programmes-data";
 import {
   inferArticleTopic,
@@ -10,12 +6,6 @@ import {
   youthHubTopic,
   type ArticleTopic,
 } from "./article-topics";
-
-export type ArticlePartner = {
-  name: string;
-  href: string | null;
-  logoUrl: string | null;
-};
 
 export async function listArticleTopics(): Promise<ArticleTopic[]> {
   const [programmes, hubs] = await Promise.all([
@@ -40,23 +30,4 @@ export function topicForArticle(
   topics: ArticleTopic[],
 ): ArticleTopic | null {
   return inferArticleTopic(article, topics);
-}
-
-export async function resolveArticlePartners(
-  names: string[],
-): Promise<ArticlePartner[]> {
-  if (names.length === 0) return [];
-  const published = await listPublishedPartners();
-  return names.map((name) => {
-    const needle = name.toLowerCase();
-    const match = published.find((partner) => {
-      const label = partner.name.toLowerCase();
-      return label === needle || label.startsWith(needle) || needle.startsWith(label);
-    });
-    return {
-      name: match?.name ?? name,
-      href: match?.websiteUrl?.trim() || null,
-      logoUrl: match?.logo ? mediaVariantUrl(match.logo, "medium") : null,
-    };
-  });
 }

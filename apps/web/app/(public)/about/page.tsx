@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { AboutHero } from "@/components/about/about-hero";
 import { AboutIntro } from "@/components/about/about-intro";
 import { AboutKeyFigures } from "@/components/about/about-key-figures";
@@ -56,6 +57,7 @@ export default async function AboutPage() {
       <AboutHero title={about.title} image={heroImage} />
 
       <div className={styles.body}>
+        <PageBreadcrumbs items={[{ label: about.title || "About NAC" }]} />
         <AboutIntro intro={about.intro} image={introImage} />
 
         {hasCopy ? (
