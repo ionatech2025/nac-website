@@ -26,6 +26,7 @@ export type SlideshowSlide = {
   imageUrl: string;
   altText: string;
   caption?: string;
+  tagline?: string;
   destinationUrl?: string;
 };
 
@@ -125,6 +126,7 @@ export async function getHomePageData(): Promise<HomePageData> {
       imageUrl: mediaVariantUrl(slide.media, "original"),
       altText: slide.altText?.trim() || slide.media.altText || "Slideshow image",
       caption: slide.caption?.trim() || undefined,
+      tagline: slide.tagline?.trim() || undefined,
       destinationUrl: slide.destinationUrl?.trim() || undefined,
     })),
     stories: articles.map((article) => ({

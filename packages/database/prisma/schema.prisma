@@ -440,6 +440,7 @@ model SlideshowImage {
   mediaId        String        @db.Uuid
   media          MediaAsset    @relation(fields: [mediaId], references: [id])
   caption        String?
+  tagline        String?
   altText        String?
   destinationUrl String?
   sortOrder      Int           @default(0)

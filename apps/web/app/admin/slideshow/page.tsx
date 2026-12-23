@@ -26,6 +26,7 @@ export default async function SlideshowListPage({
         ? {
             OR: [
               { caption: { contains: q, mode: "insensitive" } },
+              { tagline: { contains: q, mode: "insensitive" } },
               { altText: { contains: q, mode: "insensitive" } },
             ],
           }
@@ -52,7 +53,7 @@ export default async function SlideshowListPage({
       <form className={styles.filters} method="get">
         <label>
           Search
-          <input name="q" defaultValue={q} placeholder="Caption or alt" />
+          <input name="q" defaultValue={q} placeholder="Caption, tagline or alt" />
         </label>
         <label>
           Status
@@ -77,6 +78,7 @@ export default async function SlideshowListPage({
               <tr>
                 <th>Image</th>
                 <th>Caption</th>
+                <th>Tagline</th>
                 <th>Status</th>
                 <th>Order</th>
               </tr>
@@ -98,6 +100,7 @@ export default async function SlideshowListPage({
                       {slide.caption || "(no caption)"}
                     </Link>
                   </td>
+                  <td>{slide.tagline || "—"}</td>
                   <td>
                     <StatusBadge status={slide.status} />
                   </td>

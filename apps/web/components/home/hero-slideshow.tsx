@@ -54,8 +54,8 @@ export function HeroSlideshow({ slides, identity }: Props) {
       <div className={styles.content}>
         <p className={styles.kicker}>{identity.tagline}</p>
         <h1 className={styles.brand}>{identity.orgName}</h1>
-        {identity.mission.trim() ? (
-          <p className={styles.support}>{identity.mission}</p>
+        {slide?.tagline ? (
+          <p className={styles.support}>{slide.tagline}</p>
         ) : null}
         <div className={styles.ctas}>
           <Link href="/programmes" className={styles.primary}>

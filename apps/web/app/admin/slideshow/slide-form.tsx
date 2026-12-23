@@ -75,6 +75,7 @@ export function SlideForm({ slide, error, saved }: Props) {
             <PreviewPanel
               title={slide.caption || "Untitled slide"}
               lines={[
+                { label: "Tagline", value: slide.tagline ?? "" },
                 { label: "Link", value: slide.destinationUrl ?? "" },
                 { label: "Alt text", value: slide.altText ?? "" },
                 { label: "Sort order", value: String(slide.sortOrder) },
@@ -103,14 +104,25 @@ export function SlideForm({ slide, error, saved }: Props) {
         </FormSection>
 
         <FormSection
-          title="Caption & link"
-          description="Text overlaid on the slide and where it leads."
+          title="Caption, tagline & link"
+          description="Admin label, supporting text shown on this slide, and where it leads."
         >
-          <Field label="Caption" optional>
+          <Field label="Caption" optional hint="Short label used in the slideshow list.">
             <input
               name="caption"
               placeholder="e.g. Youth spaces across Uganda"
               defaultValue={slide?.caption ?? ""}
+            />
+          </Field>
+          <Field
+            label="Tagline"
+            optional
+            hint="Shown under the organisation name on this slide. Leave blank to hide it."
+          >
+            <input
+              name="tagline"
+              placeholder="e.g. Young people leading community action"
+              defaultValue={slide?.tagline ?? ""}
             />
           </Field>
           <Field label="Alt text" optional hint="Describe the image for screen readers.">

@@ -13,6 +13,7 @@ import { saveImageUpload } from "../../../lib/save-image-upload";
 
 const fields = z.object({
   caption: z.string().trim().max(500).optional(),
+  tagline: z.string().trim().max(500).optional(),
   altText: z.string().trim().max(300).optional(),
   sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
 });
@@ -39,6 +40,7 @@ export async function createSlide(formData: FormData) {
   await assertAdminSession();
   const parsed = fields.safeParse({
     caption: s(formData, "caption") || undefined,
+    tagline: s(formData, "tagline") || undefined,
     altText: s(formData, "altText") || undefined,
     sortOrder: s(formData, "sortOrder") || "0",
   });
@@ -60,6 +62,7 @@ export async function createSlide(formData: FormData) {
     data: {
       mediaId: upload.mediaId,
       caption: parsed.data.caption || null,
+      tagline: parsed.data.tagline || null,
       altText: parsed.data.altText || null,
       destinationUrl: link.value,
       sortOrder: parsed.data.sortOrder,
@@ -75,6 +78,7 @@ export async function updateSlide(id: string, formData: FormData) {
   await assertAdminSession();
   const parsed = fields.safeParse({
     caption: s(formData, "caption") || undefined,
+    tagline: s(formData, "tagline") || undefined,
     altText: s(formData, "altText") || undefined,
     sortOrder: s(formData, "sortOrder") || "0",
   });
@@ -85,12 +89,14 @@ export async function updateSlide(id: string, formData: FormData) {
 
   const data: {
     caption: string | null;
+    tagline: string | null;
     altText: string | null;
     destinationUrl: string | null;
     sortOrder: number;
     mediaId?: string;
   } = {
     caption: parsed.data.caption || null,
+    tagline: parsed.data.tagline || null,
     altText: parsed.data.altText || null,
     destinationUrl: link.value,
     sortOrder: parsed.data.sortOrder,
