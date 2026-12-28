@@ -70,7 +70,7 @@ export function HubDetailView({ hub }: Props) {
       <section className={styles.section} aria-labelledby="hub-spaces-heading">
         <HubSpaces
           headingId="hub-spaces-heading"
-          heading="Spaces in this hub"
+          heading="Hubs"
           hubName={hub.name}
           spaces={hub.spaces}
           sideImage={spacesImage}
