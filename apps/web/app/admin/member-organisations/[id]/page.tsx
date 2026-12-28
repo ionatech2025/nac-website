@@ -17,16 +17,7 @@ export default async function EditMemberOrganisationPage({
   const query = await searchParams;
   const organisation = await prisma.memberOrganisation.findUnique({
     where: { id },
-    include: {
-      images: {
-        orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-        select: {
-          id: true,
-          caption: true,
-          media: { select: { id: true, url: true, thumbUrl: true, altText: true } },
-        },
-      },
-    },
+    include: { logo: { select: { url: true, altText: true } } },
   });
   if (!organisation) notFound();
 

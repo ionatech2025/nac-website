@@ -120,7 +120,6 @@ export type {
   MembershipApplicationStatus,
   MembershipCategory,
   MemberOrganisation,
-  MemberOrganisationImage,
   Opportunity,
   OpportunityType,
   PageContent,

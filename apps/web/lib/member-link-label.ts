@@ -12,5 +12,5 @@ export function memberExternalLinkLabel(url: string): string {
   } catch {
     /* ignore invalid URL — fall through */
   }
-  return "Visit organisation website";
+  return "Website";
 }

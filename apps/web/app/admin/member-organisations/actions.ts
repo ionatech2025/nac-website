@@ -5,16 +5,17 @@ import { revalidateSite } from "../../../lib/revalidate-site";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@repo/database";
-import { parseOptionalHref } from "../../../lib/cms-link";
+import { parseOptionalHref, parseOptionalSocial } from "../../../lib/cms-link";
 import type { ContentStatusValue } from "../../../lib/content-status";
-import { richText } from "../../../lib/rich-text";
+import { deleteMediaIfUnused } from "../../../lib/media-cleanup";
 import { assertAdminSession } from "../../../lib/require-admin";
 import { slugify } from "../../../lib/slugify";
+import { uploadSourceFromForm } from "../../../lib/client-blob-form";
+import { saveImageUpload } from "../../../lib/save-image-upload";
 
 const fields = z.object({
   name: z.string().trim().min(1).max(200),
   slug: z.string().trim().min(1).max(80),
-  bio: richText(5000),
   sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
 });
 
@@ -54,12 +55,21 @@ export async function createMemberOrganisation(formData: FormData) {
   const parsed = fields.safeParse({
     name,
     slug: slugify(slugRaw) || slugify(name),
-    bio: s(formData, "bio"),
     sortOrder: s(formData, "sortOrder") || "0",
   });
-  const link = parseOptionalHref(s(formData, "websiteUrl"));
-  if (!parsed.success || !link.ok) {
+  const website = parseOptionalHref(s(formData, "websiteUrl"));
+  const social = parseOptionalSocial(s(formData, "socialUrl"));
+  if (!parsed.success || !website.ok || !social.ok) {
     redirect("/admin/member-organisations/new?error=validation");
+  }
+
+  const upload = await saveImageUpload(
+    uploadSourceFromForm(formData, "logo"),
+    "member-organisations",
+    { required: true },
+  );
+  if (!upload.ok) {
+    redirect(`/admin/member-organisations/new?error=logo-${upload.error}`);
   }
 
   let id: string;
@@ -69,8 +79,9 @@ export async function createMemberOrganisation(formData: FormData) {
       data: {
         name: parsed.data.name,
         slug: parsed.data.slug,
-        bio: parsed.data.bio,
-        websiteUrl: link.value,
+        websiteUrl: website.value,
+        socialUrl: social.value,
+        logoId: upload.mediaId,
         sortOrder: parsed.data.sortOrder,
         status: "DRAFT",
       },
@@ -93,25 +104,48 @@ export async function updateMemberOrganisation(id: string, formData: FormData) {
   const parsed = fields.safeParse({
     name,
     slug: slugify(slugRaw) || slugify(name),
-    bio: s(formData, "bio"),
     sortOrder: s(formData, "sortOrder") || "0",
   });
-  const link = parseOptionalHref(s(formData, "websiteUrl"));
-  if (!parsed.success || !link.ok) {
+  const website = parseOptionalHref(s(formData, "websiteUrl"));
+  const social = parseOptionalSocial(s(formData, "socialUrl"));
+  if (!parsed.success || !website.ok || !social.ok) {
     redirect(`/admin/member-organisations/${id}?error=validation`);
+  }
+
+  const data: {
+    name: string;
+    slug: string;
+    websiteUrl: string | null;
+    socialUrl: string | null;
+    sortOrder: number;
+    logoId?: string;
+  } = {
+    name: parsed.data.name,
+    slug: parsed.data.slug,
+    websiteUrl: website.value,
+    socialUrl: social.value,
+    sortOrder: parsed.data.sortOrder,
+  };
+
+  const previous = await prisma.memberOrganisation.findUnique({
+    where: { id },
+    select: { logoId: true },
+  });
+
+  const source = uploadSourceFromForm(formData, "logo");
+  if (source) {
+    const upload = await saveImageUpload(source, "member-organisations");
+    if (!upload.ok) {
+      redirect(`/admin/member-organisations/${id}?error=logo-${upload.error}`);
+    }
+    data.logoId = upload.mediaId;
   }
 
   let slug: string;
   try {
     const org = await prisma.memberOrganisation.update({
       where: { id },
-      data: {
-        name: parsed.data.name,
-        slug: parsed.data.slug,
-        bio: parsed.data.bio,
-        websiteUrl: link.value,
-        sortOrder: parsed.data.sortOrder,
-      },
+      data,
       select: { slug: true },
     });
     slug = org.slug;
@@ -120,6 +154,10 @@ export async function updateMemberOrganisation(id: string, formData: FormData) {
       redirect(`/admin/member-organisations/${id}?error=slug`);
     }
     throw err;
+  }
+
+  if (data.logoId && previous?.logoId && previous.logoId !== data.logoId) {
+    await deleteMediaIfUnused([previous.logoId]);
   }
 
   revalidate(id, slug);

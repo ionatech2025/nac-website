@@ -6,27 +6,32 @@
   display: grid;
   gap: 0.9rem;
   align-content: start;
+  justify-items: center;
   height: 100%;
-  padding: 0.85rem;
+  padding: 1.15rem 1rem 1.25rem;
   border: 1px solid var(--nac-line);
   border-radius: 1.1rem;
   background: #fff;
   box-shadow: 0 12px 28px rgb(26 26 26 / 0.05);
+  text-align: center;
 }
 
 .media {
-  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 11.5rem);
+  aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 0.8rem;
+  border-radius: 0.9rem;
   background: var(--nac-surface);
-  aspect-ratio: 4 / 3;
 }
 
 .image {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 0.65rem;
 }
 
 .placeholder {
@@ -39,39 +44,35 @@
 
 .copy {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.55rem;
+  justify-items: center;
+  width: 100%;
 }
 
 .title {
   font-family: var(--font-display), Georgia, serif;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
   color: var(--nac-ink);
 }
 
-.excerpt {
-  color: var(--nac-muted);
-  line-height: 1.55;
-  font-size: 0.98rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem 0.9rem;
+  margin: 0;
 }
 
-.more {
-  margin-top: 0.2rem;
-  justify-self: start;
+.links a,
+.handle {
   font-weight: 700;
   font-size: 0.92rem;
   color: var(--nac-orange-deep);
-  text-decoration: none;
 }
 
-.more:hover,
-.more:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+.handle {
+  font-weight: 650;
 }

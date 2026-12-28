@@ -4,24 +4,24 @@
   padding: 1.75rem var(--nac-gutter) 3.5rem;
 }
 
-.eyebrow {
-  font-size: 0.85rem;
-  font-weight: 650;
+.identity {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  margin-top: 1.25rem;
 }
 
-.eyebrow a {
-  color: var(--nac-orange-deep);
-  text-decoration: none;
-}
-
-.eyebrow a:hover,
-.eyebrow a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+.logo {
+  width: min(100%, 11.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 0.65rem;
+  border-radius: 0.9rem;
+  background: var(--nac-surface);
 }
 
 .title {
-  margin-top: 0.75rem;
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.95rem, 4.2vw, 2.85rem);
   font-weight: 650;
@@ -30,99 +30,9 @@
   color: var(--nac-ink);
 }
 
-.intro,
-.introSolo {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-  align-items: stretch;
-}
-
-.copy {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.body {
-  color: var(--nac-ink);
-  font-size: 1.05rem;
-  line-height: 1.7;
-}
-
-.website {
-  margin-top: 1.15rem;
-  font-weight: 700;
-}
-
-.primaryFigure {
-  margin: 0;
-  flex: 0 0 auto;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 1rem;
-  background: var(--nac-surface);
-  box-shadow: 0 14px 32px rgb(26 26 26 / 0.08);
-}
-
-.primaryImage {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-  aspect-ratio: 4 / 3;
-}
-
-.caption {
-  padding: 0.65rem 0.85rem 0.85rem;
-  color: var(--nac-muted);
-  font-size: 0.92rem;
-  line-height: 1.45;
-}
-
-.gallery {
-  margin-top: 1.75rem;
-}
-
-.images {
-  display: grid;
-  gap: 1rem;
-  list-style: none;
-}
-
-.imageItem {
-  overflow: hidden;
-  border-radius: 0.9rem;
-  background: var(--nac-surface);
-  box-shadow: 0 8px 22px rgb(26 26 26 / 0.05);
-}
-
-.image {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-  aspect-ratio: 3 / 2;
-}
-
-@media (min-width: 720px) {
-  .intro {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 2rem;
-  }
-
-  .primaryFigure {
-    width: min(22rem, 40%);
-    flex: 0 0 min(22rem, 40%);
-  }
-
-  .images {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .imageItem:only-child {
-    grid-column: 1 / -1;
-    max-width: 36rem;
+@media (min-width: 700px) {
+  .identity {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
   }
 }

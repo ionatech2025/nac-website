@@ -234,14 +234,12 @@ async function ensureMembers() {
     {
       name: "Holistic Action for Development and Empowerment",
       slug: "hade",
-      bio: "HADE works with young people in Kampala on organisation strengthening and community action.",
       websiteUrl: null as string | null,
       sortOrder: 0,
     },
     {
       name: "Civic Action Hub",
       slug: "civact",
-      bio: "Civic Action Hub supports youth civic engagement and accountability initiatives.",
       websiteUrl: null,
       sortOrder: 1,
     },
