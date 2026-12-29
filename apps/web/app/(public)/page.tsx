@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FeaturedConcepts } from "@/components/home/featured-concepts";
+import { HomePathways } from "@/components/home/home-pathways";
 import { HeroSlideshow } from "@/components/home/hero-slideshow";
 import { HomeContactSummary } from "@/components/home/home-contact";
 import { HomeDownloads } from "@/components/home/home-downloads";
@@ -32,7 +32,7 @@ export default async function HomePage() {
     <div className={styles.home}>
       <HeroSlideshow slides={home.slides} identity={home.identity} />
       <HomeIdentitySection identity={home.identity} />
-      <FeaturedConcepts concepts={home.featuredConcepts} />
+      <HomePathways />
       <KeyFiguresStrip figures={home.keyFigures} />
       <LatestStories stories={home.stories} />
       <LatestVideos videos={home.videos} />

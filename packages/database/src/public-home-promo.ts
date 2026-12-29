@@ -21,13 +21,3 @@ export async function listPublishedSlideshowImages(limit = 20) {
     include: { media: { select: PUBLIC_IMAGE_SELECT } },
   });
 }
-
-/** Homepage featured concepts (AD-B3-07 / E2-06). */
-export async function listPublishedFeaturedConcepts(limit = 20) {
-  return prisma.featuredConcept.findMany({
-    where: { status: "PUBLISHED" },
-    orderBy: [{ sortOrder: "asc" }, { updatedAt: "desc" }],
-    take: boundedTake(limit),
-    include: { image: { select: PUBLIC_IMAGE_SELECT } },
-  });
-}

@@ -96,7 +96,6 @@ export {
   listPublishedDigitalTools,
 } from "./public-digital-tools";
 export {
-  listPublishedFeaturedConcepts,
   listPublishedPartners,
   listPublishedSlideshowImages,
 } from "./public-home-promo";
@@ -113,7 +112,6 @@ export type {
   Document,
   DocumentCategory,
   Event,
-  FeaturedConcept,
   Inquiry,
   KeyFigure,
   MembershipApplication,

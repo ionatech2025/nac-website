@@ -7,7 +7,6 @@ export type AdminNavIcon =
   | "albums"
   | "videos"
   | "slideshow"
-  | "featured"
   | "partners"
   | "memberOrgs"
   | "team"
@@ -55,7 +54,6 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { href: "/admin/albums", label: "Albums", icon: "albums" },
       { href: "/admin/videos", label: "Videos", icon: "videos" },
       { href: "/admin/slideshow", label: "Slideshow", icon: "slideshow" },
-      { href: "/admin/featured", label: "Featured", icon: "featured" },
       { href: "/admin/partners", label: "Partners", icon: "partners" },
     ],
   },

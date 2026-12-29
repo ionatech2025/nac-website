@@ -6,7 +6,6 @@ export const UPLOAD_FOLDERS = [
   "articles-og",
   "documents",
   "events",
-  "featured",
   "member-organisations",
   "opportunity-attachments",
   "partners",

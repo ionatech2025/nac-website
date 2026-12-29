@@ -23,7 +23,6 @@ const UNUSED: Prisma.MediaAssetWhereInput = {
   videoThumbnails: { none: {} },
   documents: { none: {} },
   partnerLogos: { none: {} },
-  featuredConceptImages: { none: {} },
   slideshowImages: { none: {} },
   youthSpaceImages: { none: {} },
   youthSpaceCovers: { none: {} },
