@@ -39,7 +39,7 @@ export default async function HomePage() {
       <PartnerToolsPromo tools={settings.digitalTools} />
       <HomeDownloads downloads={home.downloads} />
       <PartnersStrip partners={home.partners} />
-      <HomeContactSummary settings={settings} />
+      {/* <HomeContactSummary settings={settings} /> */}
     </div>
   );
 }

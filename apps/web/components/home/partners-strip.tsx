@@ -16,7 +16,7 @@ export function PartnersStrip({ partners }: Props) {
       id="partners"
       eyebrow="Network"
       title="Partners we work with"
-      lead="Organisations standing with NAC across Uganda."
+      lead="Organizations standing with NAC across the world"
     >
       <ul className={styles.list}>
         {partners.map((partner) => {

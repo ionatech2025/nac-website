@@ -8,7 +8,7 @@ export function HomePathways() {
       id="pathways"
       eyebrow="Pathways"
       title="Where to start"
-      lead="Programmes and themes visitors ask about most."
+      lead="Programmes and Hubs worth looking at first."
       tone="band"
     >
       <div className={styles.links}>
