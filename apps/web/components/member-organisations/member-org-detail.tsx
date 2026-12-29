@@ -20,17 +20,19 @@ export function MemberOrgDetailView({ organisation }: Props) {
       />
       <div className={styles.identity}>
         {organisation.logo ? (
-          <Image
-            src={organisation.logo.url}
-            alt={organisation.logo.altText}
-            width={280}
-            height={280}
-            className={styles.logo}
-            sizes="180px"
-            priority
-          />
+          <div className={styles.logoStage}>
+            <Image
+              src={organisation.logo.url}
+              alt={organisation.logo.altText}
+              width={320}
+              height={160}
+              className={styles.logo}
+              sizes="220px"
+              priority
+            />
+          </div>
         ) : null}
-        <div>
+        <div className={styles.meta}>
           <h1 className={styles.title}>{organisation.name}</h1>
           <MemberOrgLinks
             websiteUrl={organisation.websiteUrl}
