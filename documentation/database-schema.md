@@ -348,22 +348,13 @@ Reusable for covers, logos, gallery images, PDFs. Public pages use `mediaVariant
 | id | uuid PK | |
 | name | text | |
 | slug | text UNIQUE | |
-| bio | text | short; rich-text conventions |
+| logoId | uuid? FK → MediaAsset | single organisation logo |
 | websiteUrl | text? | optional external site |
+| socialUrl | text? | optional social profile URL or handle |
 | sortOrder | int | |
 | status | ContentStatus | |
 | publishedAt | timestamptz? | |
 | createdAt, updatedAt | timestamptz | |
-
-`MemberOrganisationImage` — max **3** photos (enforced in upload layer); first by sortOrder is the card cover
-
-| Column | Type | Notes |
-| --- | --- | --- |
-| id | uuid PK | |
-| organisationId | uuid FK | cascade delete |
-| mediaId | uuid FK → MediaAsset | |
-| caption | text? | |
-| sortOrder | int | |
 
 ---
 

@@ -1,9 +1,7 @@
 import Image from "next/image";
-import { ExternalLink } from "@/components/external-link";
 import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import type { MemberOrganisationDetail } from "@/lib/member-organisations-data";
-import { memberExternalLinkLabel } from "@/lib/member-link-label";
-import { RichText } from "@/lib/rich-text-view";
+import { MemberOrgLinks } from "./member-org-links";
 import styles from "./member-org-detail.module.css";
 
 type Props = {
@@ -11,9 +9,6 @@ type Props = {
 };
 
 export function MemberOrgDetailView({ organisation }: Props) {
-  const website = organisation.websiteUrl?.trim() || null;
-  const [primary, ...rest] = organisation.images.slice(0, 3);
-
   return (
     <article className={styles.page}>
       <PageBreadcrumbs
@@ -23,59 +18,28 @@ export function MemberOrgDetailView({ organisation }: Props) {
           { label: organisation.name },
         ]}
       />
-      <h1 className={styles.title}>{organisation.name}</h1>
-
-      <div className={primary ? styles.intro : styles.introSolo}>
-        <div className={styles.copy}>
-          <RichText text={organisation.bio} className={styles.body} />
-          {website ? (
-            <p className={styles.website}>
-              <ExternalLink href={website}>
-                {memberExternalLinkLabel(website)}
-              </ExternalLink>
-            </p>
-          ) : null}
-        </div>
-
-        {primary ? (
-          <figure className={styles.primaryFigure}>
+      <div className={styles.identity}>
+        {organisation.logo ? (
+          <div className={styles.logoStage}>
             <Image
-              src={primary.url}
-              alt={primary.altText}
-              width={720}
-              height={540}
-              className={styles.primaryImage}
-              sizes="(max-width: 900px) 100vw, 380px"
+              src={organisation.logo.url}
+              alt={organisation.logo.altText}
+              width={320}
+              height={160}
+              className={styles.logo}
+              sizes="220px"
               priority
             />
-            {primary.caption ? (
-              <figcaption className={styles.caption}>{primary.caption}</figcaption>
-            ) : null}
-          </figure>
+          </div>
         ) : null}
+        <div className={styles.meta}>
+          <h1 className={styles.title}>{organisation.name}</h1>
+          <MemberOrgLinks
+            websiteUrl={organisation.websiteUrl}
+            socialUrl={organisation.socialUrl}
+          />
+        </div>
       </div>
-
-      {rest.length > 0 ? (
-        <section className={styles.gallery} aria-label="More organisation photos">
-          <ul className={styles.images}>
-            {rest.map((image) => (
-              <li key={image.id} className={styles.imageItem}>
-                <Image
-                  src={image.url}
-                  alt={image.altText}
-                  width={960}
-                  height={640}
-                  className={styles.image}
-                  sizes="(max-width: 900px) 100vw, 50vw"
-                />
-                {image.caption ? (
-                  <p className={styles.caption}>{image.caption}</p>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
     </article>
   );
 }

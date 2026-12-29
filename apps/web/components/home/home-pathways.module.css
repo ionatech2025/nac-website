@@ -1,0 +1,19 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.link {
+  color: var(--nac-green-deep);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--nac-accent);
+  padding-bottom: 0.1rem;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--nac-green);
+}

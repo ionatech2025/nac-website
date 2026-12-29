@@ -12,7 +12,7 @@ export const ORPHAN_GRACE_HOURS = 24;
 const UNUSED: Prisma.MediaAssetWhereInput = {
   programmeGalleryImages: { none: {} },
   aboutPageImages: { none: {} },
-  memberOrganisationImages: { none: {} },
+  memberOrganisationLogos: { none: {} },
   teamMemberPhotos: { none: {} },
   articleCovers: { none: {} },
   articleOgImages: { none: {} },
@@ -23,7 +23,6 @@ const UNUSED: Prisma.MediaAssetWhereInput = {
   videoThumbnails: { none: {} },
   documents: { none: {} },
   partnerLogos: { none: {} },
-  featuredConceptImages: { none: {} },
   slideshowImages: { none: {} },
   youthSpaceImages: { none: {} },
   youthSpaceCovers: { none: {} },

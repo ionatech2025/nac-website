@@ -196,52 +196,17 @@ async function ensureKeyFigures() {
   await prisma.keyFigure.createMany({ data: figures });
 }
 
-async function ensureFeaturedConcepts() {
-  const concepts = [
-    {
-      title: "Safe spaces for young people",
-      summary: "Youth spaces as hubs for organising, learning, and enterprise.",
-      destinationUrl: "/youth-spaces",
-      sortOrder: 0,
-    },
-    {
-      title: "Youth voice in budgets",
-      summary: "Tools and training so young people can influence local budgeting.",
-      destinationUrl: "/programmes/gap",
-      sortOrder: 1,
-    },
-  ];
-  for (const concept of concepts) {
-    const existing = await prisma.featuredConcept.findFirst({
-      where: { title: concept.title },
-      select: { id: true },
-    });
-    if (existing) {
-      await prisma.featuredConcept.update({
-        where: { id: existing.id },
-        data: { ...concept, status: "PUBLISHED" },
-      });
-    } else {
-      await prisma.featuredConcept.create({
-        data: { ...concept, status: "PUBLISHED" },
-      });
-    }
-  }
-}
-
 async function ensureMembers() {
   const orgs = [
     {
       name: "Holistic Action for Development and Empowerment",
       slug: "hade",
-      bio: "HADE works with young people in Kampala on organisation strengthening and community action.",
       websiteUrl: null as string | null,
       sortOrder: 0,
     },
     {
       name: "Civic Action Hub",
       slug: "civact",
-      bio: "Civic Action Hub supports youth civic engagement and accountability initiatives.",
       websiteUrl: null,
       sortOrder: 1,
     },
@@ -428,7 +393,6 @@ async function main() {
   await ensureProgrammes();
   await ensureArticles();
   await ensureKeyFigures();
-  await ensureFeaturedConcepts();
   await ensureMembers();
   await ensureOpportunity();
   await ensureEvent();

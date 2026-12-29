@@ -16,13 +16,13 @@ Admin CMS for NAC network member organisations. Distinct from homepage **Partner
 ### Acceptance criteria
 
 - [x] Admin list at `/admin/member-organisations` with search and status filter.
-- [x] Fields: name, slug, short bio (rich-text conventions), optional website URL, sort order.
+- [x] Fields: name, slug, optional website URL, optional social URL or handle, sort order.
 - [x] Draft → publish / unpublish / archive via status actions.
 - [x] Public helpers only return `PUBLISHED` rows.
 
 ---
 
-## AD-B12-02 Photos (max 3)
+## AD-B12-02 Logo
 
 | | |
 | --- | --- |
@@ -30,15 +30,14 @@ Admin CMS for NAC network member organisations. Distinct from homepage **Partner
 | **Status** | Done |
 
 **As a** site admin,  
-**I want** to attach up to three photos per organisation with caption and alt text,  
-**so that** the public detail page can show a small gallery.
+**I want** to attach one logo per organisation,  
+**so that** the public directory can show that organisation’s mark.
 
 ### Acceptance criteria
 
-- [x] Upload / caption / alt / reorder / remove on the edit page.
-- [x] Fourth upload rejected with a clear message.
-- [x] First by sort order is the listing card cover.
-- [x] Removed media cleaned via `deleteMediaIfUnused` when unused.
+- [x] Upload / replace logo on create and edit.
+- [x] Directory cards use the logo.
+- [x] Replaced media cleaned via `deleteMediaIfUnused` when unused.
 
 ---
 

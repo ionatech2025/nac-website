@@ -7,7 +7,6 @@ import {
   listKeyFigures,
   listPublishedArticles,
   listPublishedDocuments,
-  listPublishedFeaturedConcepts,
   listPublishedPartners,
   listPublishedSlideshowImages,
   listPublishedVideos,
@@ -48,13 +47,6 @@ export type HomeVideo = {
   url: string;
 };
 
-export type FeaturedConceptItem = {
-  id: string;
-  title: string;
-  summary?: string;
-  destinationUrl?: string;
-};
-
 export type PartnerItem = {
   id: string;
   name: string;
@@ -81,7 +73,6 @@ export type HomePageData = {
   slides: SlideshowSlide[];
   stories: HomeStory[];
   videos: HomeVideo[];
-  featuredConcepts: FeaturedConceptItem[];
   partners: PartnerItem[];
   keyFigures: KeyFigureItem[];
   downloads: HomeDownload[];
@@ -99,7 +90,6 @@ export async function getHomePageData(): Promise<HomePageData> {
     slides,
     articles,
     videos,
-    concepts,
     partners,
     keyFigures,
     documents,
@@ -108,7 +98,6 @@ export async function getHomePageData(): Promise<HomePageData> {
     listPublishedSlideshowImages(20),
     listPublishedArticles(3),
     listPublishedVideos(2),
-    listPublishedFeaturedConcepts(20),
     listPublishedPartners(50),
     listKeyFigures(),
     listPublishedDocuments(4),
@@ -152,12 +141,6 @@ export async function getHomePageData(): Promise<HomePageData> {
         provider: video.provider,
         url: video.url,
       })),
-    featuredConcepts: concepts.map((concept) => ({
-      id: concept.id,
-      title: concept.title,
-      summary: concept.summary?.trim() || undefined,
-      destinationUrl: concept.destinationUrl?.trim() || undefined,
-    })),
     partners: partners.map((partner) => ({
       id: partner.id,
       name: partner.name,

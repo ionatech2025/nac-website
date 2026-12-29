@@ -1,11 +1,17 @@
 import type { MemberOrganisation } from "@repo/database";
-import { RICH_TEXT_HINT } from "../../../lib/rich-text";
+import { MAX_UPLOAD_BYTES } from "../../../lib/media-limits";
 import {
   imageUploadErrorMessage,
   type ImageUploadError,
 } from "../../../lib/save-image-upload";
 import { CmsStatusActions } from "../_components/cms-status-actions";
-import { Field, FormFooter, FormSection, formClass } from "../_components/form/form-fields";
+import { FileDrop } from "../_components/form/file-drop";
+import {
+  Field,
+  FormFooter,
+  FormSection,
+  formClass,
+} from "../_components/form/form-fields";
 import { FormPage, StatusCard } from "../_components/form/form-page";
 import { PreviewPanel } from "../_components/preview-panel";
 import {
@@ -15,11 +21,13 @@ import {
   unpublishMemberOrganisation,
   updateMemberOrganisation,
 } from "./actions";
-import { MAX_ORG_PHOTOS } from "./limits";
-import { OrganisationPhotosPanel, type OrganisationPhoto } from "./org-photos";
+
+type OrgWithLogo = MemberOrganisation & {
+  logo: { url: string; altText: string | null } | null;
+};
 
 type Props = {
-  organisation?: MemberOrganisation & { images: OrganisationPhoto[] };
+  organisation?: OrgWithLogo;
   error?: string;
   saved?: boolean;
 };
@@ -27,15 +35,13 @@ type Props = {
 function errorCopy(error?: string): string | null {
   if (!error) return null;
   if (error === "validation") {
-    return "Check the name, bio and website link (http:// or https://), then try again.";
+    return "Check the name, website and social media link, then try again.";
   }
   if (error === "slug") return "Another organisation already uses that slug.";
-  if (error === "images-missing") return "Choose at least one photo to upload.";
-  if (error === "photos-max") {
-    return `An organisation can have at most ${MAX_ORG_PHOTOS} photos. Remove one first.`;
-  }
-  if (error.startsWith("image-")) {
-    return imageUploadErrorMessage(error.replace("image-", "") as ImageUploadError);
+  if (error.startsWith("logo-")) {
+    return imageUploadErrorMessage(
+      error.replace("logo-", "") as ImageUploadError,
+    );
   }
   return "Something went wrong. Try again.";
 }
@@ -45,13 +51,14 @@ export function OrganisationForm({ organisation, error, saved }: Props) {
   const action = isEdit
     ? updateMemberOrganisation.bind(null, organisation!.id)
     : createMemberOrganisation;
+  const maxMb = MAX_UPLOAD_BYTES / (1024 * 1024);
 
   return (
     <FormPage
       backHref="/admin/member-organisations"
       backLabel="Member organisations"
       title={isEdit ? "Edit organisation" : "New organisation"}
-      description="NAC network members shown on the public Member organisations pages."
+      description="NAC network members shown on the public Member organisations directory."
       status={organisation?.status}
       error={errorCopy(error)}
       saved={saved}
@@ -72,14 +79,9 @@ export function OrganisationForm({ organisation, error, saved }: Props) {
               title={organisation.name}
               lines={[
                 { label: "Public URL", value: `/member-organisations/${organisation.slug}` },
-                {
-                  label: "Photos",
-                  value: `${organisation.images.length} / ${MAX_ORG_PHOTOS}`,
-                },
-                {
-                  label: "Website",
-                  value: organisation.websiteUrl ? "Set" : "None",
-                },
+                { label: "Logo", value: organisation.logo ? "Uploaded" : "None" },
+                { label: "Website", value: organisation.websiteUrl ?? "" },
+                { label: "Social", value: organisation.socialUrl ?? "" },
               ]}
             />
           ) : null}
@@ -87,7 +89,10 @@ export function OrganisationForm({ organisation, error, saved }: Props) {
       }
     >
       <form action={action} className={formClass}>
-        <FormSection title="Details" description="Name, short bio and optional website.">
+        <FormSection
+          title="Details"
+          description="Name, website and social media shown on the directory."
+        >
           <Field label="Name" full>
             <input
               name="name"
@@ -111,7 +116,12 @@ export function OrganisationForm({ organisation, error, saved }: Props) {
               defaultValue={organisation?.sortOrder ?? 0}
             />
           </Field>
-          <Field label="Website" optional full hint="http:// or https:// — hidden on the public page if empty.">
+          <Field
+            label="Website"
+            optional
+            full
+            hint="http:// or https:// — hidden on the public page if empty."
+          >
             <input
               name="websiteUrl"
               type="url"
@@ -119,13 +129,33 @@ export function OrganisationForm({ organisation, error, saved }: Props) {
               defaultValue={organisation?.websiteUrl ?? ""}
             />
           </Field>
-          <Field label="Short bio" full hint={RICH_TEXT_HINT}>
-            <textarea
-              name="bio"
-              required
-              placeholder="A short introduction to this member organisation…"
-              defaultValue={organisation?.bio ?? ""}
-              style={{ minHeight: 160 }}
+          <Field
+            label="Social media"
+            optional
+            full
+            hint="Profile URL or handle such as @organisation — hidden if empty."
+          >
+            <input
+              name="socialUrl"
+              placeholder="https://facebook.com/… or @organisation"
+              defaultValue={organisation?.socialUrl ?? ""}
+            />
+          </Field>
+        </FormSection>
+
+        <FormSection
+          title="Logo"
+          description="One logo for the directory card. A square PNG or WebP works best."
+          single
+        >
+          <Field label="Organisation logo" group>
+            <FileDrop
+              name="logo"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
+              folder="member-organisations"
+              required={!isEdit && !organisation?.logo}
+              currentUrl={organisation?.logo?.url}
+              hint={`JPEG, PNG or WebP · up to ${maxMb} MB`}
             />
           </Field>
         </FormSection>
@@ -135,19 +165,6 @@ export function OrganisationForm({ organisation, error, saved }: Props) {
           submitLabel={isEdit ? "Save changes" : "Create draft"}
         />
       </form>
-
-      {organisation ? (
-        <FormSection
-          title="Photos"
-          description={`Up to ${MAX_ORG_PHOTOS} photos. The first one is used on listing cards.`}
-          single
-        >
-          <OrganisationPhotosPanel
-            organisationId={organisation.id}
-            images={organisation.images}
-          />
-        </FormSection>
-      ) : null}
     </FormPage>
   );
 }

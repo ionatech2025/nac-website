@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const organisation = await getMemberOrganisationBySlug(slug);
   return {
     title: organisation?.name ?? "Member organisation",
-    description: organisation?.bio
-      ? organisation.bio.replace(/\s+/g, " ").trim().slice(0, 160)
+    description: organisation
+      ? `${organisation.name} is a NAC member organisation.`
       : undefined,
   };
 }
